@@ -39,10 +39,12 @@ const heroH = "Never lose track of a patient again";
 const heroSub =
   "Ravefort is the clinic system that books your patients, tells your team who’s due back, and shows you who returned and what each patient has spent with you over time.";
 // The version 4 hero: retention and patient value lead, booking is one stage of the loop.
-// Broad promise first (the whole clinic), with "the next visit" as Ravefort's angle; retention and value in the subhead.
-const v4HeroH = "Run your whole clinic, from first booking to next visit.";
+// Two short lines: what the clinic does, then what Ravefort does. The kicker names the category,
+// and the subhead covers the whole clinic and patient value.
+const v4HeroKicker = "Clinic operations software";
+const v4HeroH = ["You look after patients.", "Ravefort brings them back."];
 const v4HeroSub =
-  "Ravefort brings booking, patient records, recall and reporting into one place. Your team keeps patients coming back, and you see who returned and what each patient has brought in.";
+  "Ravefort runs booking, patient records, recall and reporting in one place, and shows you who came back and what each patient has brought in.";
 const heroSubPhoto =
   "Ravefort puts your appointments, patient records and recall list in one place, so your team always knows who’s due back.";
 
@@ -281,7 +283,8 @@ const structuredData = {
               </picture>
             </div>
             <div class="wrap v4-hero-content">
-              <h1 id="hero-h"><Words text={v4HeroH} /></h1>
+              <span class="kicker v4-hero-kicker">{v4HeroKicker}</span>
+              <h1 id="hero-h"><Words text={v4HeroH[0]} />{" "}<br /><Words text={v4HeroH[1]} start={v4HeroH[0].split(" ").length} /></h1>
               <p class="hero-in" style="--i: 0">{v4HeroSub}</p>
               <div class="v4-hero-buttons hero-in" style="--i: 1">
                 <a class="btn btn-primary" href={DEMO_URL}>Book a demo</a>
@@ -589,7 +592,7 @@ const structuredData = {
       <section id="demo" class="cta-sec" aria-labelledby="cta-h">
         <div class="wrap">
           <div class="cta-band theme-dark" data-reveal>
-            <h2 id="cta-h" class="t-display" style="max-width: 21.1111em; text-wrap: balance; --wd: 150ms" data-words><Words text="You look after the patients." />{" "}<br /><span class="muted"><Words text="Ravefort brings more of them back." start={5} /></span></h2>
+            <h2 id="cta-h" class="t-display" style="max-width: 21.1111em; text-wrap: balance; --wd: 150ms" data-words><Words text="See who came back this month," />{" "}<br /><span class="muted"><Words text="and who you’re about to lose." start={6} /></span></h2>
             <p class="lead" style="max-width: 28em; --d: 600ms" data-reveal>Bookings, follow-ups and reports run from the same records, so you know who your patients are, what they’ve brought in, and who needs a call this week.</p>
             <div class="cta-btns" data-reveal style="--d: 660ms">
               <a class="btn btn-primary" href={DEMO_URL}>Book a demo</a>
@@ -1330,6 +1333,7 @@ const structuredData = {
   /* Fluid: scales with the window width and height, between 2.5rem and 3.75rem (40-60px at the default browser size). */
   .v4-hero h1 { max-width: 12em; font: 400 clamp(2.5em, min(4.2vw, 6.5vh), 3.75em)/1.2 "Newsreader", Georgia, serif; letter-spacing: -0.02em; text-wrap: balance; }
   .v4-hero p { max-width: 34rem; font-size: clamp(1em, 0.85em + 0.3vw, 1.125em); line-height: 1.55; }
+  .v4-hero-kicker { color: rgba(255,255,255,.85); text-shadow: 0 1px 2px rgba(0,0,0,.18); margin-bottom: -.25em; }
   .v4-hero-buttons { display: flex; flex-wrap: wrap; gap: .75em; padding-top: .5em; }
   .v4-talk { background: #fff; color: #0a0a0a; border: 1px solid #e5e5e5; }
   /* The bar is out of view while you scroll down through the stack, so card 1 sticks 24px from the very top. */
