@@ -49,11 +49,19 @@ const heroSubPhoto =
   "Ravefort puts your appointments, patient records and recall list in one place, so your team always knows who’s due back.";
 
 type Pill = { label: string; c: string };
-const people: { title: string; body: string }[] = [
-  { title: "Clinic owner", body: "See who came back this month, what they paid, and which patients you’re about to lose. You don’t have to ask the front desk." },
-  { title: "Front desk", body: "See today’s patients on one screen, and book, check in or move them in a click." },
-  { title: "Recall team", body: "Know who’s due back and what happened on the last call, so nobody is called twice." },
-  { title: "Clinic admin", body: "Invite staff and give each person a role. They only see what that role allows, so front desk staff never see clinical notes." },
+// The core features, in the order of the loop: book the visit, bring the patient back, see what came
+// back, and run the team behind it. Each card’s `mock` picks the small picture drawn beside it.
+const people: { title: string; body: string; mock: "desk" | "recall" | "reports" | "team" }[] = [
+  { title: "Appointment booking", body: "Book, check in or move patients from one shared calendar. Every visit lands on the patient’s record.", mock: "desk" },
+  { title: "Patient recall", body: "Ravefort lists who’s due back and what happened on the last call, so your team knows who to ring next and nobody is called twice.", mock: "recall" },
+  { title: "Reports", body: "See how many patients were due back, contacted, booked and came back this month, and what those visits brought in.", mock: "reports" },
+  { title: "Team management", body: "Invite staff and give each person a role. They only see what that role allows, so front desk staff never see clinical notes.", mock: "team" },
+];
+const funnelRows = [
+  { label: "Due back", n: 48 },
+  { label: "Contacted", n: 36 },
+  { label: "Booked", n: 22 },
+  { label: "Came back", n: 18 },
 ];
 const deskRows: { time: string; name: string; pill: Pill }[] = [
   { time: "09:00", name: "Ngozi Adeyemi", pill: { label: "Checked in", c: "status-arrived" } },
@@ -347,8 +355,8 @@ const structuredData = {
 
       <section id="who" class="sec" aria-labelledby="who-h">
         <div class="wrap stack-8">
-          <h2 id="who-h" class="t-title" data-words><Words text="Everyone in your clinic sees what they need." /></h2>
-          <p class="sec-sub lead" data-reveal style="max-width: 32em; --d: 300ms">The owner sees who came back and what they paid, the front desk runs today’s appointments, and the recall team knows who to call.</p>
+          <h2 id="who-h" class="t-title" data-words><Words text="Booking, recall, reports and your team, in one place." /></h2>
+          <p class="sec-sub lead" data-reveal style="max-width: 32em; --d: 300ms">Each part works from the same patient record, so every booking feeds the recall list and every return visit shows up in your reports.</p>
         </div>
         <div class="pc-row" id="who-row" data-reveal-group style="--stagger: 50ms; --d: 250ms">
           {people.map((p, i) => (
@@ -359,32 +367,37 @@ const structuredData = {
               </div>
               <div class="pc-pic" aria-hidden="true">
                 <div class="mini" data-fill>
-                  {i === 0 && (
-                    <>
-                      <div class="tile stack-4">
-                        <span class="t-caption muted">Due back this month</span>
-                        <span class="t-title">48</span>
-                      </div>
-                      <div class="tile line">
-                        <span class="grow stack-6"><span class="t-caption muted">Could be worth</span><span class="bar"></span></span>
-                        <span class="pill" style={pill({ label: "", c: "warning" })}><span class="dot" style={dot({ label: "", c: "warning" })}></span>Estimate</span>
-                      </div>
-                    </>
-                  )}
-                  {i === 1 && deskRows.map((r) => (
+                  {p.mock === "desk" && deskRows.map((r) => (
                     <div class="tile line">
                       <span class="t-caption muted time">{r.time}</span>
                       <span class="grow name">{r.name}</span>
                       <span class="pill" style={pill(r.pill)}><span class="dot" style={dot(r.pill)}></span>{r.pill.label}</span>
                     </div>
                   ))}
-                  {i === 2 && recallRows.map((r) => (
+                  {p.mock === "recall" && recallRows.map((r) => (
                     <div class="tile line">
                       <span class="grow stack-2"><span class="name">{r.name}</span><span class="t-caption muted">{r.note}</span></span>
                       <span class="pill" style={pill(r.pill)}><span class="dot" style={dot(r.pill)}></span>{r.pill.label}</span>
                     </div>
                   ))}
-                  {i === 3 && (
+                  {p.mock === "reports" && (
+                    <>
+                      <div class="tile stack-6">
+                        {funnelRows.map((r) => (
+                          <span class="funnel-row">
+                            <span class="t-caption muted">{r.label}</span>
+                            <span class="funnel-track"><span class="funnel-bar" style={`width: ${(r.n / funnelRows[0].n) * 100}%`}></span></span>
+                            <span class="t-caption name">{r.n}</span>
+                          </span>
+                        ))}
+                      </div>
+                      <div class="tile line">
+                        <span class="grow t-caption muted">Return visits brought in</span>
+                        <span class="name">₦412,000</span>
+                      </div>
+                    </>
+                  )}
+                  {p.mock === "team" && (
                     <>
                       {teamRows.map((r) => (
                         <div class="tile line">
@@ -970,7 +983,10 @@ const structuredData = {
   .tile.line { padding: .75em; display: flex; align-items: center; gap: .75em; }
   .time { width: 3.3333em; flex: none; }
   .name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: .875em; line-height: 1.4286; font-weight: 500; }
-  .bar { width: 6em; height: .5em; border-radius: var(--radius-pill); background: var(--border-strong); }
+  .funnel-row { display: grid; grid-template-columns: 5.5em 1fr 2em; align-items: center; gap: .75em; }
+  .funnel-row .name { text-align: right; }
+  .funnel-track { height: .5em; border-radius: var(--radius-pill); background: var(--secondary); overflow: hidden; }
+  .funnel-bar { display: block; height: 100%; border-radius: var(--radius-pill); background: var(--foreground); }
   .pill { flex: none; padding: .1667em .6667em; border-radius: var(--radius-pill); display: inline-flex; align-items: center; gap: .3333em; white-space: nowrap; font-size: .75em; line-height: 1.3333; font-weight: 500; }
   .dot { width: .5em; height: .5em; border-radius: var(--radius-pill); }
   .avatar { flex: none; width: 2.3333em; height: 2.3333em; box-sizing: border-box; border-radius: var(--radius-pill); background: var(--secondary); display: flex; align-items: center; justify-content: center; font-size: .75em; line-height: 2; font-weight: 600; }
