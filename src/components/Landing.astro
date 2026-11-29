@@ -25,14 +25,14 @@ const to = (hash: string) => (isDemo ? (hash === "#top" ? "/" : `/${hash}`) : ha
 const DEMO_URL = "/demo";
 // Where the demo form posts. For Google Forms, use the form's .../formResponse URL and fill in
 // DEMO_FORM_FIELDS. Empty opens an email with the details instead.
-const DEMO_FORM_ENDPOINT = "";
+const DEMO_FORM_ENDPOINT = "https://docs.google.com/forms/d/e/1FAIpQLSeZdHtIEc5VdSJ9k9-I8JByh2cHMpOd5U60BEn5MBDT04t9LQ/formResponse";
 // Google Forms only: each demo form field and the Google question it fills, as entry.<id>. Get the ids
 // from the form's "Get pre-filled link". A field left out of this list isn't sent.
 const DEMO_FORM_FIELDS: Record<string, string> = {
-  name: "",
-  clinic: "",
-  email: "",
-  phone: "",
+  name: "entry.1882317171",
+  clinic: "entry.1282238026",
+  email: "entry.1209189583",
+  phone: "entry.682971364",
 };
 const CONTACT_EMAIL = "hello@ravefort.com";
 const TALK_URL = `mailto:${CONTACT_EMAIL}`;
