@@ -5,9 +5,12 @@ interface Props {
   contactEmail: string;
   // Where the form posts (for example a Formspree URL). Empty sends the request by email instead.
   formEndpoint?: string;
+  // Google Forms: field name to entry.<id>. When set, answers post under those names.
+  formFields?: Record<string, string>;
   privacyUrl?: string;
 }
-const { contactEmail, formEndpoint = "", privacyUrl = "" } = Astro.props;
+const { contactEmail, formEndpoint = "", formFields = {}, privacyUrl = "" } = Astro.props;
+const googleFields = Object.fromEntries(Object.entries(formFields).filter(([, id]) => id));
 
 const checks = [
   "See who’s due back and how your team follows up on WhatsApp or by phone",
@@ -51,7 +54,7 @@ const checkPath = "M13.03 4.47a.75.75 0 0 1 0 1.06l-6 6a.75.75 0 0 1-1.06 0l-3-3
     </div>
 
     <div class="demo-card" id="demo-card">
-      <form id="demo-form" novalidate data-endpoint={formEndpoint} data-email={contactEmail}>
+      <form id="demo-form" novalidate data-endpoint={formEndpoint} data-fields={JSON.stringify(googleFields)} data-email={contactEmail}>
         <div class="demo-card-head">
           <span class="logo demo-mark" aria-hidden="true">R</span>
           <h2 class="demo-card-title">Book your free demo</h2>
@@ -339,7 +342,20 @@ const checkPath = "M13.03 4.47a.75.75 0 0 1 0 1.06l-6 6a.75.75 0 0 1-1.06 0l-3-3
       if (!valid(steps[total - 1])) return;
       const data = new FormData(form);
       const endpoint = form.dataset.endpoint;
-      if (endpoint) {
+      const fields: Record<string, string> = JSON.parse(form.dataset.fields || "{}");
+      if (endpoint && Object.keys(fields).length) {
+        // Google Forms: send each answer under its entry.<id>, one entry per ticked checkbox.
+        // Google doesn't allow reading the reply from another site (no-cors), so only a network
+        // failure shows as an error. Every choice must match its Google option word for word, or Google
+        // turns the whole response away without saying so.
+        const body = new URLSearchParams();
+        for (const [key, value] of data) if (fields[key] && String(value).trim()) body.append(fields[key], String(value));
+        const sent = await fetch(endpoint, { method: "POST", mode: "no-cors", body }).then(() => true, () => false);
+        if (!sent) {
+          doneTitle.textContent = "We couldn’t send your request";
+          doneText.textContent = `Something went wrong sending your request. Please email us at ${form.dataset.email} instead.`;
+        }
+      } else if (endpoint) {
         const res = await fetch(endpoint, { method: "POST", body: data, headers: { Accept: "application/json" } }).catch(() => null);
         if (!res?.ok) {
           doneTitle.textContent = "We couldn’t send your request";
