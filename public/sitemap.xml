@@ -4,6 +4,12 @@
     <loc>https://ravefort.com/</loc>
   </url>
   <url>
-    <loc>https://ravefort.com/demo</loc>
+    <loc>https://ravefort.com/demo/</loc>
+  </url>
+  <url>
+    <loc>https://ravefort.com/privacy/</loc>
+  </url>
+  <url>
+    <loc>https://ravefort.com/terms/</loc>
   </url>
 </urlset>

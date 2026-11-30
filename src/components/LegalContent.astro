@@ -1,0 +1,93 @@
+---
+// The /privacy/ and /terms/ page bodies. Header and footer come from Landing.astro (page="privacy" | "terms").
+// ponytail: both pages are a plain-language draft. Everything marked [LEGAL REVIEW] needs a lawyer's
+// wording (Nigeria Data Protection Act 2023) before these pages are relied on.
+interface Props {
+  kind: "privacy" | "terms";
+  contactEmail: string;
+  privacyUrl: string;
+  termsUrl: string;
+}
+const { kind, contactEmail, privacyUrl, termsUrl } = Astro.props;
+const mail = `mailto:${contactEmail}`;
+const updated = "30 November 2026";
+---
+
+<section class="legal" aria-labelledby="legal-h">
+  <div class="wrap legal-wrap">
+    <span class="legal-kicker">Legal</span>
+    {kind === "privacy" ? (
+      <>
+        <h1 id="legal-h">Privacy policy</h1>
+        <p class="legal-updated">Last updated {updated}</p>
+
+        <h2>Who we are</h2>
+        <p>Ravefort is clinic software operated by Ravefort Ltd. This policy covers this website (ravefort.com) and the Ravefort app that clinics use. Questions about your information go to <a href={mail}>{contactEmail}</a>.</p>
+
+        <h2>What we collect on this website</h2>
+        <p>When you book a demo, we collect your name, your clinic's name, your email address and your phone number. The demo form is sent through Google Forms. We use these details to arrange and follow up on your demo, and for nothing else.</p>
+        <p>This website loads its fonts from Google Fonts, so your browser connects to Google when you open it.</p>
+
+        <h2>Patient records in Ravefort</h2>
+        <p>Clinics use Ravefort to keep appointments, patient records, recall notes, invoices and reports. The clinic decides what goes into its records and who on its team can see them.</p>
+        <ul>
+          <li>Each clinic's records are kept apart from every other clinic's.</li>
+          <li>Staff join by email invitation, and each person's role decides what they can see and do. Front desk staff never see clinical notes.</li>
+          <li>WhatsApp messages to patients are sent by clinic staff from their own WhatsApp.</li>
+        </ul>
+
+        <h2>How long we keep information</h2>
+        <p>[LEGAL REVIEW] How long demo requests and clinic records are kept, and what happens to a clinic's records when it stops using Ravefort.</p>
+
+        <h2>Nigeria Data Protection Act</h2>
+        <p>[LEGAL REVIEW] Ravefort's role for patient data (processor on behalf of each clinic, which is the controller), the lawful basis for processing, where data is stored, transfers outside Nigeria, breach notification, and registration with the Nigeria Data Protection Commission.</p>
+
+        <h2>Your rights</h2>
+        <p>[LEGAL REVIEW] You can ask to see, correct or delete information we hold about you by emailing <a href={mail}>{contactEmail}</a>. Patients asking about their records should contact their clinic first.</p>
+
+        <h2>Changes</h2>
+        <p>We will update this page when the policy changes and change the date at the top.</p>
+        <p class="legal-see">See also our <a href={termsUrl}>terms</a>.</p>
+      </>
+    ) : (
+      <>
+        <h1 id="legal-h">Terms</h1>
+        <p class="legal-updated">Last updated {updated}</p>
+
+        <h2>Who we are</h2>
+        <p>Ravefort is clinic software operated by Ravefort Ltd. These terms cover this website (ravefort.com). Contact us at <a href={mail}>{contactEmail}</a>.</p>
+
+        <h2>Using this website</h2>
+        <p>This website describes Ravefort and lets clinics book a demo. Booking a demo does not commit you to buying anything. Pricing is shared on the demo.</p>
+
+        <h2>Using Ravefort</h2>
+        <p>[LEGAL REVIEW] Clinics that use Ravefort agree to a separate subscription agreement covering pricing, payment, service availability, support, data ownership, ending the subscription and liability.</p>
+
+        <h2>Your clinic's records</h2>
+        <p>Your clinic's records belong to your clinic. Each clinic's records are kept apart from every other clinic's, and your team's roles decide who can see what. How we handle personal information is set out in our <a href={privacyUrl}>privacy policy</a>.</p>
+
+        <h2>Governing law</h2>
+        <p>[LEGAL REVIEW] Governing law (Federal Republic of Nigeria) and how disputes are resolved.</p>
+
+        <h2>Changes</h2>
+        <p>We will update this page when the terms change and change the date at the top.</p>
+      </>
+    )}
+  </div>
+</section>
+
+<style>
+  .legal { background: var(--secondary); color: var(--foreground); padding: 9.5em 0 6em; }
+  .legal-wrap { max-width: 46em; }
+  .legal-kicker { display: block; font-size: .875em; line-height: 1.4286; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--muted-foreground); margin-bottom: 1.1429em; }
+  .legal h1 { font: 400 clamp(2.5em, 4.2vw, 3.5em)/1.15 "Newsreader", Georgia, serif; letter-spacing: -.02em; }
+  .legal-updated { margin-top: 1em; color: var(--muted-foreground); }
+  .legal h2 { margin-top: 2.5em; font: 600 1.25em/1.4 var(--font-sans); letter-spacing: -.01em; }
+  .legal p, .legal li { margin-top: .75em; font-size: 1.0625em; line-height: 1.6; color: var(--primary); text-wrap: pretty; }
+  .legal ul { margin: .75em 0 0; padding-left: 1.25em; }
+  .legal a { text-decoration: underline; text-underline-offset: .15em; }
+  .legal-see { margin-top: 2.5em; }
+  @media (max-width: 760px) {
+    .legal { padding: 7em 0 4em; }
+  }
+</style>
