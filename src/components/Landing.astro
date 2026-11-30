@@ -2,6 +2,7 @@
 import Words from "./Words.astro";
 import MobileMenu from "./MobileMenu.astro";
 import DemoContent from "./DemoContent.astro";
+import LegalContent from "./LegalContent.astro";
 
 // Ported from "Copy v1" on the Ravefort MVP design canvas (Landing-Copy-v1), with the
 // Copy v1 motion spec: section reveals, hero load, person-card row, How it works (version B), FAQ.
@@ -12,17 +13,22 @@ import DemoContent from "./DemoContent.astro";
 // Version 4 (Figma 258:9385 hero, 258:11101 step cards) is the homepage. Only the page passed
 // `indexed` is open to search; the rest point their canonical at / and carry noindex.
 // page="demo" renders the /demo request page: the same header and footer, with DemoContent as the body.
+// page="privacy" and page="terms" do the same with LegalContent.
 interface Props {
   version?: 1 | 2 | 3 | 4;
   indexed?: boolean;
-  page?: "home" | "demo";
+  page?: "home" | "demo" | "privacy" | "terms";
 }
 const { version = 1, indexed = false, page = "home" } = Astro.props;
 const isDemo = page === "demo";
+const isLegal = page === "privacy" || page === "terms";
+// Every page but the homepage has a plain header and links back to the homepage's sections.
+const isSub = page !== "home";
 // On the demo page, in-page links (#product, #top) point back to the homepage.
-const to = (hash: string) => (isDemo ? (hash === "#top" ? "/" : `/${hash}`) : hash);
-// ponytail: links still to confirm before launch: the app's sign-in URL and Privacy/Terms pages.
-const DEMO_URL = "/demo";
+const to = (hash: string) => (isSub ? (hash === "#top" ? "/" : `/${hash}`) : hash);
+// ponytail: link still to confirm before launch: the app's sign-in URL.
+// GitHub Pages serves /demo/ and redirects /demo to it, so every link uses the slash.
+const DEMO_URL = "/demo/";
 // Where the demo form posts. For Google Forms, use the form's .../formResponse URL and fill in
 // DEMO_FORM_FIELDS. Empty opens an email with the details instead.
 const DEMO_FORM_ENDPOINT = "https://docs.google.com/forms/d/e/1FAIpQLSeZdHtIEc5VdSJ9k9-I8JByh2cHMpOd5U60BEn5MBDT04t9LQ/formResponse";
@@ -41,8 +47,8 @@ const SIGN_IN_URL = "";
 // Empty hides the Log in buttons.
 const LOGIN_URL = "https://app.ravefort.com/login";
 // Empty hides the Legal column until the pages exist.
-const PRIVACY_URL = "";
-const TERMS_URL = "";
+const PRIVACY_URL = "/privacy/";
+const TERMS_URL = "/terms/";
 
 const heroH = "Never lose track of a patient again";
 const heroSub =
@@ -170,11 +176,30 @@ const CITIES = ["Lagos", "Abuja", "Port Harcourt"];
 // Titles cut off around 60 characters, snippets around 160; the cities live in the page.
 const homeDescription =
   "Ravefort is clinic software for Nigeria. Run booking, patient records, recall and reports in one place, and see what each patient is worth. Book a demo.";
-const title = isDemo ? "Book a demo - Ravefort Clinic Operations Software" : "Ravefort - Clinic Operations Software";
-const description = isDemo
-  ? "Book a demo of Ravefort. See how your team would book, follow up and bring patients back, what the owner’s reports show, and get pricing for your clinic."
-  : homeDescription;
-const pageUrl = isDemo ? `${SITE}/demo` : `${SITE}/`;
+const pages = {
+  home: {
+    title: "Ravefort — Clinic Management Software for Clinics in Nigeria",
+    description: homeDescription,
+    path: "/",
+  },
+  demo: {
+    title: "Book a demo - Ravefort Clinic Operations Software",
+    description: "Book a demo of Ravefort. See how your team would book, follow up and bring patients back, what the owner’s reports show, and get pricing for your clinic.",
+    path: "/demo/",
+  },
+  privacy: {
+    title: "Privacy policy - Ravefort",
+    description: "How Ravefort Ltd. collects, uses and protects information from this website and from clinics that use Ravefort, including patient records.",
+    path: "/privacy/",
+  },
+  terms: {
+    title: "Terms - Ravefort",
+    description: "The terms for using the Ravefort website and the Ravefort clinic software, operated by Ravefort Ltd.",
+    path: "/terms/",
+  },
+}[page];
+const { title, description } = pages;
+const pageUrl = `${SITE}${pages.path}`;
 
 // What search engines and AI assistants read about the business and the product.
 const areaServed = [...CITIES.map((name) => ({ "@type": "City", name, containedInPlace: { "@type": "Country", name: "Nigeria" } })), { "@type": "Country", name: "Nigeria" }];
@@ -187,6 +212,7 @@ const structuredData = {
       name: "Ravefort",
       url: SITE,
       email: CONTACT_EMAIL,
+      logo: `${SITE}/logo.png`,
       description: homeDescription,
       areaServed,
     },
@@ -206,14 +232,14 @@ const structuredData = {
       applicationCategory: "BusinessApplication",
       applicationSubCategory: "Clinic management",
       keywords: "clinic software, clinic management software, patient management software, patient retention, patient recall, clinic reports, patient lifetime value, appointment booking, WhatsApp patient messages, Lagos, Abuja, Port Harcourt, Nigeria",
-      potentialAction: { "@type": "ScheduleAction", name: "Book a demo", target: `${SITE}/demo` },
+      potentialAction: { "@type": "ScheduleAction", name: "Book a demo", target: `${SITE}/demo/` },
       operatingSystem: "Web browser",
       areaServed,
       audience: { "@type": "BusinessAudience", audienceType: "Clinics in Lagos, Abuja, Port Harcourt and across Nigeria", geographicArea: areaServed },
       featureList: features.map((f) => `${f.title}: ${f.body}`),
       publisher: { "@id": `${SITE}/#organization` },
     },
-    ...(isDemo ? [] : [{
+    ...(isSub ? [] : [{
       "@type": "FAQPage",
       mainEntity: answeredFaq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
     }]),
@@ -268,7 +294,7 @@ const structuredData = {
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" />
     {version === 4 && <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400&display=swap" />}
   </head>
-  <body class={`v${version}${isDemo ? " page-demo" : ""}`}>
+  <body class={`v${version}${isSub ? ` page-sub page-${page}` : ""}`}>
     <header class="nav" id="nav">
       <nav aria-label="Main" class="wrap nav-row">
         <a href={to("#top")} aria-label="Ravefort home" class="brand"><span class="logo" aria-hidden="true">R</span><span>Ravefort</span></a>
@@ -287,6 +313,8 @@ const structuredData = {
     <main id="top">
       {isDemo ? (
         <DemoContent contactEmail={CONTACT_EMAIL} formEndpoint={DEMO_FORM_ENDPOINT} formFields={DEMO_FORM_FIELDS} privacyUrl={PRIVACY_URL} />
+      ) : isLegal ? (
+        <LegalContent kind={page} contactEmail={CONTACT_EMAIL} privacyUrl={PRIVACY_URL} termsUrl={TERMS_URL} />
       ) : (
       <>
       {version === 4 && (
@@ -482,7 +510,7 @@ const structuredData = {
                   </div>
                   {version === 4 ? (
                     <div class="v4-step-picture">
-                      <video class="v4-step-video" src={v4Pictures[i].video} aria-label={v4Pictures[i].alt} autoplay muted loop playsinline disablepictureinpicture preload="auto"></video>
+                      <video class="v4-step-video" src={v4Pictures[i].video} aria-label={v4Pictures[i].alt} muted loop playsinline disablepictureinpicture preload="none" data-lazy-video></video>
                     </div>
                   ) : <div class="hc-pic" aria-hidden={t.src ? undefined : "true"}>
                     {t.src ? (
@@ -666,8 +694,8 @@ const structuredData = {
       // The glass fades independently of the bar as it crosses back over the hero.
       const nav = document.getElementById("nav")!;
       const hero = document.querySelector<HTMLElement>(".v4-hero");
-      // The demo page has no photo behind the header, so it keeps the solid header from the top.
-      const solid = document.body.classList.contains("page-demo");
+      // The demo and legal pages have no photo behind the header, so they keep the solid header from the top.
+      const solid = document.body.classList.contains("page-sub");
       const tabbing = () => !!nav.querySelector(":focus-visible");
       let lastY = Math.max(0, scrollY);
       let travel = 0;
@@ -712,6 +740,22 @@ const structuredData = {
         { threshold: 0.15 },
       );
       document.querySelectorAll("[data-reveal], [data-reveal-group], [data-words], [data-fill]").forEach((el) => io.observe(el));
+
+      // How it works videos load nothing until they come within about a screen of view, then play,
+      // and pause again once they are well out of view.
+      const videoIo = new IntersectionObserver(
+        (entries) => {
+          for (const e of entries) {
+            const v = e.target as HTMLVideoElement;
+            if (e.isIntersecting) {
+              v.preload = "auto";
+              v.play().catch(() => {});
+            } else v.pause();
+          }
+        },
+        { rootMargin: "600px 0px" },
+      );
+      document.querySelectorAll<HTMLVideoElement>("video[data-lazy-video]").forEach((v) => videoIo.observe(v));
 
       // Stacked cards: as the next card slides over, the one underneath shrinks to 0.96. It follows
       // the scroll position, with no timer, and only while the cards stick (not on phones).
