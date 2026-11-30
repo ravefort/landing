@@ -129,21 +129,19 @@ const OPEN_STEP = 1;
 const faq = [
 // Questions are phrased the way clinic owners search and ask AI assistants, so answers can be quoted
 // as they are. They speak to clinics anywhere in Nigeria; the city focus stays in the footer and structured data.
-  { q: "Who is Ravefort for?", a: "Clinics in Nigeria. It suits any clinic that sees patients more than once and wants them to come back." },
-  { q: "Can any clinic in Nigeria use Ravefort?", a: "Yes. Ravefort runs in a web browser, so there’s nothing to install, wherever your clinic is. Book a demo and we’ll take you through it." },
-  { q: "How does Ravefort reduce missed appointments?", a: "No-shows and late arrivals stand out in the day’s schedule, and the recall list shows everyone who’s overdue, each person once. Your team sends a ready-made WhatsApp message or calls, then notes what happened. Automatic reminders are coming next." },
-  { q: "Can we bring our patient records from Excel or another system?", a: "Yes. Upload them as CSV or Excel files and check every row before it’s saved. Nothing is merged without you deciding." },
-  { q: "Can I see how much each patient has brought into my clinic?", a: "Yes. Each patient’s record adds up what they’ve paid across every visit, so you can see who your most valuable patients are and who has stopped coming." },
-  { q: "What reports does Ravefort give clinic owners?", a: "You see how many patients were due back, how many your team contacted, how many booked and how many came back, along with what those return visits brought in." },
-  { q: "Does Ravefort message patients for us?", a: "Not yet. Your team opens a ready-made WhatsApp message or calls, then notes what happened on the patient’s record." },
-  { q: "Who can see our patients’ information?", a: "Only the people you invite, and only what their role allows. Your records are kept apart from every other clinic’s." },
-  { q: "How is “could be worth” worked out?", a: "It’s an estimate, and always labelled as one. A return only counts once the visit is done and paid." },
-  { q: "What’s coming next?", a: "Online booking for patients and automatic reminders." },
+  { q: "Who is Ravefort for?", a: "Clinics in Nigeria that see patients more than once and want them to come back, including dental, eye care, physiotherapy, dermatology, and general practice clinics." },
+  { q: "Can any clinic in Nigeria use Ravefort?", a: "Yes. Ravefort runs in a web browser, so there is nothing to install wherever your clinic is located. Book a demo and we will walk you through it." },
+  { q: "How does Ravefort reduce missed appointments?", a: "No-shows and late arrivals stand out in the day’s schedule, and the recall list shows everyone who is overdue, each person once. Your team follows up with the patient and logs every call and reply on their record so nobody is missed or called twice. Automatic reminders are coming next." },
+  { q: "Can we send invoices to patients from Ravefort?", a: "Yes. You can create and send invoices directly to patients after any visit or procedure. Every invoice and payment saves to the patient’s record and updates your business reports." },
+  { q: "Can we bring our patient records from Excel or another system?", a: "Yes. Upload your lists as Excel or CSV files and check every row before anything is saved. Nothing is merged without you deciding." },
+  { q: "What reports does Ravefort give clinic owners?", a: "You see how many patients were due back, how many your team contacted, how many booked, and how many returned, along with what those visits and invoices brought in and what each patient has spent with your clinic over time." },
+  { q: "Who can see our patients’ information?", a: "Only the staff you invite, and only what their role allows. Front desk staff never see clinical notes, and your clinic’s records stay separate from every other clinic’s." },
+  { q: "What’s coming next?", a: "Online booking for patients and automatic appointment reminders." },
   { q: "How long does set-up take?", a: "[NEED: typical set-up time.] We go through each step with you on your demo." },
   { q: "Do my staff need training to use Ravefort?", a: "[NEED: what training or onboarding staff get, and how long it takes.]" },
   { q: "Can we use Ravefort on a phone?", a: "[NEED: confirm whether the app works well in a phone browser.]" },
   { q: "What happens if our internet goes down?", a: "[NEED: what staff can still do offline, and what syncs when the connection is back.]" },
-  { q: "How much does Ravefort cost?", a: "We don’t publish prices. We go through pricing with you on your demo, once we’ve seen how your clinic works." },
+  { q: "How much does Ravefort cost?", a: "We do not publish prices. We go through pricing with you on your demo once we have seen how your clinic works." },
 ];
 // Answers still waiting on facts stay off the page and out of what search engines read.
 const answeredFaq = faq.filter((f) => !f.a.includes("[NEED"));
@@ -615,7 +613,7 @@ const structuredData = {
         <div class="wrap">
           <div class="cta-band theme-dark" data-reveal>
             <h2 id="cta-h" class="t-display" style="max-width: 21.1111em; text-wrap: balance; --wd: 150ms" data-words><Words text="See who came back this month," />{" "}<br /><span class="muted"><Words text="and who you’re about to lose." start={6} /></span></h2>
-            <p class="lead" style="max-width: 28em; --d: 600ms" data-reveal>Bookings, follow-ups and reports run from the same records, so you know who your patients are, what they’ve brought in, and who needs a call this week.</p>
+            <p class="lead" style="max-width: 28em; --d: 600ms" data-reveal>Appointments, invoices, patient follow-ups, and business reports all run from the same records. Know everything about your patients, what they have brought in, and who needs a call this week.</p>
             <div class="cta-btns" data-reveal style="--d: 660ms">
               <a class="btn btn-primary" href={DEMO_URL}>Book a demo</a>
               <a class="btn btn-outline" href={TALK_URL}>Talk to us</a>
