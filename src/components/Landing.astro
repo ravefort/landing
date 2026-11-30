@@ -462,7 +462,7 @@ const structuredData = {
           <div class="hc-head">
             <div class="stack-12">
               <span class="kicker" data-reveal>How it works</span>
-              <h2 id="hb-h" class="t-title" data-words><Words text="From scattered records to Ravefort" />{" "}<br /><span class="muted"><Words text="in four steps" start={5} /></span></h2>
+              <h2 id="hb-h" class="t-title" data-words><Words text="From scattered records to Ravefort" />{" "}<br class="hc-br" /><span class="muted"><Words text="in four steps" start={5} /></span></h2>
             </div>
             <p class="lead" style="max-width: 30em; --d: 350ms" data-reveal>Today your patient records live in folders, notebooks, and Excel sheets. On your demo, we bring them into Ravefort with you, checking every record before it is saved.</p>
           </div>
@@ -508,7 +508,7 @@ const structuredData = {
           <div class="hc-head">
             <div class="stack-12">
               <span class="kicker" data-reveal>How it works</span>
-              <h2 id="hb-h" class="t-title" data-words><Words text="From scattered records to Ravefort" />{" "}<br /><span class="muted"><Words text="in four steps" start={5} /></span></h2>
+              <h2 id="hb-h" class="t-title" data-words><Words text="From scattered records to Ravefort" />{" "}<br class="hc-br" /><span class="muted"><Words text="in four steps" start={5} /></span></h2>
             </div>
             <p class="lead" style="max-width: 26em; --d: 350ms" data-reveal>Today your patient records live in folders, notebooks, and Excel sheets. On your demo, we bring them into Ravefort with you, checking every record before it is saved.</p>
           </div>
@@ -1233,6 +1233,8 @@ const structuredData = {
   }
 
   @container (max-width: 760px) {
+    /* On phones the How it works heading flows as one sentence, so "in four steps" follows "Ravefort". */
+    .hc-br { display: none; }
     .wrap { padding: 0 1em; }
     .nav-links, .nav-signin { display: none; }
     .hero { padding: 3em 0 2.5em; }
