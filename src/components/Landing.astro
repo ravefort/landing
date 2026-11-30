@@ -109,11 +109,11 @@ const features = [
 ];
 
 // ponytail: step 1 has no screenshot yet; it shows the canvas's placeholder until one is made.
-const steps: { title: string; body: string; src?: string; alt?: string; note?: string; more: string }[] = [
-  { title: "Set up your clinic", body: "Sign up with your work email and your clinic is ready to use.", note: "From onboarding: the Create your clinic form, filled in.", more: "from your work email" },
-  { title: "Bring your patients", body: "Your existing records come with you, checked before anything is saved.", src: "/shots/import-review.webp", alt: "Reviewing uploaded patient records before they are saved", more: "with the records you keep" },
-  { title: "Set up recall", body: "Ravefort works out who’s due back, so no patient gets forgotten.", src: "/shots/recall.webp", alt: "The Recall board: patients due back sorted into to call, calling, call back and booked", more: "and see who’s due back" },
-  { title: "Invite your team", body: "Everyone works from the same records and sees only what their role allows.", src: "/shots/team.webp", alt: "Team & access: each member with their role and status", more: "each with the right access" },
+const steps: { title: string; body: string; src?: string; alt?: string; note?: string; more?: string }[] = [
+  { title: "Set up your clinic", body: "We set up your clinic workspace with your work email during onboarding so your team can start using it right away.", note: "From onboarding: the Create your clinic form, filled in.", more: "from your work email" },
+  { title: "Bring your patients", body: "Upload your existing patient lists from Excel or CSV. You check every row before anything is saved, and nothing is merged without your say.", src: "/shots/import-review.webp", alt: "Reviewing uploaded patient records before they are saved", more: "with the records you keep" },
+  { title: "Turn on recall and invoicing", body: "Set how often patients should come back and start sending invoices from the same system, so no patient or payment gets forgotten.", src: "/shots/recall.webp", alt: "The Recall board: patients due back sorted into to call, calling, call back and booked" },
+  { title: "Invite your team", body: "Add your staff and configure each person’s role. Everyone works from the same records and sees only what their role allows.", src: "/shots/team.webp", alt: "Team & access: each member with their role and status", more: "with the right access" },
 ];
 // Each step's video carries its own background, fills the whole picture panel and plays as a muted loop.
 const v4Pictures = [
@@ -464,19 +464,19 @@ const structuredData = {
               <span class="kicker" data-reveal>How it works</span>
               <h2 id="hb-h" class="t-title" data-words><Words text="From scattered records to Ravefort" />{" "}<br /><span class="muted"><Words text="in four steps" start={5} /></span></h2>
             </div>
-            <p class="lead" style="max-width: 30em; --d: 350ms" data-reveal>Today your patients live in folders, notebooks and WhatsApp chats. On your demo, we bring them into Ravefort with you, checking every record before it’s saved.</p>
+            <p class="lead" style="max-width: 30em; --d: 350ms" data-reveal>Today your patient records live in folders, notebooks, and Excel sheets. On your demo, we bring them into Ravefort with you, checking every record before it is saved.</p>
           </div>
           <!-- After Clay: each step card sticks under the top bar and the next one slides over it. -->
           <div class="hc-stack">
             {steps.map((t, i) => {
               const titleWords = t.title.split(" ").length;
-              const moreWords = t.more.split(" ").length;
+              const moreWords = t.more ? t.more.split(" ").length : 0;
               const after = (titleWords + moreWords) * 50;
               return (
                 <article class:list={["hc-card", { "theme-dark": i === 3 }]} style={`--n: ${i}`}>
                   <div class="hc-text">
                     <span class="hc-pill" data-reveal>Step {i + 1}</span>
-                    <h3 class="hc-h3" data-words style="--wd: 80ms"><Words text={t.title} />{" "}<br /><span class="muted"><Words text={t.more} start={titleWords} /></span></h3>
+                    <h3 class="hc-h3" data-words style="--wd: 80ms"><Words text={t.title} />{t.more && <>{" "}<br /><span class="muted"><Words text={t.more} start={titleWords} /></span></>}</h3>
                     <p class="body" style={`max-width: 27.5em; --d: ${after}ms`} data-reveal>{t.body}</p>
                     <div class="hc-cta" style={`--d: ${after + 60}ms`} data-reveal><a class="btn btn-primary" href={DEMO_URL}>Book a demo</a></div>
                   </div>
@@ -510,7 +510,7 @@ const structuredData = {
               <span class="kicker" data-reveal>How it works</span>
               <h2 id="hb-h" class="t-title" data-words><Words text="From scattered records to Ravefort" />{" "}<br /><span class="muted"><Words text="in four steps" start={5} /></span></h2>
             </div>
-            <p class="lead" style="max-width: 26em; --d: 350ms" data-reveal>Today your patients live in folders, notebooks and WhatsApp chats. On your demo, we bring them into Ravefort with you, checking every record before it’s saved.</p>
+            <p class="lead" style="max-width: 26em; --d: 350ms" data-reveal>Today your patient records live in folders, notebooks, and Excel sheets. On your demo, we bring them into Ravefort with you, checking every record before it is saved.</p>
           </div>
           <!-- After Intercom: the picture on the left, the steps on the right. The open step sits on a grey block
                with a line along its top, and the picture's panel takes a grey of its own per step. -->
@@ -553,7 +553,7 @@ const structuredData = {
               <h2 id="hb-h" class="t-title" style="text-wrap: balance" data-words><Words text="From scattered records to Ravefort" />{" "}<br /><span class="muted"><Words text="in four steps" start={5} /></span></h2>
             </div>
             <div class="hb-head-end">
-              <p class="lead" style="max-width: 26em; --d: 350ms" data-reveal>Today your patients live in folders, notebooks and WhatsApp chats. On your demo, we bring them into Ravefort with you, checking every record before it’s saved.</p>
+              <p class="lead" style="max-width: 26em; --d: 350ms" data-reveal>Today your patient records live in folders, notebooks, and Excel sheets. On your demo, we bring them into Ravefort with you, checking every record before it is saved.</p>
               <a class="btn btn-primary" href={DEMO_URL} data-reveal style="--d: 410ms">Book a demo</a>
             </div>
           </div>
