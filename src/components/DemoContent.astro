@@ -1,4 +1,5 @@
 ---
+import Logo from "./Logo.astro";
 // The /demo page body: a dark hero with what the demo covers beside a four-field request form,
 // then what happens on the demo. Header and footer come from Landing.astro (page="demo").
 interface Props {
@@ -43,7 +44,7 @@ const checkPath = "M13.03 4.47a.75.75 0 0 1 0 1.06l-6 6a.75.75 0 0 1-1.06 0l-3-3
     <div class="demo-card" id="demo-card">
       <form id="demo-form" novalidate data-endpoint={formEndpoint} data-fields={JSON.stringify(googleFields)} data-email={contactEmail}>
         <div class="demo-card-head">
-          <span class="logo demo-mark" aria-hidden="true">R</span>
+          <span class="logo demo-mark" aria-hidden="true"><Logo variant="mark" /></span>
           <h2 class="demo-card-title">Book your free demo</h2>
         </div>
 
