@@ -4,6 +4,7 @@ import MobileMenu from "./MobileMenu.astro";
 import DemoContent from "./DemoContent.astro";
 import LegalContent from "./LegalContent.astro";
 import Logo from "./Logo.astro";
+import ClarityConsent from "./ClarityConsent.astro";
 
 // Ported from "Copy v1" on the Ravefort MVP design canvas (Landing-Copy-v1), with the
 // Copy v1 motion spec: section reveals, hero load, person-card row, How it works (version B), FAQ.
@@ -50,6 +51,9 @@ const LOGIN_URL = "https://app.ravefort.com/login";
 // Empty hides the Legal column until the pages exist.
 const PRIVACY_URL = "/privacy/";
 const TERMS_URL = "/terms/";
+// Microsoft Clarity project ID (clarity.microsoft.com > Settings > Setup). Empty turns Clarity, its
+// consent banner and the footer's Cookie settings link off. Clarity only loads after a visitor accepts.
+const CLARITY_ID = "zp3p2jljd0";
 
 const heroH = "Never lose track of a patient again";
 const heroSub =
@@ -675,6 +679,7 @@ const structuredData = {
               <ul>
                 {PRIVACY_URL && <li><a href={PRIVACY_URL}>Privacy policy</a></li>}
                 {TERMS_URL && <li><a href={TERMS_URL}>Terms</a></li>}
+                {CLARITY_ID && <li><a href="#" data-cookie-settings>Cookie settings</a></li>}
               </ul>
             </nav>
           )}
@@ -684,6 +689,8 @@ const structuredData = {
         </div>
       </div>
     </footer>
+
+    <ClarityConsent projectId={CLARITY_ID} privacyUrl={PRIVACY_URL} termsUrl={TERMS_URL} />
 
     <script>
       const reduce = matchMedia("(prefers-reduced-motion: reduce)");

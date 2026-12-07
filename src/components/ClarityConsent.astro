@@ -1,0 +1,108 @@
+---
+// Microsoft Clarity, loaded only after the visitor accepts. The privacy policy (section 11) promises a
+// clear accept or reject choice before any non-essential cookie, so nothing from Clarity loads until then.
+// The choice is kept in localStorage; the footer's "Cookie settings" link ([data-cookie-settings]) reopens it.
+// A non-modal card in the bottom-left corner (a sheet along the bottom on phones), so the page stays readable
+// and usable. No choice means nothing loads; the banner shows again on the next visit.
+interface Props {
+  projectId: string;
+  privacyUrl: string;
+  termsUrl: string;
+}
+const { projectId, privacyUrl, termsUrl } = Astro.props;
+---
+
+{projectId && (
+  <dialog class="consent" id="consent" aria-labelledby="consent-h" aria-describedby="consent-p" data-clarity={projectId}>
+    <h2 id="consent-h" class="consent-h">Your Ravefort privacy settings</h2>
+    <p id="consent-p" class="consent-p">We use cookies to understand how visitors use this site, so we can improve it. You can change your choice any time in <a href="#" data-cookie-settings>cookie settings</a>.</p>
+    <div class="consent-links">
+      <a href={privacyUrl}>Privacy policy</a>
+      <a href={termsUrl}>Terms</a>
+    </div>
+    <div class="consent-btns">
+      <button type="button" class="consent-btn consent-btn-out" data-consent="denied">Reject</button>
+      <button type="button" class="consent-btn consent-btn-pri" data-consent="granted">Accept</button>
+    </div>
+  </dialog>
+)}
+
+<script>
+  const KEY = "rf-analytics-consent";
+  const box = document.getElementById("consent") as HTMLDialogElement | null;
+  if (box) {
+    const id = box.dataset.clarity!;
+    const load = () => {
+      const w = window as any;
+      if (w.clarity) return;
+      w.clarity = function (...args: unknown[]) { (w.clarity.q = w.clarity.q || []).push(args); };
+      const s = document.createElement("script");
+      s.async = true;
+      s.src = `https://www.clarity.ms/tag/${encodeURIComponent(id)}`;
+      document.head.appendChild(s);
+      w.clarity("consentv2", { ad_Storage: "denied", analytics_Storage: "granted" });
+    };
+    const open = () => { if (!box.open) box.show(); };
+    const choice = localStorage.getItem(KEY);
+    if (choice === "granted") load();
+    else if (choice !== "denied") open();
+
+    box.querySelectorAll<HTMLButtonElement>("[data-consent]").forEach((b) =>
+      b.addEventListener("click", () => {
+        const v = b.dataset.consent!;
+        const had = localStorage.getItem(KEY);
+        localStorage.setItem(KEY, v);
+        box.close();
+        if (v === "granted") load();
+        // Withdrawing consent: tell Clarity to clear its cookies, then reload so its script is gone.
+        else if (had === "granted") {
+          (window as any).clarity?.("consent", false);
+          location.reload();
+        }
+      }),
+    );
+    document.querySelectorAll("[data-cookie-settings]").forEach((a) =>
+      a.addEventListener("click", (e) => { e.preventDefault(); open(); }),
+    );
+  }
+</script>
+
+<style is:global>
+  .consent {
+    box-sizing: border-box;
+    position: fixed; z-index: 60; inset: auto auto 1.5em 1.5em; margin: 0;
+    width: min(28em, calc(100% - 3em)); max-width: none; max-height: calc(100% - 3em);
+    padding: 1.5em 1.5em 1.25em;
+    background: #fff; color: #0a0a0a;
+    border: 1px solid rgba(0, 0, 0, 0.06); border-radius: 1.25em;
+    box-shadow: 0 16px 48px rgba(0, 0, 0, 0.16);
+    overflow: auto;
+  }
+  .consent-h { font: 600 1.0625em/1.3 var(--font-sans); letter-spacing: -0.01em; margin: 0 0 .5em; }
+  .consent-p { font-size: .9375em; line-height: 1.5; color: #262626; margin: 0; }
+  .consent a { color: inherit; }
+  .consent-p a { text-decoration: underline; text-underline-offset: 3px; }
+  .consent-links { display: flex; gap: 1.5em; margin: 1em 0; font-size: .875em; }
+  .consent-links a:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .consent-btns { display: flex; gap: .625em; }
+  .consent-btn {
+    flex: 1; height: 2.75em; border-radius: .625em;
+    font: 600 .9375em/1 var(--font-sans); cursor: pointer;
+    transition: background-color .15s var(--ease-out), transform .15s var(--ease-out);
+  }
+  .consent-btn-pri { background: #000; color: #fff; border: 0; }
+  .consent-btn-out { background: #fff; color: #0a0a0a; border: 1px solid #d4d4d4; }
+  @media (hover: hover) {
+    .consent-btn-pri:hover { background: #262626; }
+    .consent-btn-out:hover { background: #f5f5f5; }
+  }
+  .consent-btn:active { transform: scale(0.98); }
+  .consent-btn:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+  @media (prefers-reduced-motion: no-preference) {
+    .consent[open] { animation: consent-in .3s var(--ease-out); }
+  }
+  @keyframes consent-in { from { opacity: 0; transform: translateY(8px) scale(0.98); } }
+  @media (max-width: 480px) {
+    .consent { inset: auto .75em .75em .75em; width: auto; padding: 1.25em; }
+  }
+</style>
