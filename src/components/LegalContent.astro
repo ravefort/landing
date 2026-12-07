@@ -13,7 +13,7 @@ interface Props {
 }
 const { kind, contactEmail, privacyUrl, termsUrl } = Astro.props;
 const mail = `mailto:${contactEmail}`;
-const updated = "30 November 2026";
+const updated = "7 December 2026";
 ---
 
 <section class="legal" aria-labelledby="legal-h">
@@ -40,6 +40,7 @@ const updated = "30 November 2026";
           <li><strong>Clinic accounts:</strong> the names, email addresses and roles of clinic staff who are invited to Ravefort, and records of what they do in the app.</li>
           <li><strong>Clinic records:</strong> the patient information a clinic enters or uploads, such as names, contact details, appointments, visit history, recall notes, invoices and payments, and clinical notes. Health information is sensitive personal data under the NDPA.</li>
           <li><strong>Technical data:</strong> information your browser sends when you use the website or the app, such as your IP address, browser type and the time of your visit. We use it to keep the service secure and working.</li>
+          <li><strong>Website usage data:</strong> if you accept analytics cookies, how you use this website, such as the pages you visit, your clicks and scrolling, your device and browser, and your approximate location from your IP address. See section 11.</li>
         </ul>
 
         <h2>4. How we process it</h2>
@@ -50,13 +51,14 @@ const updated = "30 November 2026";
           <li>To arrange and follow up on your demo, because you asked us to (consent, and steps before a contract).</li>
           <li>To provide Ravefort to clinics, set up staff accounts and send service messages (performance of our contract with the clinic).</li>
           <li>To keep Ravefort secure, prevent misuse and fix problems (our legitimate interests).</li>
+          <li>To understand how visitors use this website and improve it, with Microsoft Clarity (your consent, which you can withdraw at any time).</li>
           <li>To meet tax, accounting and other legal duties (legal obligation).</li>
         </ul>
         <p>Health information is sensitive personal data under section 30 of the NDPA and is confidential under section 26 of the National Health Act 2014. Each clinic is responsible for having a lawful basis, including any consent it needs, for the patient data it puts into Ravefort, and for telling its patients how their data is used. We keep patient information confidential, do not use it for our own purposes, and disclose it only on the clinic's instructions or where the law requires. We never sell personal data or use it for advertising.</p>
 
         <h2>6. Who can access it, and why</h2>
         <ul>
-          <li><strong>Service providers</strong> who help us run Ravefort, such as our cloud hosting provider (Amazon Web Services) and Google, which receives demo requests through Google Forms. They may only use the data to provide their service to us, under written contracts that require them to protect it.</li>
+          <li><strong>Service providers</strong> who help us run Ravefort, such as our cloud hosting provider (Amazon Web Services) Google, which receives demo requests through Google Forms, and Microsoft, which runs Clarity website analytics if you accept it. They may only use the data to provide their service to us, under written contracts that require them to protect it.</li>
           <li><strong>Ravefort staff</strong> who need access to set up, run or support the service, under a duty of confidentiality.</li>
           <li><strong>Authorities</strong>, when a court order or Nigerian law requires it.</li>
           <li><strong>A buyer or successor</strong> if Ravefort Ltd. is merged or sold, under the same protections set out in this policy.</li>
@@ -88,7 +90,8 @@ const updated = "30 November 2026";
         <p>If you are unhappy with how we handle your data, please email us first so we can put it right. You also have the right to lodge a complaint with the Nigeria Data Protection Commission at any time, at <a href="https://ndpc.gov.ng" rel="noopener">ndpc.gov.ng</a>.</p>
 
         <h2>11. Cookies</h2>
-        <p>This website does not set cookies or use analytics or advertising trackers, so it does not ask for cookie consent. The Ravefort app uses only necessary cookies and browser storage that keep you signed in and the app secure. These do not store patient information. If we ever add other cookies, we will ask for your consent first, with a clear accept or reject choice.</p>
+        <p>This website uses Microsoft Clarity, an analytics service from Microsoft, to see how visitors use the site so we can improve it. Clarity records how you move, click and scroll, and the pages you visit, and sets cookies to recognise your browser between visits. It does not record what you type into forms. We only load Clarity if you choose Accept on the cookie banner; if you choose Reject, or make no choice, it is not loaded and no analytics cookies are set. We keep your choice in your browser's storage. You can change it at any time through Cookie settings at the bottom of every page. Microsoft processes this data in the United States, as described in section 7, and you can read how it uses it in the <a href="https://privacy.microsoft.com/privacystatement" rel="noopener">Microsoft Privacy Statement</a>. We do not use advertising trackers.</p>
+        <p>The Ravefort app uses only necessary cookies and browser storage that keep you signed in and the app secure. These do not store patient information.</p>
 
         <h2>12. Children</h2>
         <p>This website and Ravefort accounts are for clinics and their staff, not for children. Clinics may keep records of patients under 18. Under section 31 of the NDPA, the clinic is responsible for getting the consent of a parent or guardian where it is needed.</p>
