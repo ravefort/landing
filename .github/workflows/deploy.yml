@@ -37,3 +37,25 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+
+  # Tells Bing (and the other IndexNow engines: Yandex, Seznam, Naver) that the
+  # sitemap's pages changed, so ChatGPT Search sees updates without waiting for a crawl.
+  # The key file lives at public/<key>.txt; it is public by design.
+  indexnow:
+    needs: deploy
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - name: Ping IndexNow
+        env:
+          KEY: 1b38dd1d70bef2ab106119c427f31037
+          HOST: ravefort.com
+        run: |
+          sleep 30
+          urls=$(curl -fsS "https://$HOST/sitemap.xml" | grep -o '<loc>[^<]*</loc>' | sed -e 's/<loc>//' -e 's/<\/loc>//' | jq -R . | jq -s -c .)
+          body=$(jq -n -c --arg host "$HOST" --arg key "$KEY" --argjson urls "$urls" \
+            '{host:$host, key:$key, keyLocation:"https://\($host)/\($key).txt", urlList:$urls}')
+          echo "$body"
+          curl -sS -o /dev/null -w "IndexNow HTTP %{http_code}\n" -X POST \
+            -H "Content-Type: application/json; charset=utf-8" \
+            --data "$body" https://api.indexnow.org/indexnow
