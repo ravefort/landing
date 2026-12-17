@@ -161,8 +161,9 @@ const navLinks = [
   ["#product", "Product"],
   ["#how", "How it works"],
   ["#who", "Who it’s for"],
+  ["/blog/", "Blog"],
   ["#questions", "FAQ"],
-].map(([href, label]) => [to(href), label]);
+].map(([href, label]) => [href.startsWith("#") ? to(href) : href, label]);
 
 const pill = (p: Pill) => `background: var(--${p.c}-soft);`;
 const dot = (p: Pill) => `background: var(--${p.c});`;
@@ -640,7 +641,9 @@ const structuredData = {
         </div>
       </section>
 
-      <!-- ponytail: outcome claim chosen by Sesan (31 Oct). Back it with pilot evidence before launch, e.g. "[n] more patients back in 3 months". -->
+      </>
+      )}
+      {(page === "home" || page === "guide") && (
       <section id="demo" class="cta-sec" aria-labelledby="cta-h">
         <div class="wrap">
           <div class="cta-band theme-dark" data-reveal>
@@ -653,7 +656,6 @@ const structuredData = {
           </div>
         </div>
       </section>
-      </>
       )}
     </main>
 
@@ -672,7 +674,7 @@ const structuredData = {
             <ul>
               <li><a href={DEMO_URL}>Book a demo</a></li>
               {SIGN_IN_URL && <li><a href={SIGN_IN_URL}>Sign in</a></li>}
-              <li><a href="/guides/">Guides</a></li>
+              <li><a href="/blog/">Blog</a></li>
               <li><a href={to("#questions")}>FAQ</a></li>
             </ul>
           </nav>
@@ -1358,7 +1360,7 @@ const structuredData = {
      washing it out, carries a light tint that is brighter at the top, a bright rim with a specular
      line along the top edge, a soft sheen from the top left, and a shadow that lifts it off the page. */
   .v4 .nav-links {
-    flex: none; width: 27.375em; height: 3.5em; box-sizing: border-box;
+    flex: none; width: auto; height: 3.5em; box-sizing: border-box;
     justify-content: center; align-items: flex-start; gap: 2em; padding: 1em 2em;
     position: relative; isolation: isolate; border-radius: var(--radius-pill);
     background: linear-gradient(180deg, rgba(255,255,255,.24), rgba(255,255,255,.08));
@@ -1378,6 +1380,11 @@ const structuredData = {
   .v4 .nav-links a { flex: none; color: #fff; font-size: 1em; line-height: 1.5; font-weight: 500; white-space: nowrap; text-shadow: 0 1px 2px rgba(0,0,0,.18); }
   .v4 .nav-end { margin-left: 0; }
   .v4 .nav .btn-sm { font-size: 1em; line-height: 1.5; font-weight: 600; height: 2.75em; padding: 0 1.25em; gap: .5em; }
+  @media (min-width:761px) and (max-width:1024px) {
+    .v4 .nav-row { gap:12px; padding-inline:16px; }
+    .v4 .nav-links { gap:16px; padding-inline:16px; font-size:14px; }
+    .v4 .nav .btn-sm { font-size:14px; padding-inline:14px; }
+  }
   /* The bar slides and fades as one piece; its permanent glass layer fades separately. */
   .v4 .nav { background: transparent; transform: translateY(0); opacity: 1; transition: transform 280ms var(--ease-out), opacity 200ms var(--ease-out); }
   .v4 .nav::before { content: ""; position: absolute; inset: 0; pointer-events: none; background: rgba(255,255,255,.72); box-shadow: 0 1px 0 rgba(23,23,23,.06); -webkit-backdrop-filter: blur(16px) saturate(180%); backdrop-filter: blur(16px) saturate(180%); opacity: 0; transition: opacity 240ms var(--ease-out); }

@@ -1,0 +1,288 @@
+---
+import Comments from "@gravity-ui/icons/svgs/comments.svg";
+import FileText from "@gravity-ui/icons/svgs/file-text.svg";
+import ListCheck from "@gravity-ui/icons/svgs/list-check.svg";
+import ChevronRight from "@gravity-ui/icons/svgs/chevron-right.svg";
+import Landing from "../../components/Landing.astro";
+import type { MarkdownInstance } from "astro";
+type Post = MarkdownInstance<{category:string; content_type:string; title:string; meta_title:string; meta_description:string; slug:string; author:string; last_updated:string}>;
+export function getStaticPaths() {
+  const posts = Object.values(import.meta.glob<Post>("../../guides/*.md", { eager:true }));
+  return [
+    {params:{slug:undefined}, props:{posts}},
+    ...posts.map(post => ({params:{slug:post.frontmatter.slug.split("/")[2]}, props:{post,posts}}))
+  ];
+}
+const {post, posts} = Astro.props as {post?:Post; posts?:Post[]};
+const info = post?.frontmatter;
+const articleTitle = post?.getHeadings()[0].text;
+const Content = post?.Content;
+const guide = info ? { title:info.meta_title, description:info.meta_description, path:info.slug } :
+  {title:"Blog | Ravefort", description:"How Nigerian clinics follow up with patients, track return visits and match payments to care.", path:"/blog/"};
+const details = (item:Post) => {
+ const slug=item.frontmatter.slug;
+ const [photo,alt]=slug.includes("recall")?["return-visit-2400","A patient and her dentist talking during a return visit"]:slug.includes("excel")?["hero-desk","Two colleagues reviewing records on a computer"]:["hero-clinic-2400","Clinic owner reviewing figures on her laptop"];
+ return {category:item.frontmatter.category,photo:"/photos/"+photo+".webp",alt,time:Math.ceil(item.rawContent().split(/\s+/).length/220)};
+};
+const resources = [
+  {icon:Comments,label:"WhatsApp and phone scripts",href:"/blog/6-month-dental-recall-playbook-nigeria/#four-polite-whatsapp-and-phone-scripts-for-nigerian-dental-clinics"},
+  {icon:FileText,label:"Patient list template",href:"/blog/import-clinic-patient-records-excel-safely/#a-simple-excel-or-csv-template"},
+  {icon:ListCheck,label:"End-of-day checklist",href:"/blog/prevent-front-desk-revenue-leakage-clinic-nigeria/#the-10-minute-end-of-day-reconciliation-checklist"}
+];
+const link=encodeURIComponent(Astro.url.href);
+---
+<Landing version={4} indexed page="guide" guide={guide}>
+  <div class={info?"editorial":"blog-index"}>
+    {Content && info ? (
+      <article>
+        <nav class="guide-crumb" aria-label="Breadcrumb">
+          <a href="/blog/">Blog</a>
+          <ChevronRight aria-hidden="true" />
+          <span aria-current="page">{articleTitle}</span>
+        </nav>
+        <div class="tag"><span>{info.category}</span>{info.content_type}</div>
+
+        <h1>{articleTitle}</h1>
+        <p class="deck">{guide.description}</p>
+        <img class="cover" src={details(post!).photo} alt={details(post!).alt} fetchpriority="high"/>
+        <div class="credits">
+          <div><small>Written by</small>{info.author}</div>
+          <div><small>Published on</small><time datetime={info.last_updated}>{new Date(info.last_updated).toLocaleDateString("en-GB",{dateStyle:"medium",timeZone:"UTC"})}</time></div>
+          <div><small>Reading time</small>{details(post!).time} min read</div>
+          <div class="shares">
+            <button type="button" data-copy aria-live="polite"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="3"/><path d="M15 6V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"/></svg><span>Copy link</span></button>
+            {[[ "X","https://twitter.com/intent/tweet?url=","𝕏"],["Facebook","https://www.facebook.com/sharer/sharer.php?u=","f"],["LinkedIn","https://www.linkedin.com/sharing/share-offsite/?url=","in"]].map(([name,url,label])=><a target="_blank" rel="noopener noreferrer" aria-label={"Share on "+name} href={url+link}>{label}</a>)}
+          </div>
+        </div>
+        <div class="columns">
+          <div class="reading"><h2 id="introduction">Introduction</h2><Content /></div>
+          <aside class="article-sidebar">
+          <nav class="contents" aria-label="In this article">
+            <h3>In this article</h3>
+            <a href="#introduction">Introduction</a>
+            {post!.getHeadings().filter(h=>h.depth===2).map(h=><a href={"#"+h.slug}>{h.text}</a>)}
+          </nav>
+          <div class="sidebar-demo">
+            <a class="btn btn-primary" href="/demo/">Book a demo</a>
+          </div>
+          </aside>
+        </div>
+        <section class="related"><div><small>More articles</small><h2>From the blog</h2><a class="btn btn-primary action" href="/blog/">View all posts</a></div>
+          {posts?.filter(item=>item.frontmatter.slug!==info.slug).map(item=><a href={item.frontmatter.slug}><img loading="lazy" src={details(item).photo} alt=""/><div class="tag">{details(item).category} · {details(item).time} min read</div><h3>{item.getHeadings()[0].text}</h3></a>)}
+        </section>
+        <script type="application/ld+json" set:html={JSON.stringify({"@context":"https://schema.org","@type":"Article",headline:info.title,dateModified:info.last_updated,author:{"@id":"https://ravefort.com/#organization"},url:Astro.url.href})}/>
+      </article>
+    ) : (
+      <>
+        <section class="blog-intro">
+          <div class="wrap">
+            <p class="blog-label">Ravefort Blog</p>
+            <h1>Running a clinic in Nigeria</h1>
+            <p>How do you know if a patient came back after a reminder? See how clinics follow up, keep track of treatment and check what patients paid.</p>
+          </div>
+        </section>
+        <section class="wrap blog-grid" aria-label="Latest articles">
+          {posts?.map(item => {
+            const f = item.frontmatter;
+            const {photo,time} = details(item);
+            return (
+              <article>
+                <a class="post-card" href={f.slug}>
+                  <img src={photo.replace("-2400","-1280")} alt="" width="600" height="400" />
+                  <div class="post-topic">{f.category} · {f.content_type}</div>
+                  <h2>{item.getHeadings()[0].text}</h2>
+                  <p>{f.meta_description}</p>
+                  <div class="post-meta">
+                    <time datetime={f.last_updated}>{new Date(f.last_updated).toLocaleDateString("en-GB",{dateStyle:"long",timeZone:"UTC"})}</time>
+                    <span aria-hidden="true">·</span> {time} min read
+                  </div>
+                </a>
+              </article>
+            );
+          })}
+        </section>
+        <section class="blog-resources" aria-labelledby="resources-title">
+          <div class="wrap">
+            <h2 id="resources-title">Tools for your clinic</h2>
+            <p>Jump straight to the scripts, template and checklist in these articles.</p>
+            <div class="resource-links">
+              {resources.map(({icon:Icon,label,href})=>(
+                <a href={href}><span><Icon aria-hidden="true" /></span>{label}</a>
+              ))}
+            </div>
+          </div>
+        </section>
+      </>
+    )}
+  </div>
+</Landing>
+<style is:global>
+.blog-index{padding-top:5.5em;color:var(--foreground);font-family:var(--font-sans)}
+.blog-intro,.blog-resources{background:var(--secondary);padding-block:clamp(48px,6vw,82px)}
+.blog-index p,.post-meta{font-size:16px;line-height:1.6;color:color-mix(in srgb,var(--foreground) 70%,var(--background))}
+.blog-intro .blog-label{font-size:13px;font-weight:600;letter-spacing:.045em;text-transform:uppercase}
+.blog-label span{margin-inline:5px;color:var(--muted-foreground)}
+.blog-index h1,.blog-index h2,.resource-links a{font:400 clamp(40px,4.6vw,60px)/1.1 Newsreader,Georgia,serif;letter-spacing:-.03em;text-wrap:balance}
+.blog-intro h1{margin:18px 0 12px}
+.blog-grid,.resource-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(28px,4vw,60px)}
+.blog-index .blog-grid{padding-block:clamp(56px,7vw,96px)}
+.post-card{display:flex;flex-direction:column;height:100%;border-radius:16px}
+.post-card img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:16px;display:block}
+.post-card h2,.resource-links a{font-size:clamp(25px,2vw,28px);line-height:1.18;letter-spacing:-.022em}
+.post-topic{margin-top:20px;font-size:13px;font-weight:500;line-height:1.55;color:var(--primary)}
+.post-card h2{margin:10px 0 16px}
+.post-card:hover h2,.post-card:focus-visible h2{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.post-meta{margin-top:auto;padding-top:24px;display:flex;align-items:center;gap:8px;font-size:13px}
+.blog-resources{text-align:center}
+.blog-resources h2{margin-bottom:16px;font-size:clamp(36px,4vw,52px)}
+.resource-links{margin-top:40px;gap:20px}
+.resource-links a{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:22px;border:1px solid var(--border);border-radius:16px;background:var(--background);padding:36px 16px;font-size:24px}
+.resource-links a:hover{border-color:var(--muted-foreground)}
+.resource-links span{display:grid;place-items:center;width:76px;height:76px;border-radius:50%;background:var(--secondary)}
+.resource-links svg{width:32px;height:32px}
+@media(max-width:900px){
+  .blog-grid{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:44px}
+  .resource-links{grid-template-columns:1fr;gap:12px}
+  .resource-links a{flex-direction:row;text-align:left;justify-content:flex-start;padding:16px;gap:16px;font-size:22px}
+  .resource-links span{flex:none;width:44px;height:44px}
+  .resource-links svg{width:22px;height:22px}
+}
+@media(max-width:640px){
+  .blog-grid{grid-template-columns:1fr}
+  .blog-index .wrap{padding-inline:20px}
+  .blog-index .blog-grid{padding-block:40px 56px}
+  .post-meta{padding-top:16px}
+  .blog-intro h1{font-size:42px}
+}
+
+.reading {margin:auto;max-width:820px;padding:clamp(116px,12vw,180px) 5% 110px;box-sizing:content-box;font:400 clamp(17px,1.3vw,19px)/1.7 var(--font-sans);overflow-wrap:anywhere}
+.reading .by{font-size:14px;color:var(--muted-foreground);margin-bottom:28px}
+.reading h1,.reading h2{font:400 clamp(38px,5vw,62px)/1.06 Newsreader,Georgia,serif;letter-spacing:-.035em;text-wrap:balance;margin:0 0 24px}
+.reading h2{font-size:clamp(29px,3vw,39px);margin:1.45em 0 .45em}
+.reading h3{font-size:1.12em;line-height:1.4;margin:1.6em 0 .5em}
+.reading p,.reading ul,.reading ol,.reading blockquote,.reading table{margin:0 0 1.15em}
+.reading ul,.reading ol{padding-left:1.35em;list-style:disc}
+.reading ol{list-style:decimal}
+.reading li{margin:.5em 0}
+.reading hr{margin:2.5em 0;border:0;border-top:1px solid var(--border)}
+.reading a{text-decoration:underline;text-underline-offset:4px}
+.reading blockquote{background:var(--secondary);border-left:3px solid var(--primary);padding:20px}
+.reading blockquote p{margin:0}
+.reading table{display:block;max-width:100%;overflow:auto;border-collapse:collapse;font-size:15px;line-height:1.5}
+.reading th,.reading td{min-width:125px;text-align:left;padding:12px;border:1px solid var(--border);vertical-align:top}
+.reading th,.reading code{background:var(--secondary)}
+.reading code{white-space:normal;font-size:.92em}
+.reading .task-list-item{list-style:none}
+</style>
+<script>
+const copy=document.querySelector<HTMLButtonElement>('[data-copy]');
+copy?.addEventListener('click',async()=>{
+ const label=copy.querySelector('span')!;
+ try{await navigator.clipboard.writeText(location.origin+location.pathname);label.textContent='Copied!';setTimeout(()=>label.textContent='Copy link',2200)}
+ catch{window.prompt('Copy the article link',location.href)}
+});
+
+const contents = document.querySelector<HTMLElement>(".editorial .contents");
+if (contents) {
+  const sections = Array.from(contents.querySelectorAll<HTMLAnchorElement>("a[href^='#']"), link => ({
+    link, heading: document.getElementById(decodeURIComponent(link.hash.slice(1)))
+  }));
+  let active: HTMLAnchorElement | undefined;
+  let frame = 0;
+  function updateSection() {
+    frame = 0;
+    if (!contents || !contents.offsetWidth) return;
+    // Switch as a heading reaches the reading area below the sticky header.
+    const threshold = parseFloat(getComputedStyle(contents.parentElement!).top) + 32;
+    const current = sections.findLast(({heading}) =>
+      heading && heading.getBoundingClientRect().top <= threshold
+    )?.link ?? sections[0]?.link;
+    if (!current || current === active) return;
+    active?.removeAttribute("aria-current");
+    current.setAttribute("aria-current", "location");
+    active = current;
+    // On short screens, scroll only the sidebar to reveal the active link.
+    const top = current.offsetTop;
+    const bottom = top + current.offsetHeight;
+    if (top < contents.scrollTop) contents.scrollTop = top;
+    else if (bottom > contents.scrollTop + contents.clientHeight)
+      contents.scrollTop = bottom - contents.clientHeight;
+  }
+  function scheduleUpdate() {
+    if (!frame) frame = requestAnimationFrame(updateSection);
+  }
+  window.addEventListener("scroll", scheduleUpdate, {passive:true});
+  window.addEventListener("resize", scheduleUpdate);
+  window.addEventListener("pageshow", scheduleUpdate);
+  new ResizeObserver(scheduleUpdate).observe(contents.closest(".columns")!);
+  scheduleUpdate();
+}
+</script>
+<style is:global>
+.editorial{max-width:1216px;width:calc(100% - 64px);padding:120px 0 0;margin:auto;color:var(--foreground);font-family:var(--font-sans)}
+.guide-crumb{display:flex;align-items:flex-start;gap:14px;font:400 14px/22px var(--font-sans);margin-bottom:32px}
+.guide-crumb a{font-weight:600;color:var(--primary)}
+.guide-crumb a:hover{text-decoration:underline;text-underline-offset:3px}
+.guide-crumb svg{flex:none;width:16px;height:16px;margin-top:3px}
+@media(max-width:600px){.guide-crumb{gap:8px;font-size:13px;margin-bottom:24px}}
+.editorial .tag{display:flex;flex-wrap:wrap;max-width:100%;align-items:center;width:fit-content;gap:8px;font-size:13px;font-weight:500;line-height:20px;background:var(--secondary);border:1px solid var(--border);color:var(--primary);padding:3px 12px 3px 4px;border-radius:20px}
+.editorial .tag span{background:var(--background);border:1px solid var(--border);border-radius:16px;padding:0 8px}
+.editorial h1{font:400 clamp(2.5em,4.2vw,3.5em)/1.15 "Newsreader",Georgia,serif;letter-spacing:-.02em;max-width:920px;margin:20px 0 24px;text-wrap:balance}
+.editorial .deck{font-size:20px;line-height:1.55;color:var(--muted-foreground);max-width:740px;margin-bottom:62px}
+.editorial img{width:100%;object-fit:cover;display:block;aspect-ratio:1.9}
+.credits,.shares,.shares>*{display:flex;align-items:center}
+.credits{gap:60px;margin:32px 0 96px;font-size:18px;font-weight:500;flex-wrap:wrap}
+.editorial small{display:block;color:var(--primary);font-size:14px;font-weight:600;margin-bottom:12px}
+.shares{margin-left:auto;gap:12px}
+.shares>*{justify-content:center;gap:8px;background:var(--background);color:var(--primary);border:1px solid var(--input);border-radius:var(--radius-pill);height:40px;min-width:40px;font:600 18px var(--font-sans);cursor:pointer}
+.shares button{font:600 14px var(--font-sans);padding:0 15px}
+.shares>*:hover{background:var(--secondary)}
+.columns,.related{display:grid;grid-template-columns:minmax(0,720px) minmax(280px,384px);gap:8%;align-items:start}
+.editorial .reading{margin:0;padding:0;color:var(--primary);font-size:18px;line-height:1.6;min-width:0}
+.editorial .reading h1,.editorial hr{display:none}
+.editorial h2{font:400 clamp(29px,3vw,39px)/1.12 "Newsreader",Georgia,serif;color:var(--foreground);letter-spacing:-.026em}
+.editorial .reading h2:first-child{margin:0 0 20px}
+.editorial h3,.editorial strong{color:var(--foreground);font-weight:600}
+.editorial blockquote{border-color:var(--primary);background:none;font-size:21px;font-style:italic;color:var(--primary);padding:0 20px}
+.article-sidebar{
+  --contents-top:calc(var(--nav-h, 88px) + 24px);
+  position:sticky;
+  top:var(--contents-top);
+  max-height:calc(100dvh - var(--contents-top) - 24px);
+  display:flex;
+  flex-direction:column;
+  gap:28px;
+}
+.sidebar-demo{padding:24px 0;border-block:1px solid var(--border)}
+.sidebar-demo .btn{width:100%}
+.editorial .contents{
+  position:relative;
+  overflow-y:auto;
+  background:linear-gradient(var(--border),var(--border)) left/1px 100% no-repeat;display:grid;gap:14px;font-size:15px;line-height:1.5}
+.contents h3,.contents a{padding-left:24px}
+.contents a{color:var(--muted-foreground)}
+.contents a[aria-current="location"]{color:var(--foreground);font-weight:600;box-shadow:inset 3px 0 currentColor}
+.contents a:hover{text-decoration:underline}
+.editorial .reading h2,.guide-faq{scroll-margin-top:24px}
+.guide-faq{border-bottom:1px solid var(--border);border-radius:0 0 6px 6px;margin-bottom:12px}
+.guide-faq summary{display:block;cursor:pointer;list-style:none;padding:18px 16px}
+.guide-faq summary::-webkit-details-marker{display:none}
+.guide-faq summary:focus-visible{outline-color:var(--primary);border-radius:5px}
+.reading .guide-faq h3{margin:0;display:flex;align-items:baseline;justify-content:space-between;gap:16px;font:600 1em/1.45 var(--font-sans);letter-spacing:-.02em}
+.guide-faq h3::after{content:"";flex:none;width:14px;height:14px;background:linear-gradient(currentColor,currentColor) center/100% 2px no-repeat,linear-gradient(currentColor,currentColor) center/2px 100% no-repeat}
+.guide-faq[open] h3::after{background-size:100% 2px,0 0}
+.guide-faq[open] summary{padding-bottom:6px}
+.reading .guide-faq p{font-size:16px;line-height:1.55;margin:0;padding:0 40px 18px 16px}
+@media(max-width:600px){.guide-faq summary{padding-inline:6px}.reading .guide-faq p{padding-inline:6px}}
+.editorial .contents h3,.related h3{font:600 20px/1.4 var(--font-sans);letter-spacing:-.02em}
+@media(max-width:900px){.article-sidebar{display:none}}
+.related{margin-top:90px;padding-top:74px;border-top:1px solid var(--border);grid-template-columns:1.2fr 1fr 1fr;gap:32px}
+.related .action{width:fit-content;margin-top:26px}
+.related .tag{margin:20px 0 12px;padding:3px 10px}
+.related a:hover h3{text-decoration:underline}
+@media(max-width:900px){.columns,.related{grid-template-columns:1fr;gap:32px}.editorial{width:calc(100% - 40px);padding:120px 0 0}.credits{gap:20px 32px;margin:24px 0 48px;font-size:16px}.editorial .deck{font-size:18px;margin-bottom:32px}.shares{margin:0}.editorial .reading{font-size:17px}.editorial h2{font-size:30px}.editorial .cover{aspect-ratio:1.45}.related{margin-top:48px;padding-top:40px}}
+</style>
+<style is:global>
+.post-card img[src$="hero-desk.webp"]{object-position:right}
+.post-card img[src$="hero-clinic-1280.webp"]{clip-path:inset(0 round 16px);object-view-box:inset(3% 0)}
+</style>

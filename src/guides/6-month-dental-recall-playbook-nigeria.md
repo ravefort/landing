@@ -1,6 +1,6 @@
 ---
 title: "The 6-Month Dental Recall Playbook for Clinics in Nigeria"
-slug: "/guides/6-month-dental-recall-playbook-nigeria/"
+slug: "/blog/6-month-dental-recall-playbook-nigeria/"
 meta_title: "The 6-Month Dental Recall Playbook for Clinics in Nigeria | Ravefort"
 meta_description: "How Nigerian dental clinics can track return visits, plan weekly calls and follow up on WhatsApp. Includes four sample messages and a fee calculation."
 target_queries:
@@ -12,13 +12,17 @@ schema:
   - "Article"
   - "FAQPage"
   - "BreadcrumbList"
+category: "Patient retention"
+content_type: "Practical guide"
 author: "Ravefort Team"
 last_updated: "2026-12-17"
 ---
 
 # The 6-month dental recall playbook for clinics in Nigeria
 
-Dental recall is how your team keeps track of patients who are due back. That could be someone due for scaling and polishing after six months, someone who missed an appointment or someone halfway through treatment. Keep one shared list so the front desk can see who to call, who has booked and who has already been in.
+A patient replies to your WhatsApp reminder and books a visit for Friday. Friday comes and they miss the appointment. If your list ends at “booked”, how will your team know to follow up again?
+
+Dental recall means keeping track of who’s due back and checking whether they actually came in. For each patient, record when they’re due, who will follow up and what happened after the reminder.
 
 ---
 
@@ -123,23 +127,30 @@ Every Friday, ask the front desk for these five numbers. Follow the same group o
 
 ## Frequently asked questions
 
-### How often should dental clinics in Nigeria recall patients?
+<details class="guide-faq" id="how-often-should-dental-clinics-in-nigeria-recall-patients" open>
+<summary><h3>How often should dental clinics in Nigeria recall patients?</h3></summary>
+
 Use the date the dentist recommends for each patient. A routine check-up might be due in six months. For a patient halfway through a root canal or waiting for a crown, record the next visit date at checkout.
 
-### Can we run patient recall if our clinic uses WhatsApp instead of email?
+</details>
+
+<details class="guide-faq" id="can-we-run-patient-recall-if-our-clinic-uses-whatsapp-instead-of-email">
+<summary><h3>Can we run patient recall if our clinic uses WhatsApp instead of email?</h3></summary>
+
 Yes. Use the clinic’s approved messages and record replies on the patient’s file so the next receptionist can pick up the conversation.
 
-### Does Ravefort send automatic WhatsApp reminders today?
+</details>
+
+<details class="guide-faq" id="does-ravefort-send-automatic-whatsapp-reminders-today">
+<summary><h3>Does Ravefort send automatic WhatsApp reminders today?</h3></summary>
+
 Not yet. Staff send approved WhatsApp messages and log replies on the Recall Board. Patients can book online in two steps using a link, QR code or “Book Now” button. Online booking doesn’t send automatic WhatsApp or SMS confirmations or reminders yet.
 
-### How much does Ravefort cost for a dental clinic?
+</details>
+
+<details class="guide-faq" id="how-much-does-ravefort-cost-for-a-dental-clinic">
+<summary><h3>How much does Ravefort cost for a dental clinic?</h3></summary>
+
 We do not publish prices on our website. We walk through pricing for a clinic your size on your 20-minute demo once we have seen how your front desk, booking, and recall work today.
 
----
-
-## See your clinic's recall board in 20 minutes
-
-We’ll show you how to find patients due back this week, record a call and check whether someone has already booked online.
-
-- [Explore Ravefort for dental clinics](/)
-- [Book a 20-minute demo](/demo/)
+</details>

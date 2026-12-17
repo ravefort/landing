@@ -1,6 +1,6 @@
 ---
 title: "How Nigerian Clinic Owners Stop Front-Desk Revenue Leakage"
-slug: "/guides/prevent-front-desk-revenue-leakage-clinic-nigeria/"
+slug: "/blog/prevent-front-desk-revenue-leakage-clinic-nigeria/"
 meta_title: "How Nigerian Clinic Owners Stop Front-Desk Revenue Leakage | Ravefort"
 meta_description: "Use a 10-minute checklist to review discounts, match payments to invoices and follow up on unpaid balances and HMO claims at your clinic."
 target_queries:
@@ -12,6 +12,8 @@ schema:
   - "Article"
   - "FAQPage"
   - "BreadcrumbList"
+category: "Revenue management"
+content_type: "Practical guide"
 author: "Ravefort Team"
 last_updated: "2026-12-17"
 ---
@@ -102,26 +104,37 @@ Try following one payment from checkout to the patient’s next visit. If you us
 
 ## Frequently asked questions
 
-### Can Ravefort track cash, POS, bank transfers, and HMO visits?
+<details class="guide-faq" id="can-ravefort-track-cash-pos-bank-transfers-and-hmo-visits" open>
+<summary><h3>Can Ravefort track cash, POS, bank transfers, and HMO visits?</h3></summary>
+
 Yes. Staff record cash, POS and bank transfers against the patient’s invoice. They can also track outstanding balances and HMO claims.
 
-### Can front-desk staff change procedure prices in Ravefort?
+</details>
+
+<details class="guide-faq" id="can-front-desk-staff-change-procedure-prices-in-ravefort">
+<summary><h3>Can front-desk staff change procedure prices in Ravefort?</h3></summary>
+
 No. Clinic owners set and lock the service price list so front-desk staff cannot alter standard procedure fees at checkout.
 
-### Can receptionists see clinical notes in Ravefort?
+</details>
+
+<details class="guide-faq" id="can-receptionists-see-clinical-notes-in-ravefort">
+<summary><h3>Can receptionists see clinical notes in Ravefort?</h3></summary>
+
 No. Ravefort uses role-based access so front-desk staff only see scheduling, recall, and billing. Clinical notes remain hidden from front-desk roles.
 
-### Does Ravefort integrate directly with HMO portals or collect online booking deposits?
+</details>
+
+<details class="guide-faq" id="does-ravefort-integrate-directly-with-hmo-portals-or-collect-online-booking-deposits">
+<summary><h3>Does Ravefort integrate directly with HMO portals or collect online booking deposits?</h3></summary>
+
 No. Your team still uses the HMO portal and tracks each claim on the invoice in Ravefort. Patients can book online in two steps, but the booking page doesn’t display fees or take deposits.
 
-### How much does Ravefort cost?
+</details>
+
+<details class="guide-faq" id="how-much-does-ravefort-cost">
+<summary><h3>How much does Ravefort cost?</h3></summary>
+
 We do not publish prices on our website. We walk through pricing for a clinic your size on your 20-minute demo once we have seen how your clinic operates.
 
----
-
-## See how checkout works in Ravefort
-
-We’ll show you how to set a service fee, record a part payment and find the balance when the patient comes back.
-
-- [Explore Ravefort for dental clinics](/)
-- [Book a 20-minute demo](/demo/)
+</details>

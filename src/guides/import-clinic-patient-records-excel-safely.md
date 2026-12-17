@@ -1,6 +1,6 @@
 ---
 title: "How to Move Clinic Patient Records from Excel & Notebooks Without Losing Data"
-slug: "/guides/import-clinic-patient-records-excel-safely/"
+slug: "/blog/import-clinic-patient-records-excel-safely/"
 meta_title: "How to Move Clinic Patient Records from Excel Safely | Ravefort"
 meta_description: "Move patient records from Excel or paper to clinic software. Check Nigerian phone numbers, review possible duplicates and test the new system over 48 hours."
 target_queries:
@@ -12,6 +12,8 @@ schema:
   - "Article"
   - "FAQPage"
   - "BreadcrumbList"
+category: "Clinic operations"
+content_type: "Practical guide"
 author: "Ravefort Team"
 last_updated: "2026-12-17"
 ---
@@ -101,26 +103,37 @@ If you’re moving from Dentiflow or another clinic system, start with the patie
 
 ## Frequently asked questions
 
-### Can we import patient lists from Excel or CSV into Ravefort?
+<details class="guide-faq" id="can-we-import-patient-lists-from-excel-or-csv-into-ravefort" open>
+<summary><h3>Can we import patient lists from Excel or CSV into Ravefort?</h3></summary>
+
 Yes. You can upload your existing patient lists as Excel or CSV files and check every row before anything is saved. Nothing is merged without your approval.
 
-### Do we need to type all our old paper notebooks before starting?
+</details>
+
+<details class="guide-faq" id="do-we-need-to-type-all-our-old-paper-notebooks-before-starting">
+<summary><h3>Do we need to type all our old paper notebooks before starting?</h3></summary>
+
 No. Start with your spreadsheets and the last 18 to 24 months of active patients. When someone returns after a longer gap, check their paper file before adding them.
 
-### Will moving to Ravefort interrupt our dentists' clinical notes?
+</details>
+
+<details class="guide-faq" id="will-moving-to-ravefort-interrupt-our-dentists-clinical-notes">
+<summary><h3>Will moving to Ravefort interrupt our dentists' clinical notes?</h3></summary>
+
 Your dentists can keep using their current notes. Ravefort handles bookings, recall and invoices. It doesn’t include tooth charting yet.
 
-### What happens if clinic Wi-Fi drops while we are importing or checking patients in?
+</details>
+
+<details class="guide-faq" id="what-happens-if-clinic-wi-fi-drops-while-we-are-importing-or-checking-patients-in">
+<summary><h3>What happens if clinic Wi-Fi drops while we are importing or checking patients in?</h3></summary>
+
 Ravefort runs in a browser and needs an internet connection. If the clinic has a 4G or MiFi hotspot, you can connect the laptop, tablet or phone to it.
 
-### How much does Ravefort cost?
+</details>
+
+<details class="guide-faq" id="how-much-does-ravefort-cost">
+<summary><h3>How much does Ravefort cost?</h3></summary>
+
 We do not publish prices on our website. We walk through pricing for a clinic your size on your 20-minute demo once we have seen how your clinic works.
 
----
-
-## Bring your patient list across safely
-
-We’ll use a sample spreadsheet to show you how to check each row, find a returning patient and see their online booking on the calendar.
-
-- [Explore Ravefort for dental clinics](/)
-- [Book a 20-minute demo](/demo/)
+</details>
