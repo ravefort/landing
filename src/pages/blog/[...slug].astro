@@ -21,7 +21,7 @@ const guide = info ? { title:info.meta_title, description:info.meta_description,
   {title:"Blog | Ravefort", description:"How Nigerian clinics follow up with patients, track return visits and match payments to care.", path:"/blog/"};
 const details = (item:Post) => {
  const slug=item.frontmatter.slug;
- const [photo,alt]=slug.includes("recall")?["return-visit-2400","A patient and her dentist talking during a return visit"]:slug.includes("excel")?["hero-desk","Two colleagues reviewing records on a computer"]:["hero-clinic-2400","Clinic owner reviewing figures on her laptop"];
+ const [photo,alt]=slug.includes("recall")?["return-visit-2400","A patient and her dentist talking during a return visit"]:slug.includes("excel")?["patient-records-2400","A clinician comparing a handwritten register with a spreadsheet"]:["clinic-payments-2400","A clinic owner checking a receipt against an invoice"];
  return {category:item.frontmatter.category,photo:"/photos/"+photo+".webp",alt,time:Math.ceil(item.rawContent().split(/\s+/).length/220)};
 };
 const resources = [
