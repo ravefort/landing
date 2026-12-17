@@ -1,0 +1,57 @@
+---
+import Landing from "../../components/Landing.astro";
+import type { MarkdownInstance } from "astro";
+type Post = MarkdownInstance<{title:string; meta_title:string; meta_description:string; slug:string; author:string; last_updated:string}>;
+export function getStaticPaths() {
+  const posts = Object.values(import.meta.glob<Post>("../../guides/*.md", { eager:true }));
+  return [
+    {params:{slug:undefined}, props:{posts}},
+    ...posts.map(post => ({params:{slug:post.frontmatter.slug.split("/")[2]}, props:{post}}))
+  ];
+}
+const {post, posts} = Astro.props as {post?:Post; posts?:Post[]};
+const info = post?.frontmatter;
+const Content = post?.Content;
+const guide = info ? { title:info.meta_title, description:info.meta_description, path:info.slug } :
+  {title:"Clinic guides | Ravefort", description:"Practical guides for clinic owners and front-desk teams in Nigeria.", path:"/guides/"};
+---
+<Landing version={4} indexed page="guide" guide={guide}>
+  <div class="reading">
+    {Content && info ? (
+      <article>
+        <div class="by"><a href="/guides/">← All guides</a> · {info.author} · <time datetime={info.last_updated}>{new Date(info.last_updated).toLocaleDateString("en-GB",{dateStyle:"long",timeZone:"UTC"})}</time></div>
+        <Content />
+        <script type="application/ld+json" set:html={JSON.stringify({"@context":"https://schema.org","@type":"Article",headline:info.title,dateModified:info.last_updated,author:{"@id":"https://ravefort.com/#organization"},url:Astro.url.href})}/>
+      </article>
+    ) : (
+      <section>
+        <h1>Clinic guides</h1>
+        <p>{guide.description}</p>
+        {posts?.map(({frontmatter:f}) => <a class="entry" href={f.slug}><h2>{f.title} ↗</h2><p>{f.meta_description}</p></a>)}
+      </section>
+    )}
+  </div>
+</Landing>
+<style is:global>
+.reading {margin:auto;max-width:820px;padding:clamp(116px,12vw,180px) 5% 110px;box-sizing:content-box;font:400 clamp(17px,1.3vw,19px)/1.7 var(--font-sans);overflow-wrap:anywhere}
+.reading .by{font-size:14px;color:var(--muted-foreground);margin-bottom:28px}
+.reading h1,.reading h2{font:400 clamp(38px,5vw,62px)/1.06 Newsreader,Georgia,serif;letter-spacing:-.035em;text-wrap:balance;margin:0 0 24px}
+.reading h2{font-size:clamp(29px,3vw,39px);margin:1.45em 0 .45em}
+.reading h3{font-size:1.12em;line-height:1.4;margin:1.6em 0 .5em}
+.reading p,.reading ul,.reading ol,.reading blockquote,.reading table{margin:0 0 1.15em}
+.reading ul,.reading ol{padding-left:1.35em;list-style:disc}
+.reading ol{list-style:decimal}
+.reading li{margin:.5em 0}
+.reading hr{margin:2.5em 0;border:0;border-top:1px solid var(--border)}
+.reading a{text-decoration:underline;text-underline-offset:4px}
+.reading .entry{display:block;text-decoration:none;border-top:1px solid var(--border);padding:30px 0 10px}
+.reading .entry h2{margin-top:0}
+.reading .entry:hover h2{text-decoration:underline}
+.reading blockquote{background:var(--secondary);border-left:3px solid var(--primary);padding:20px}
+.reading blockquote p{margin:0}
+.reading table{display:block;max-width:100%;overflow:auto;border-collapse:collapse;font-size:15px;line-height:1.5}
+.reading th,.reading td{min-width:125px;text-align:left;padding:12px;border:1px solid var(--border);vertical-align:top}
+.reading th,.reading code{background:var(--secondary)}
+.reading code{white-space:normal;font-size:.92em}
+.reading .task-list-item{list-style:none}
+</style>

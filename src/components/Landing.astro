@@ -19,7 +19,8 @@ import ClarityConsent from "./ClarityConsent.astro";
 interface Props {
   version?: 1 | 2 | 3 | 4;
   indexed?: boolean;
-  page?: "home" | "demo" | "privacy" | "terms";
+  guide?: { title: string; description: string; path: string };
+  page?: "guide" | "home" | "demo" | "privacy" | "terms";
 }
 const { version = 1, indexed = false, page = "home" } = Astro.props;
 const isDemo = page === "demo";
@@ -177,6 +178,7 @@ const CITIES = ["Lagos", "Abuja", "Port Harcourt"];
 const homeDescription =
   "Ravefort is clinic software for Nigeria. Run booking, patient records, recall and reports in one place, and see what each patient is worth. Book a demo.";
 const pages = {
+  guide: Astro.props.guide!,
   home: {
     title: "Ravefort — Clinic Management Software for Clinics in Nigeria",
     description: homeDescription,
@@ -313,7 +315,7 @@ const structuredData = {
     </header>
 
     <main id="top">
-      {isDemo ? (
+      {page === "guide" ? <slot /> : isDemo ? (
         <DemoContent contactEmail={CONTACT_EMAIL} formEndpoint={DEMO_FORM_ENDPOINT} formFields={DEMO_FORM_FIELDS} privacyUrl={PRIVACY_URL} />
       ) : isLegal ? (
         <LegalContent kind={page} contactEmail={CONTACT_EMAIL} privacyUrl={PRIVACY_URL} termsUrl={TERMS_URL} />
@@ -670,6 +672,7 @@ const structuredData = {
             <ul>
               <li><a href={DEMO_URL}>Book a demo</a></li>
               {SIGN_IN_URL && <li><a href={SIGN_IN_URL}>Sign in</a></li>}
+              <li><a href="/guides/">Guides</a></li>
               <li><a href={to("#questions")}>FAQ</a></li>
             </ul>
           </nav>
