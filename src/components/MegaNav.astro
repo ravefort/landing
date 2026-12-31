@@ -1,0 +1,162 @@
+---
+// Version 7's header: "What it does" and "Who it's for" dropdowns, one sheet with the same links on phones.
+// Behaviour lives in scripts/menu.ts, which finds the header by these ids and jn- class names.
+import Logo from "./Logo.astro";
+
+interface Props { demoUrl: string; loginUrl: string }
+const { demoUrl, loginUrl } = Astro.props;
+
+const groups = [
+  { title: "Fill your day", links: [["Online booking", "#booking"], ["Email reminders", "#next-visit"]] },
+  { title: "Run the visit", links: [["Check-in and care", "#visit"], ["Tomorrow’s calls", "#next-visit"], ["Missed visits", "#next-visit"]] },
+  { title: "Get paid", links: [["Quotes and receipts", "#payment"], ["HMO bills", "#payment"]] },
+  { title: "Bring them back", links: [["Recall list", "#recall"], ["WhatsApp messages", "#next-visit"], ["Reports", "#reports"]] },
+];
+const clinic = [["For owners and managers", "#control"], ["HMOs and Nigerian banks", "#nigeria"], ["Team roles", "#team"], ["Your records", "#records"], ["Getting started", "#start"]];
+const roles = [["Owners", "#owners"], ["Managers and accountants", "#managers"], ["Front desk and recall", "#front-desk"], ["Doctors, nurses and therapists", "#clinicians"]];
+const guide = "/blog/6-month-dental-recall-playbook-nigeria/";
+const menus = [{ id: "menu-does", label: "What it does" }, { id: "menu-who", label: "Who it’s for" }];
+---
+
+<header class="jn is-over" id="jn">
+  <nav class="row" aria-label="Main">
+    <a class="brand" href="#top" aria-label="Ravefort home"><Logo class="jn-logo" /></a>
+    <div class="links">
+      {menus.map((m) => (
+        <button type="button" class="jn-tab" aria-expanded="false" aria-controls={m.id}>
+          {m.label}
+          <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2.5 4.25 3.5 3.5 3.5-3.5"></path></svg>
+        </button>
+      ))}
+      <a class="jn-tab" href="/blog/">Guides</a>
+    </div>
+    <div class="end">
+      <a class="login" href={loginUrl}>Log in</a>
+      <a class="j-btn j-btn-main" href={demoUrl}>Book a demo</a>
+      <button type="button" class="jn-open" aria-controls="jn-sheet" aria-expanded="false">Menu</button>
+    </div>
+  </nav>
+
+  <div class="panel" id="menu-does" hidden>
+    <div class="inner">
+      <div class="groups">
+        {groups.map((g) => <div><h2>{g.title}</h2><ul>{g.links.map(([label, href]) => <li><a href={href}>{label}</a></li>)}</ul></div>)}
+      </div>
+      <a class="guide" href={guide}><strong>Plan six-month return visits</strong><span>A weekly call routine for dental clinics</span><b>Read the guide</b></a>
+      <div class="foot"><strong>Run your clinic</strong>{clinic.map(([label, href]) => <a href={href}>{label}</a>)}</div>
+    </div>
+  </div>
+
+  <div class="panel" id="menu-who" hidden>
+    <div class="inner">
+      <div class="who">
+        <div><h2>Everyone sees their own part</h2><a class="j-btn j-btn-main" href="#team">See the roles</a></div>
+        <a href="#owners"><img src="/photos/clinic-payments-1280.webp" width="1280" height="720" loading="lazy" alt="" /><strong>Clinic owners</strong><span>Visits, money and who came back</span></a>
+        <a href="#front-desk"><img src="/photos/patient-records-1280.webp" width="1280" height="720" loading="lazy" alt="" /><strong>Front desk and recall</strong><span>Bookings, checkout and calls</span></a>
+      </div>
+      <div class="foot"><strong>Find your role</strong>{roles.map(([label, href]) => <a href={href}>{label}</a>)}</div>
+    </div>
+  </div>
+</header>
+<div class="scrim" id="jn-scrim" hidden></div>
+
+<dialog class="sheet" id="jn-sheet" aria-label="Menu">
+  <div class="sheet-head">
+    <a class="brand" href="#top" aria-label="Ravefort home"><Logo class="jn-logo" /></a>
+    <button type="button" class="jn-close">Close</button>
+  </div>
+  <nav class="sheet-body" aria-label="Mobile">
+    {groups.map((g, i) => <details open={i === 0}><summary>{g.title}</summary><ul>{g.links.map(([label, href]) => <li><a href={href}>{label}</a></li>)}</ul></details>)}
+    <details><summary>Who it’s for</summary><ul>{roles.map(([label, href]) => <li><a href={href}>{label}</a></li>)}</ul></details>
+    <a class="sheet-link" href="#control">For owners and managers</a>
+    <a class="sheet-link" href="#start">Getting started</a>
+    <a class="sheet-link" href="#questions">Questions</a>
+    <a class="sheet-link" href="/blog/">Guides</a>
+  </nav>
+  <div class="sheet-foot">
+    <a class="j-btn j-btn-line" href={loginUrl}>Log in</a>
+    <a class="j-btn j-btn-main" href={demoUrl}>Book a demo</a>
+  </div>
+</dialog>
+
+<script>
+  import "../scripts/menu";
+</script>
+
+<style>
+  .jn { position: sticky; top: 0; z-index: 20; background: #fff; color: var(--ink); border-bottom: 1px solid var(--line); transition: background-color 200ms ease, color 200ms ease; }
+  .row, .inner { max-width: 84rem; margin: 0 auto; padding-inline: var(--gutter); box-sizing: border-box; }
+  .row { height: var(--bar); display: flex; align-items: center; gap: 2.25rem; }
+  .brand { display: inline-flex; }
+  .brand :global(.jn-logo) { height: 1.6rem; width: auto; display: block; }
+  .links { display: flex; gap: .25rem; }
+  .jn-tab { display: inline-flex; align-items: center; gap: .45rem; min-height: 2.75rem; padding: 0 .85rem; border: 0; border-radius: 999px; background: none; color: inherit; font: 500 .9375rem/1 var(--font-sans); cursor: pointer; transition: background-color 150ms ease; }
+  .jn-tab:hover, .jn-tab[aria-expanded="true"] { background: var(--light); }
+  .jn-tab svg { transition: transform 200ms var(--ease-out); }
+  .jn-tab[aria-expanded="true"] svg { transform: rotate(180deg); }
+  .end { margin-left: auto; display: flex; align-items: center; gap: 1.25rem; }
+  .login { font-weight: 500; font-size: .9375rem; padding: .75rem .25rem; }
+  .login:hover { text-decoration: underline; text-underline-offset: .25em; }
+  .jn-open, .jn-close { min-height: 2.75rem; padding: 0 1rem; border: 1px solid var(--line-strong); border-radius: 999px; background: #fff; color: var(--ink); font: 600 .9375rem/1 var(--font-sans); cursor: pointer; }
+  .jn-open { display: none; }
+  .jn.is-over { background: transparent; border-color: transparent; color: #fff; }
+  .is-over .jn-tab:hover { background: rgba(255, 255, 255, .16); }
+  .is-over .j-btn-main { background: #fff; color: var(--ink); }
+  .is-over .j-btn-main:hover { background: var(--lilac); }
+
+  .panel { position: absolute; inset: 100% 0 auto; background: #fff; border-top: 1px solid var(--line); max-height: calc(100dvh - var(--bar)); overflow-y: auto; }
+  .panel:not([hidden]) { animation: drop 200ms var(--ease-out); }
+  @keyframes drop { from { opacity: 0; transform: translateY(-.5rem); } }
+  .scrim { position: fixed; inset: 0; z-index: 10; background: rgba(12, 12, 12, .4); }
+  .scrim:not([hidden]) { animation: fade 200ms ease; }
+  @keyframes fade { from { opacity: 0; } }
+  .inner { padding-block: 2.25rem 1.5rem; }
+  .panel h2 { font: 400 1.75rem/1.15 "Newsreader", Georgia, serif; letter-spacing: -.01em; }
+  .groups { display: grid; grid-template-columns: repeat(4, 1fr); }
+  .groups > div { padding: 0 1.5rem .5rem; border-left: 1px solid var(--line); }
+  .groups > div:first-child { padding-left: 0; border-left: 0; }
+  .groups ul { list-style: none; margin: 1rem 0 0; padding: 0; }
+  .groups li a { display: inline-block; padding: .4rem 0; color: var(--soft); }
+  .groups li a:hover, .foot a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: .25em; }
+  .guide { display: flex; align-items: center; gap: 1.5rem; margin-top: 1.75rem; padding: 1.1rem 1.5rem; border-radius: .75rem; background: var(--lilac-pale); }
+  .guide strong { font: 400 1.375rem/1.2 "Newsreader", Georgia, serif; }
+  .guide span { color: var(--soft); }
+  .guide b { margin-left: auto; font-weight: 600; text-decoration: underline; text-underline-offset: .25em; }
+  .guide:hover { background: #efdcf6; }
+  .foot { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem 2rem; margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid var(--line); font-size: .9375rem; }
+  .foot strong { font-weight: 600; }
+  .foot a { padding: .5rem 0; color: var(--soft); }
+  .guide + .foot { border-top: 0; margin-top: .5rem; }
+  .who { display: grid; grid-template-columns: 1.1fr 1fr 1fr; gap: 2rem; align-items: center; }
+  .who h2 { max-width: 9em; margin-bottom: 1.5rem; font-size: 2.25rem; }
+  .who img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: .75rem; margin-bottom: .85rem; }
+  .who a:not(.j-btn) { display: grid; }
+  .who a strong { font: 600 1.0625rem/1.4 var(--font-display); }
+  .who a span { font-size: .9375rem; color: var(--soft); }
+  .who a:not(.j-btn):hover strong { text-decoration: underline; text-underline-offset: .2em; }
+
+  .sheet { width: 100%; max-width: none; height: 100dvh; max-height: none; margin: 0; padding: 0; border: 0; background: #fff; color: var(--ink); }
+  .sheet[open] { display: flex; flex-direction: column; animation: drop 250ms var(--ease-out); }
+  .sheet-head { flex: none; height: var(--bar); padding-inline: var(--gutter); display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--line); }
+  .sheet-body { flex: 1; overflow-y: auto; overscroll-behavior: contain; padding: .5rem var(--gutter) 1.5rem; }
+  .sheet-body summary, .sheet-link { display: flex; align-items: center; justify-content: space-between; min-height: 3.5rem; font: 400 1.5rem/1.3 "Newsreader", Georgia, serif; cursor: pointer; list-style: none; }
+  .sheet-body summary::-webkit-details-marker { display: none; }
+  .sheet-body summary::after { content: "+"; font: 400 1.5rem/1 var(--font-sans); color: var(--soft); }
+  .sheet-body details[open] summary::after { content: "–"; }
+  .sheet-body details, .sheet-link { border-bottom: 1px solid var(--line); }
+  .sheet-body ul { list-style: none; margin: 0; padding: 0 0 .75rem; }
+  .sheet-body li a { display: flex; align-items: center; min-height: 2.75rem; color: var(--soft); }
+  .sheet-foot { flex: none; display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; padding: 1rem var(--gutter) max(1rem, env(safe-area-inset-bottom)); border-top: 1px solid var(--line); }
+
+  @media (max-width: 899px) {
+    .links, .login, .panel, .scrim { display: none; }
+    .jn-open { display: block; }
+    .end { gap: .5rem; }
+  }
+  @media (max-width: 480px) { .brand :global(.jn-logo) { height: 1.25rem; } .row { gap: 1rem; } .end .j-btn, .jn-open { padding-inline: .85rem; } }
+  @media (max-width: 350px) { .end .j-btn { display: none; } }
+  @media (prefers-reduced-motion: reduce) {
+    .panel:not([hidden]), .sheet[open] { animation-name: fade; }
+    .jn-tab svg { transition: none; }
+  }
+</style>
