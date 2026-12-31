@@ -1,0 +1,32 @@
+---
+// An animated Ravefort screen. scripts/screens/ draws it; without scripts a still picture shows instead.
+// Its people, clinic and figures are made up.
+interface Props { id: string; least?: number }
+const { id, least } = Astro.props;
+// What each picture shows, for people who can't see it.
+const LABEL: Record<string, string> = {
+  booking: "The booking page: Bola Johnson picks Friday 2 October at 10:00am and gets a confirmation.",
+  visit: "Today’s visits: Bola’s status changes from Arrived to In Care, then Completed.",
+  payment: "A receipt for Bola: ₦35,000 in total, ₦15,000 covered by the HMO, ₦10,000 paid by card and ₦10,000 by transfer, still pending.",
+  recall: "The recall board: Tola messages Bola on WhatsApp and moves the card from To call to Follow up.",
+  reports: "The recallers report: Tola booked 22 patients, 18 came back, and those visits brought in ₦412,000.",
+  money: "The summary report: 84 visits, ₦4,144,000 billed, ₦3,744,000 paid. HMOs owe ₦310,000, then ₦188,000 once one claim is marked paid.",
+  hours: "Opening hours being set, with public holidays closed.",
+  import: "A patient list from Excel being checked, with one possible duplicate settled.",
+  rules: "Return visits being set: scaling and polishing after 6 months, braces check after 1 month, check-up after 12 months.",
+  loop: "A visit finishes in October. Six months later Bola is due back, Tola calls, and the next visit is booked for April.",
+};
+---
+
+<div class:list={["screen", id]} data-screen={id} data-least={least} role="img" aria-label={LABEL[id]}>
+  <noscript><img src={`/shots/screens/${id}.webp`} width="1440" height="1080" loading="lazy" alt="" /></noscript>
+</div>
+
+<style is:global>
+  .screen { position: relative; aspect-ratio: 4 / 3; overflow: hidden; border-radius: 1rem; background: #f6ecfa; contain: paint; }
+  .screen.visit, .screen.recall, .screen.hours, .screen.loop { background: #d3a7e3; }
+  .screen.payment, .screen.import { background: #f4f5fd; }
+  .screen .stage { position: absolute; left: 0; top: 0; height: 1080px; transform-origin: 0 0; text-align: left; font-family: Inter, sans-serif; line-height: 1.4; }
+  .screen img { width: 100%; height: 100%; object-fit: cover; }
+  @media (max-width: 700px) { .screen[data-least] { aspect-ratio: 1 / 1.08; } }
+</style>

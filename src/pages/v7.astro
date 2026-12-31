@@ -1,0 +1,532 @@
+---
+// Version 7, a draft at /v7, kept out of search. The section order follows a typical practice-software homepage;
+// the words are Ravefort's own, mostly from version 5. Claims follow the product marketing document (v4,
+// 2026-12-31): receipts, never invoices; staff press send on WhatsApp; finished visits build the call list.
+import MegaNav from "../components/MegaNav.astro";
+import AppScreen from "../components/AppScreen.astro";
+import Tick from "../components/Tick.astro";
+import Logo from "../components/Logo.astro";
+import AnalyticsConsent from "../components/AnalyticsConsent.astro";
+import "../styles/journey.css";
+
+const DEMO_URL = "/demo/";
+const LOGIN_URL = "https://app.ravefort.com/login";
+// Same IDs as Landing.astro. Each loads only after a visitor accepts.
+const CLARITY_ID = "zp3p2jljd0";
+const GA_ID = "G-3T904V4Y3R";
+
+const title = "Ravefort: clinic software for Nigeria, from first booking to next visit";
+const description = "Ravefort helps your clinic from the first booking to the next visit. Bookings, payments, HMOs, recall and reports in one place. Book a free demo.";
+
+const headline = ["You look after patients.", "Ravefort helps you bring them back."];
+const facts = [
+  { big: "2 steps", label: "to book online", body: "Patients pick a time and leave their name. They don’t need an account." },
+  { big: "93 HMOs", label: "built in", body: "Split the bill at checkout and keep track of what each HMO still owes." },
+  { big: "1 list", label: "of who to call", body: "Everyone who’s due back is on it once, so nobody gets two calls." },
+];
+const record = [["Booked online", "Fri 2 Oct"], ["Paid", "₦20,000"], ["Due back", "April"], ["Called by", "Tola"]];
+const onRecord = ["Every visit, and who looked after them", "HMO or self-pay, with the member ID", "Quotes, payments, receipts and what they still owe", "Every call, and when they’re due back"];
+const flow = [
+  { when: "Today", what: "Visit finished", note: "Scaling and polishing" },
+  { when: "In six months", what: "Due back", note: "On your list to call" },
+  { when: "After the call", what: "Booked again", note: "Called by Tola" },
+];
+const helpers = [
+  { title: "Email reminders", body: "A confirmation, one or two days before, and again on the day. Turn on the ones you want.", icon: "M3 6.5h18v12H3zM3.5 7l8.5 6.5L20.5 7" },
+  { title: "WhatsApp messages", body: "Your message opens in WhatsApp, already written. Staff read it and press send.", icon: "M4 20l1.3-4A8 8 0 1 1 8.3 19zM8.5 11h7M8.5 14h4" },
+  { title: "Tomorrow’s calls", body: "Everyone booked for tomorrow on one list, with what each person said when you rang.", icon: "M4 5.5h16v15H4zM4 10h16M8 3v4M16 3v4M9 15l2 2 4-4" },
+  { title: "Missed visits", body: "When someone doesn’t come, the follow-up stays open until they rebook.", icon: "M12 4a8 8 0 1 0 8 8M12 8v4l2.5 2M15.5 4.500l4 4M19.500 4.500l-4 4" },
+];
+const steps = [
+  { id: "booking", tab: "Booking", title: "They book a visit", body: "Share your link on WhatsApp, Instagram or your website, or print the QR code. Patients can book while you’re closed.",
+    points: ["Shows only times that fit your hours, breaks and public holidays", "Calls and walk-ins go on the same calendar", "Returning patients are matched by phone number"] },
+  { id: "visit", tab: "Visit", title: "You see who’s in", body: "Everyone looks at the same day list, so you can tell who has arrived, who’s in care and who’s done.",
+    points: ["Check in as HMO or self-pay", "Name the doctor, nurse and therapist on each visit", "Move a booking by dragging it"] },
+  { id: "payment", tab: "Payment", title: "They pay at the desk", body: "Put cash, card and transfer on one bill, take off what the HMO covers, and give a numbered receipt with your logo.",
+    points: ["Staff charge within the prices you set", "Every transfer and card payment names the bank account it went into", "Transfers stay pending until they settle"] },
+  { id: "recall", tab: "Recall", title: "You call when they’re due", body: "The list shows who’s due, who’s calling them and what happened last time.",
+    points: ["One person takes each patient, so nobody is called twice", "Book the return visit from the same screen", "Anyone who asks not to be called comes off the list"] },
+  { id: "reports", tab: "Reports", title: "You see who came back", body: "See how many patients each person contacted, how many booked and came back, and what those visits brought in.",
+    points: ["Staff get credit when the patient comes back and pays", "Set a monthly target", "Print it, or export to Excel or PDF"] },
+];
+const control = [
+  { title: "Money in, money owed", body: "What you billed, what’s been paid and what’s left, for any dates. See what each HMO owes and mark claims as paid." },
+  { title: "Your prices, kept", body: "Set a fixed price or a range for each service. Staff can’t charge outside it." },
+  { title: "Who did what", body: "Changes to payments and access are recorded, with the name and the time. A cancelled receipt stays on record with its reason." },
+  { title: "Staff come and go", body: "Suspend someone’s access the day they leave. The patients and their history stay with the clinic." },
+];
+const local = [
+  { title: "HMOs you already work with", body: "Pick from the 93 on the NHIA’s list, or add your own." },
+  { title: "Your Nigerian bank accounts", body: "List each account, and see which one every transfer and card payment went into." },
+  { title: "Public holidays", body: "They’re in the calendar already, so nobody books you for 1 October." },
+  { title: "Cash, POS and transfer", body: "Take more than one on the same bill, in naira." },
+  { title: "Payment plans", body: "For treatment like braces, agree the parts and the dates at checkout." },
+  { title: "Nothing to install", body: "It runs in the browser on a computer or phone. Mobile data works." },
+];
+const roles = [
+  { id: "owners", name: "Clinic owners", body: "See visits, money and who came back. Decide what everyone else can see.", img: "/photos/clinic-payments-1280.webp", pos: "57% center", alt: "A clinic owner checking a payment slip beside a card machine" },
+  { id: "managers", name: "Managers and accountants", body: "Run the team and the prices, or check each payment against its bank account. They see money only if you allow it.", img: "/photos/hero-desk.webp", pos: "82% center", alt: "Two colleagues smiling at a desk as they look at a computer" },
+  { id: "front-desk", name: "Front desk and recall staff", body: "Book, check in, take payment and give receipts. Call the patients who are due back.", img: "/photos/patient-records-1280.webp", pos: "38% center", alt: "A receptionist working at a clinic’s front desk" },
+  { id: "clinicians", name: "Doctors, nurses and therapists", body: "Named on the visits they look after. With a login, they see patients and appointments, not money.", img: "/photos/hero-clinician.webp", pos: "72% center", alt: "A smiling clinician in a white coat at her desk" },
+];
+const start = [
+  { id: "hours", title: "Set up your clinic", body: "Add your opening hours, prices and staff. A setup guide shows you what’s next." },
+  { id: "import", title: "Bring your patients", body: "Upload names and contacts from Excel. You check every row before it’s saved." },
+  { id: "rules", title: "Choose your return visits", body: "Say which treatments need one, and when. Your call list builds as visits finish." },
+];
+const faq = [
+  { q: "Who is Ravefort for?", a: "Private clinics in Nigeria that want patients to come back, starting with dental. It suits one clinic at a time for now, not a group of branches." },
+  { q: "Does it send WhatsApp messages by itself?", a: "No. The message opens in WhatsApp, already written, and your staff press send. Emails can go out automatically once you turn them on." },
+  { q: "Does it send our HMO claims?", a: "Your staff still submit claims on the HMO’s own site. In Ravefort you enter what the HMO covers, then track what’s submitted, paid and still owed." },
+  { q: "Can we bring our records from Excel or another system?", a: "You can bring names and contact details from an Excel or CSV file. Possible duplicates are shown to you and never merged for you. Past visits and payments don’t come across yet." },
+  { q: "Does it hold medical notes or tooth charts?", a: "Not yet. Keep using what you have for those. Ravefort looks after bookings, payments and return visits." },
+  { q: "Can patients pay, move or cancel online?", a: "They book online. To move or cancel, they call or email you. They pay at the clinic and your staff record it." },
+  { q: "What if our internet is poor?", a: "Ravefort needs a connection, and mobile data works. If the Wi-Fi drops, open it on a phone." },
+  { q: "How much does it cost?", a: "It depends on your clinic, so we go through it on your demo. We agree your price in writing before you start." },
+];
+---
+
+<!doctype html>
+<html lang="en-NG">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content="noindex" />
+    <link rel="canonical" href="https://ravefort.com/" />
+    <meta name="theme-color" content="#ffffff" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;600;700&family=Inter:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400&display=swap" />
+    <!-- Content only starts hidden for its reveal when scripts can show it again. -->
+    <script is:inline>document.documentElement.classList.add("js");</script>
+    <noscript><style is:inline>.jn { position: relative !important; }</style></noscript>
+  </head>
+  <body id="top">
+    <a class="skip" href="#main">Skip to content</a>
+    <aside class="note" id="note" aria-label="New guide">
+      <p><strong>New guide</strong> Plan your six-month return visits</p>
+      <a href="/blog/6-month-dental-recall-playbook-nigeria/">Read the guide</a>
+      <button type="button" id="note-x" aria-label="Dismiss"><svg width="14" height="14" viewBox="0 0 14 14" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="m2 2 10 10M12 2 2 12"></path></svg></button>
+    </aside>
+    <MegaNav demoUrl={DEMO_URL} loginUrl={LOGIN_URL} />
+
+    <main id="main">
+      <div class="hero-wrap">
+        <section class="hero" aria-labelledby="hero-h">
+          <img class="hero-photo" src="/photos/return-visit-2400.webp" srcset="/photos/return-visit-1280.webp 1280w, /photos/return-visit-2400.webp 2400w" sizes="100vw" width="2400" height="1350" fetchpriority="high" alt="A clinician and a patient talking in a dental treatment room" />
+          <div class="wrap hero-text">
+            <h1 id="hero-h" aria-label={headline.join(" ")}>
+              {headline.map((line, l) => <span class="line" aria-hidden="true">{line.split(" ").map((w, i) => <><span class="word" style={`--i:${l * 4 + i}`}>{w}</span>{" "}</>)}</span>)}
+            </h1>
+            <p class="rise" style="--i:10">Ravefort looks after your clinic from the first booking to the next visit. Take bookings, record payments, track HMOs and see who’s due back, all in one place.</p>
+            <div class="hero-btns rise" style="--i:12">
+              <a class="j-btn j-btn-lilac" href={DEMO_URL}>Book a free demo</a>
+              <a class="j-btn ghost" href="#journey">See how it works</a>
+            </div>
+            <p class="hero-note rise" style="--i:14">Built for clinics in Nigeria. Runs in your browser.</p>
+          </div>
+        </section>
+      </div>
+
+      <section class="facts" aria-label="What’s built in">
+        <ul class="wrap">
+          {facts.map((f, i) => <li data-reveal style={`--i:${i}`}><b>{f.big}</b><strong>{f.label}</strong><p>{f.body}</p></li>)}
+        </ul>
+      </section>
+
+      <section class="one" aria-labelledby="one-h">
+        <div class="wrap one-grid">
+          <div class="one-pic" data-reveal aria-hidden="true">
+            <img src="/photos/hero-clinic-1280.webp" width="1280" height="686" loading="lazy" alt="" />
+            <div class="record">
+              <p>Bola Johnson</p>
+              <dl>{record.map(([k, v], i) => <div style={`--i:${i}`}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+            </div>
+          </div>
+          <div data-reveal style="--i:1">
+            <h2 id="one-h">One patient, one record</h2>
+            <p class="lead">When bookings sit in one app, payments in Excel and follow-ups on sticky notes, nobody sees the whole patient. Here, everything about them is on one page.</p>
+            <ul class="ticks">{onRecord.map((t) => <li><Tick />{t}</li>)}</ul>
+            <a class="j-btn j-btn-main" href={DEMO_URL}>Book a free demo</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="next" id="next-visit" aria-labelledby="next-h">
+        <div class="wrap">
+          <div class="head" data-reveal>
+            <h2 id="next-h">Every visit sets up the next one</h2>
+            <p>You choose which treatments need a return visit, and after how many months. When that visit finishes, Ravefort sets the date and puts the patient on your list to call.</p>
+          </div>
+          <div class="loop-film" data-reveal>
+            <AppScreen id="loop" least={0.29} />
+            <button type="button" class="loop-pause" aria-label="Pause animation"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path class="i-pause" d="M3 2h3.5v12H3zM9.5 2H13v12H9.5z"></path><path class="i-play" d="M4 2l10 6-10 6z"></path></svg></button>
+          </div>
+          <ol class="flow">{flow.map((f) => <li>{f.when}: {f.what}. {f.note}.</li>)}</ol>
+          <ul class="helpers">
+            {helpers.map((h, i) => (
+              <li data-reveal style={`--i:${i}`}>
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={h.icon}></path></svg>
+                <h3>{h.title}</h3><p>{h.body}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section class="journey" id="journey" aria-labelledby="journey-h">
+        <div class="wrap">
+          <div class="head" data-reveal><h2 id="journey-h">From first booking to next visit</h2><p>Follow one patient through your clinic. Each step hands over to the next, so what happened at the desk is there when it’s time to call.</p></div>
+          <div class="tabs-scroll" data-reveal>
+            <div class="tabs" id="tabs">
+              {steps.map((s, i) => <a class="tab" id={`tab-${s.id}`} href={`#${s.id}`} data-on={i === 0 ? "" : undefined}>{s.tab}</a>)}
+              <span class="marker" aria-hidden="true"></span>
+            </div>
+          </div>
+          {steps.map((s) => (
+            <div class="step" id={s.id}>
+              <div class="step-text"><h3>{s.title}</h3><p>{s.body}</p><ul class="ticks">{s.points.map((t) => <li><Tick />{t}</li>)}</ul></div>
+              <AppScreen id={s.id} least={0.38} />
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section class="control" id="control" aria-labelledby="control-h">
+        <div class="wrap">
+          <div class="head" data-reveal><h2 id="control-h">Know how the clinic is doing without asking around</h2><p>If you own or manage the clinic, you’re often with patients or away from the desk. Open Reports, pick your dates and see for yourself.</p></div>
+          <div class="control-grid">
+            <div data-reveal><AppScreen id="money" least={0.38} /></div>
+            <dl>{control.map((c, i) => <div data-reveal style={`--i:${i}`}><dt>{c.title}</dt><dd>{c.body}</dd></div>)}</dl>
+          </div>
+        </div>
+      </section>
+
+      <section class="local" id="nigeria" aria-labelledby="local-h">
+        <div class="wrap">
+          <div class="head" data-reveal><h2 id="local-h">Made for how clinics work here</h2><p>You don’t have to bend foreign software to fit HMOs, bank transfers and public holidays.</p></div>
+          <ul>{local.map((l, i) => <li data-reveal style={`--i:${i % 3}`}><h3>{l.title}</h3><p>{l.body}</p></li>)}</ul>
+        </div>
+      </section>
+
+      <section class="team" id="team" aria-labelledby="team-h">
+        <div class="wrap">
+          <div class="head" data-reveal><h2 id="team-h">Everyone sees their own part</h2><p>Give each person a role, and change what it shows whenever you like.</p></div>
+        </div>
+        <ul class="slide">
+          {roles.map((r, i) => <li id={r.id} data-reveal style={`--i:${i}`}><img src={r.img} loading="lazy" alt={r.alt} style={`object-position:${r.pos}`} /><div><h3>{r.name}</h3><p>{r.body}</p></div></li>)}
+        </ul>
+      </section>
+
+      <section class="safe" id="records" aria-labelledby="safe-h">
+        <div class="wrap"><div class="head" data-reveal><h2 id="safe-h">Your records belong to your clinic</h2></div></div>
+        <ul class="slide">
+          <li class="c1" data-reveal style="--i:0"><h3>Only the people you invite</h3><p>Each clinic’s records are kept apart from every other clinic’s.</p></li>
+          <li class="c2" data-reveal style="--i:1">
+            <div class="import" aria-hidden="true"><p>patients.xlsx</p>{[["Ngozi Adeyemi", "Ready"], ["Tunde Bakare", "Ready"], ["Kola Bello", "Check"]].map(([n, s]) => <p><span>{n}</span><b data-s={s}>{s}</b></p>)}</div>
+            <h3>Check every row before it’s saved</h3>
+          </li>
+          <li class="c3" data-reveal style="--i:2"><h3>The price in writing first</h3><p>We go through it on your demo and agree it before you start.</p></li>
+          <li class="c4" data-reveal style="--i:3"><h3>Stop at any time</h3><p>Ask for a full copy of your records and take them with you.</p></li>
+        </ul>
+        <p class="safe-more"><a class="j-btn j-btn-line" href="/privacy/">Read our privacy policy</a></p>
+      </section>
+
+      <section class="start" id="start" aria-labelledby="start-h">
+        <h2 id="start-h" data-reveal>Start with the patient list you have</h2>
+        <ol>{start.map((s, i) => <li data-reveal style={`--i:${i}`}><AppScreen id={s.id} /><h3>{i + 1}. {s.title}</h3><p>{s.body}</p></li>)}</ol>
+      </section>
+
+      <section class="faq" id="questions" aria-labelledby="faq-h">
+        <div class="wrap faq-grid">
+          <h2 id="faq-h" data-reveal>What clinics ask us first</h2>
+          <div>{faq.map((f, i) => <details open={i === 0}><summary>{f.q}<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M8 2.500v11M2.500 8h11"></path></svg></summary><p>{f.a}</p></details>)}</div>
+        </div>
+      </section>
+
+      <section class="close" aria-labelledby="close-h">
+        <h2 id="close-h">See a day at your clinic in Ravefort</h2>
+        <p>On a free demo we follow one patient from booking to return visit, answer your questions and go through the price.</p>
+        <a class="j-btn j-btn-main" href={DEMO_URL}>Book a free demo</a>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <div class="wrap foot-grid">
+        <nav aria-labelledby="f1"><h2 id="f1">What it does</h2><ul>{steps.map((s) => <li><a href={`#${s.id}`}>{s.tab}</a></li>)}</ul></nav>
+        <nav aria-labelledby="f2"><h2 id="f2">Who it’s for</h2><ul>{roles.map((r) => <li><a href={`#${r.id}`}>{r.name}</a></li>)}</ul></nav>
+        <nav aria-labelledby="f3"><h2 id="f3">Ravefort</h2><ul><li><a href={DEMO_URL}>Book a demo</a></li><li><a href="/blog/">Guides</a></li><li><a href={LOGIN_URL}>Log in</a></li><li><a href="mailto:hello@ravefort.com">Email us</a></li></ul></nav>
+        <nav aria-labelledby="f4"><h2 id="f4">Legal</h2><ul><li><a href="/privacy/">Privacy policy</a></li><li><a href="/terms/">Terms</a></li><li><a href="#" data-cookie-settings>Cookie settings</a></li></ul></nav>
+        <div><a href="#top" aria-label="Ravefort home"><Logo class="foot-logo" /></a><p>Built for clinics in Nigeria, starting with dental.</p></div>
+      </div>
+      <p class="wrap foot-base">© 2026 Ravefort Ltd. All rights reserved.</p>
+    </footer>
+
+    <AnalyticsConsent clarityId={CLARITY_ID} gaId={GA_ID} privacyUrl="/privacy/" termsUrl="/terms/" compact />
+
+    <script>
+      import "../scripts/screens/play.js";
+
+      document.getElementById("note-x")!.addEventListener("click", () => {
+        document.getElementById("note")!.remove();
+        dispatchEvent(new Event("scroll")); // the header rechecks whether it is still over the photo
+      });
+
+      // Each block plays its entrance once, the first time it comes into view.
+      const io = new IntersectionObserver((entries) => {
+        for (const e of entries) if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+      }, { rootMargin: "0px 0px -12% 0px" });
+      document.querySelectorAll("[data-reveal]").forEach((el) => io.observe(el));
+
+      // Without scripts the steps are a plain list with jump links; with them, tabs.
+      const list = document.getElementById("tabs")!;
+      const tabs = [...list.querySelectorAll<HTMLAnchorElement>(".tab")];
+      const idOf = (t: HTMLAnchorElement) => t.hash.slice(1);
+      const select = (id: string) => {
+        tabs.forEach((t, i) => {
+          const on = idOf(t) === id;
+          t.setAttribute("aria-selected", String(on));
+          t.tabIndex = on ? 0 : -1;
+          document.getElementById(idOf(t))!.hidden = !on;
+          if (!on) return;
+          list.style.setProperty("--at", String(i));
+          const box = list.parentElement!;
+          box.scrollTo({ left: t.offsetLeft - (box.clientWidth - t.offsetWidth) / 2, behavior: "smooth" });
+        });
+      };
+      list.setAttribute("role", "tablist");
+      list.setAttribute("aria-labelledby", "journey-h");
+      tabs.forEach((t) => {
+        t.setAttribute("role", "tab");
+        t.setAttribute("aria-controls", idOf(t));
+        const panel = document.getElementById(idOf(t))!;
+        panel.setAttribute("role", "tabpanel");
+        panel.setAttribute("aria-labelledby", t.id);
+      });
+      const isStep = (id: string) => tabs.some((t) => idOf(t) === id);
+      const journey = document.getElementById("journey")!;
+      // A menu or footer link to a step opens its tab and scrolls to the section; a tab only switches.
+      document.addEventListener("click", (e) => {
+        const a = (e.target as Element).closest<HTMLAnchorElement>('a[href^="#"]');
+        if (!a || !isStep(a.hash.slice(1)) || e.metaKey || e.ctrlKey) return;
+        e.preventDefault();
+        select(a.hash.slice(1));
+        if (!a.matches(".tab")) journey.scrollIntoView();
+      });
+      list.addEventListener("keydown", (e) => {
+        const at = tabs.indexOf(document.activeElement as HTMLAnchorElement);
+        const to = { ArrowRight: at + 1, ArrowLeft: at - 1, Home: 0, End: tabs.length - 1 }[e.key];
+        if (e.key === " " || to !== undefined) e.preventDefault();
+        const next = e.key === " " ? tabs[at] : to === undefined ? undefined : tabs[(to + tabs.length) % tabs.length];
+        if (next) { select(idOf(next)); next.focus({ preventScroll: true }); }
+      });
+      const fromUrl = location.hash.slice(1);
+      select(isStep(fromUrl) ? fromUrl : idOf(tabs[0]));
+      if (isStep(fromUrl)) journey.scrollIntoView();
+    </script>
+  </body>
+</html>
+
+<style>
+  .skip { position: absolute; left: -999rem; top: .5rem; z-index: 40; padding: .75rem 1rem; background: #fff; }
+  .skip:focus { left: .5rem; }
+  .wrap { max-width: 84rem; margin: 0 auto; padding-inline: var(--gutter); box-sizing: border-box; }
+  ul, ol { list-style: none; margin: 0; padding: 0; }
+  h2 { font: 400 clamp(2.125rem, 1.4rem + 2.4vw, 3.25rem)/1.12 "Newsreader", Georgia, serif; letter-spacing: -.018em; }
+  .head { max-width: 44rem; margin: 0 auto 3rem; text-align: center; }
+  .head p { margin-top: 1rem; font-size: 1.125rem; color: var(--soft); text-wrap: balance; }
+
+  .note { display: flex; align-items: center; gap: 1.5rem; min-height: 3.5rem; padding: .25rem var(--gutter); background: var(--lilac); font-size: .9375rem; }
+  .note strong { font-weight: 600; margin-right: .5rem; }
+  .note a { margin-left: auto; padding: .6rem 0; font-weight: 600; text-decoration: underline; text-underline-offset: .25em; }
+  .note button { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; margin-right: -.75rem; border: 0; border-radius: 50%; background: none; color: inherit; cursor: pointer; }
+  .note button:hover { background: rgba(12, 12, 12, .1); }
+
+  main { margin-top: calc(-1 * var(--bar)); }
+  .hero-wrap { padding: .5rem .5rem 0; }
+  .hero { position: relative; display: grid; min-height: max(38rem, calc(100svh - 4.5rem)); overflow: hidden; border-radius: 1rem; background: #2b221c; color: #fff; }
+  .hero-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 30%; filter: saturate(.7); animation: settle 1800ms var(--ease-out) both; }
+  .hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(12, 12, 12, .82), rgba(12, 12, 12, .5) 55%, rgba(12, 12, 12, .55)); }
+  .hero-text { position: relative; z-index: 1; width: 100%; padding-block: 8rem 4.5rem; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; text-align: center; gap: 1.5rem; }
+  .hero h1 { font: 400 clamp(2.625rem, min(6vw, 10vh), 5.25rem)/1.06 "Newsreader", Georgia, serif; letter-spacing: -.025em; }
+  .line { display: block; text-wrap: balance; }
+  .word { display: inline-block; }
+  .hero-text p { max-width: 41rem; font-size: clamp(1.0625rem, 1rem + .3vw, 1.25rem); text-wrap: balance; }
+  .hero-text .hero-note { font-size: .9375rem; }
+  .hero-btns { display: flex; flex-wrap: wrap; justify-content: center; gap: .75rem; margin-top: .5rem; }
+  .ghost { border-color: rgba(255, 255, 255, .6); color: #fff; }
+  .ghost:hover { background: rgba(255, 255, 255, .14); }
+  .word, .rise { animation: rise 700ms var(--ease-out) both; animation-delay: calc(150ms + var(--i) * 50ms); }
+  @keyframes rise { from { opacity: 0; transform: translateY(1.25rem); } }
+  @keyframes settle { from { transform: scale(1.06); } }
+
+  :global(.js) [data-reveal] { opacity: 0; transform: translateY(1.5rem); }
+  :global(.js) [data-reveal].in { opacity: 1; transform: none; transition: opacity 700ms var(--ease-out), transform 700ms var(--ease-out); transition-delay: calc(var(--i, 0) * 80ms); }
+
+  .facts { padding-block: 6rem 3rem; }
+  .facts ul { display: grid; grid-template-columns: repeat(3, 1fr); text-align: center; }
+  .facts li { padding: .5rem 1.5rem; }
+  .facts li + li { border-left: 1px solid var(--line); }
+  .facts b { display: block; font: 400 clamp(2.75rem, 2rem + 2.5vw, 4rem)/1 "Newsreader", Georgia, serif; letter-spacing: -.02em; }
+  .facts strong { display: block; margin-top: .75rem; font: 600 1.375rem/1.25 var(--font-display); }
+  .facts p { max-width: 20rem; margin: .3rem auto 0; text-wrap: balance; }
+
+  .one { padding-block: 4rem; }
+  .one-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 5rem; align-items: center; }
+  .lead { margin-top: 1.25rem; max-width: 32rem; font-size: 1.125rem; color: var(--soft); }
+  .one-pic { position: relative; height: 30rem; border-radius: 1rem; overflow: hidden; }
+  .one-pic img { width: 100%; height: 100%; object-fit: cover; object-position: 78% center; display: block; transform: scale(1.06); /* crops the black edges in the file */ }
+  .record { position: absolute; left: 1.5rem; bottom: 1.5rem; width: min(17rem, calc(100% - 3rem)); box-sizing: border-box; padding: 1.1rem 1.25rem .5rem; border-radius: .75rem; background: #fff; font-size: .9375rem; }
+  .record > p { font: 600 1.125rem/1.3 var(--font-display); margin-bottom: .6rem; }
+  .record dl > div { display: flex; justify-content: space-between; padding: .55rem 0; border-top: 1px solid var(--line); }
+  .record dt { color: var(--soft); }
+  .record dd { font-weight: 600; }
+  :global(.js) .one-pic .record dl > div { opacity: 0; transform: translateY(.5rem); }
+  :global(.js) .one-pic.in .record dl > div { opacity: 1; transform: none; transition: opacity 400ms var(--ease-out), transform 400ms var(--ease-out); transition-delay: calc(450ms + var(--i) * 160ms); }
+  .ticks { margin: 1.75rem 0 2.25rem; display: grid; gap: .9rem; font-size: 1.125rem; }
+  .ticks li { display: flex; align-items: flex-start; gap: .8rem; }
+  .ticks :global(svg) { flex: none; margin-top: .15em; }
+
+  .next, .journey, .team, .safe { padding-block: 5rem; }
+  .flow { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .loop-film { position: relative; }
+  .loop-film :global(.screen) { aspect-ratio: 16 / 9; }
+  .loop-pause { position: absolute; right: 1rem; bottom: 1rem; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border: 0; border-radius: 50%; background: #fff; color: var(--ink); cursor: pointer; }
+  .loop-pause .i-play, .loop-pause[data-stopped] .i-pause { display: none; }
+  .loop-pause[data-stopped] .i-play { display: inline; }
+  .helpers { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2.5rem; margin-top: 2.5rem; }
+  .helpers h3 { margin: .75rem 0 .2rem; font-size: 1.375rem; line-height: 1.25; }
+  .helpers p, .local li p, .control dd, .start li p, .facts p, .faq details p { font-size: 1.0625rem; color: #45434a; }
+
+  .tabs-scroll { overflow-x: auto; scrollbar-width: none; margin-bottom: 3rem; }
+  .tabs { position: relative; display: grid; grid-template-columns: repeat(5, minmax(7rem, 1fr)); max-width: 60rem; min-width: min-content; margin: 0 auto; box-shadow: inset 0 -1px 0 var(--line); }
+  .tab { display: grid; place-items: center; height: 3.25rem; color: var(--soft); font-weight: 500; transition: color 200ms ease; }
+  .tab:hover, .tab[aria-selected="true"] { color: var(--ink); }
+  .tab:focus-visible { outline-offset: -4px; }
+  .marker { position: absolute; left: 0; bottom: 0; width: 20%; height: 3px; background: var(--black); transform: translateX(calc(var(--at, 0) * 100%)); transition: transform 300ms cubic-bezier(.77, 0, .175, 1); }
+  :global(html:not(.js)) .marker { display: none; }
+  .step { display: grid; grid-template-columns: 1fr 1.3fr; gap: 3.5rem; align-items: center; }
+  .step[hidden] { display: none; }
+  :global(html:not(.js)) .step { margin-bottom: 3rem; }
+  .step h3 { font: 400 clamp(1.875rem, 1.4rem + 1.6vw, 2.75rem)/1.1 "Newsreader", Georgia, serif; letter-spacing: -.015em; }
+  .step-text > p { margin-top: 1rem; max-width: 28rem; font-size: 1.125rem; color: var(--soft); }
+  .step-text .ticks { margin: 1.5rem 0 0; font-size: 1rem; }
+  .step-text > *, .step > :global(.screen) { animation: rise 450ms var(--ease-out) both; }
+  .step-text > p { animation-delay: 60ms; }
+  .step-text > .ticks { animation-delay: 120ms; }
+
+  .control, .local, .faq { padding-block: 5rem; }
+  .control-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 3.5rem; align-items: center; }
+  .control dl > div { padding: 1.35rem 0; }
+  .control dl > div + div { border-top: 1px solid var(--line); }
+  .control dt { font: 600 1.375rem/1.25 var(--font-display); }
+  .control dd { margin-top: .4rem; }
+  .local { background: var(--light-cool); }
+  .local ul { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.75rem 3rem; }
+  .local li { padding-top: 1.25rem; border-top: 2px solid var(--black); }
+  .local h3 { font-size: 1.375rem; line-height: 1.25; }
+  .local li p { margin-top: .4rem; }
+
+  /* Rows that fit on wide screens and swipe on small ones. */
+  .slide { display: grid; grid-template-columns: repeat(4, minmax(16.5rem, 1fr)); gap: 1.25rem; max-width: 84rem; margin: 0 auto; padding: 0 var(--gutter); box-sizing: border-box; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter); scrollbar-width: none; }
+  .slide > li { position: relative; height: 27rem; box-sizing: border-box; overflow: hidden; border-radius: 1rem; scroll-snap-align: start; }
+  .team img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 600ms var(--ease-out); }
+  .team li > div { position: absolute; inset: auto 0 0; padding: 5rem 1.35rem 1.35rem; background: linear-gradient(to top, rgba(12, 12, 12, .85), rgba(12, 12, 12, .6) 50%, transparent); color: #fff; }
+  .team h3 { font-size: 1.375rem; line-height: 1.25; }
+  .team li p { font-size: .9375rem; margin-top: .2rem; }
+  @media (hover: hover) and (pointer: fine) { .team li:hover img { transform: scale(1.04); } }
+
+  .safe .slide > li { display: flex; flex-direction: column; justify-content: space-between; padding: 1.75rem 1.5rem; }
+  .safe h3 { font: 400 2.25rem/1.08 "Newsreader", Georgia, serif; letter-spacing: -.015em; }
+  .c1 { background: var(--black); color: #fff; }
+  .c2 { background: var(--lilac); }
+  .c3 { background: var(--light-cool); }
+  .c4 { background: var(--lilac-pale); }
+  .import { padding: .9rem 1rem .4rem; border-radius: .625rem; background: #fff; font-size: .875rem; }
+  .import p { display: flex; justify-content: space-between; align-items: center; padding: .5rem 0; }
+  .import p:first-child { font-weight: 600; padding-top: 0; }
+  .import p + p { border-top: 1px solid var(--line); }
+  .import b { padding: .1rem .5rem; border-radius: .3rem; background: var(--light); font-size: .75rem; font-weight: 500; }
+  .import b[data-s="Check"] { background: var(--black); color: #fff; }
+  .safe-more { margin-top: 2.5rem; text-align: center; }
+
+  .start { padding: 3rem var(--gutter) 5rem; text-align: center; }
+  .start ol { max-width: 84rem; margin: 3rem auto 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+  .start h3 { margin: 1.25rem 0 .3rem; font-size: 1.375rem; line-height: 1.25; }
+  .start li p { max-width: 22rem; margin: 0 auto; text-wrap: balance; }
+
+  .faq { padding-top: 2rem; }
+  .faq-grid { display: grid; grid-template-columns: 1fr 1.7fr; gap: 4rem; }
+  .faq details { border-top: 1px solid var(--line); }
+  .faq details:last-child { border-bottom: 1px solid var(--line); }
+  .faq summary { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; padding: 1.15rem 0; font: 600 1.25rem/1.35 var(--font-display); cursor: pointer; list-style: none; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary svg { flex: none; transition: transform 200ms var(--ease-out); }
+  .faq details[open] summary svg { transform: rotate(45deg); }
+  .faq details p { max-width: 40rem; padding: 0 2.5rem 1.35rem 0; }
+
+  .close { margin: 0 .5rem .5rem; padding: 5.5rem var(--gutter); border-radius: 1rem; background: var(--lilac); text-align: center; }
+  .close p { max-width: 36rem; margin: 1rem auto 2rem; font-size: 1.125rem; text-wrap: balance; }
+
+  .foot { padding-block: 4.5rem 2rem; background: var(--black); color: #fff; font-size: .9375rem; }
+  .foot-grid { display: grid; grid-template-columns: repeat(4, 1fr) 1.4fr; gap: 2.5rem; }
+  .foot h2 { font: 600 .9375rem/1.5 var(--font-sans); letter-spacing: 0; margin-bottom: .75rem; }
+  .foot li a { display: inline-block; padding: .35rem 0; color: #c9c7ce; }
+  .foot li a:hover { color: #fff; text-decoration: underline; text-underline-offset: .2em; }
+  .foot :global(.foot-logo) { height: 1.6rem; width: auto; display: block; }
+  .foot-grid > div p { margin-top: 1rem; color: #c9c7ce; }
+  .foot-base { margin-top: 4rem; font-size: .875rem; color: #c9c7ce; }
+  .foot :focus-visible { outline-color: var(--lilac); }
+
+  @media (max-width: 959px) {
+    .one-grid, .step, .control-grid, .faq-grid { grid-template-columns: minmax(0, 1fr); gap: 2.25rem; }
+    .helpers, .local ul { grid-template-columns: 1fr 1fr; }
+    .foot-grid { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 700px) {
+    /* Phone type: 30px sections, 24px steps, 20px small headings, 16 and 15px text. */
+    h2 { font-size: 1.875rem; }
+    .step-text h3, .safe h3 { font-size: 1.5rem; }
+    .helpers h3, .local h3, .control dt, .start h3, .facts strong { font-size: 1.25rem; }
+    .faq summary { font-size: 1.125rem; }
+    .hero-text p, .head p, .lead, .step-text > p, .close p { font-size: 1rem; }
+    .helpers p, .local li p, .control dd, .start li p, .facts p, .faq details p, .ticks, .step-text .ticks { font-size: .9375rem; line-height: 1.55; }
+    .hero-text .hero-note { font-size: .875rem; }
+    .local ul { gap: 1.75rem; }
+    .note { gap: .5rem; font-size: .875rem; line-height: 1.35; }
+    .note strong { display: block; }
+    .note a { white-space: nowrap; }
+    .hero-photo { object-position: 72% center; }
+    .hero-text { padding-bottom: 3rem; padding-inline: 1rem; }
+    .facts { padding-block: 3.5rem 1.5rem; }
+    .facts ul, .helpers, .start ol, .local ul { grid-template-columns: minmax(0, 1fr); }
+    .facts li { padding: 1.75rem 0; }
+    .facts li + li { border-left: 0; border-top: 1px solid var(--line); }
+    .one { padding-block: 2rem; }
+    .one-pic { height: 26rem; }
+    .next, .journey, .control, .local, .team, .safe, .faq { padding-block: 3.5rem; }
+    .head { margin-bottom: 2rem; }
+    .loop-film :global(.screen) { aspect-ratio: 1.08 / 1; }
+    .helpers { gap: 1.75rem; }
+    .tabs-scroll { margin-bottom: 2rem; }
+    .slide { grid-template-columns: repeat(4, 78vw); }
+    .slide > li { height: 24rem; }
+    .start { padding-block: 1rem 2.5rem; }
+    .close { padding-block: 4rem; }
+    .start ol { gap: 2.5rem; margin-top: 2.5rem; }
+  }
+  /* Reduced motion keeps the fades and drops the movement. */
+  @media (prefers-reduced-motion: reduce) {
+    .hero-photo { animation: none; }
+    .loop-pause { display: none; }
+    .word, .rise, .step-text > *, .step > :global(.screen) { animation-name: appear; animation-delay: 0ms; }
+    :global(.js) [data-reveal], :global(.js) .one-pic .record dl > div  { transform: none; transition-delay: 0ms !important; }
+    .marker, .team img, .faq summary svg { transition: none; }
+  }
+  @keyframes appear { from { opacity: 0; } }
+</style>

@@ -1,0 +1,27 @@
+/* Colours, type and buttons shared by the draft homepages /v6 and /v7. */
+:root {
+  --ink: #0c0c0c; --soft: #5c5a61; --black: #0c0c0c; --black-hover: #2c2a30; --lilac: #d3a7e3; --lilac-pale: #f6ecfa;
+  --light: #f4f5f6; --light-cool: #f4f5fd; --line: #e2e2e6; --line-strong: #b3b1b9;
+  --bar: 5.5rem; --gutter: clamp(1.25rem, 4vw, 2.5rem);
+  --font-sans: Inter, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Figtree", Inter, sans-serif;
+  /* Names the shared cookie banner reads. */
+  --background: #fff; --foreground: var(--ink); --muted-foreground: var(--soft); --primary: var(--black); --primary-foreground: #fff;
+  --border: var(--line); --ring: var(--black); --card: #fff; --accent: var(--light); --secondary: var(--light); --radius-card: 12px; --radius-pill: 999px;
+  --shadow-color: rgba(12, 12, 12, .18); --ease-out: cubic-bezier(.22, 1, .36, 1);
+}
+html { scroll-behavior: smooth; scroll-padding-top: 6rem; }
+body { margin: 0; background: #fff; color: var(--ink); font: 400 1rem/1.6 var(--font-sans); -webkit-font-smoothing: antialiased; }
+h1, h2, h3, p, dl, dd { margin: 0; }
+h1, h2, h3 { font-family: var(--font-display); font-weight: 600; text-wrap: balance; }
+a { color: inherit; text-decoration: none; }
+:focus-visible { outline: 3px solid #8b4fa6; outline-offset: 2px; }
+.end :focus-visible, .hero :focus-visible, .jn.is-over :focus-visible { outline-color: var(--lilac); }
+.j-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 2.75rem; padding: 0 1.25rem; box-sizing: border-box; border: 1px solid transparent; border-radius: 999px; font: 600 .9375rem/1 var(--font-sans); white-space: nowrap; transition: background-color 150ms ease-out; }
+.j-btn-main { background: var(--black); color: #fff; }
+.j-btn-main:hover { background: var(--black-hover); }
+.j-btn-line { border-color: var(--line-strong); }
+.j-btn-line:hover { background: var(--light); }
+.j-btn-lilac { background: var(--lilac); color: var(--ink); }
+.j-btn-lilac:hover { background: #e0bfec; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .j-btn { transition: none; } }

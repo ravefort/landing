@@ -9,18 +9,26 @@ interface Props {
   gaId: string;
   privacyUrl: string;
   termsUrl: string;
+  // A slim bar that leaves the hero readable: bottom right, or along the bottom on phones.
+  compact?: boolean;
 }
-const { clarityId, gaId, privacyUrl, termsUrl } = Astro.props;
+const { clarityId, gaId, privacyUrl, termsUrl, compact = false } = Astro.props;
 ---
 
 {(clarityId || gaId) && (
-  <dialog class="consent" id="consent" aria-labelledby="consent-h" aria-describedby="consent-p" data-clarity={clarityId} data-ga={gaId}>
+  <dialog class:list={["consent", { "consent-slim": compact }]} id="consent" aria-labelledby="consent-h" aria-describedby="consent-p" data-clarity={clarityId} data-ga={gaId}>
     <h2 id="consent-h" class="consent-h">Your Ravefort privacy settings</h2>
-    <p id="consent-p" class="consent-p">We use cookies to understand how visitors use this site, so we can improve it. You can change your choice any time in <a href="#" data-cookie-settings>cookie settings</a>.</p>
-    <div class="consent-links">
-      <a href={privacyUrl}>Privacy policy</a>
-      <a href={termsUrl}>Terms</a>
-    </div>
+    {compact ? (
+      <p id="consent-p" class="consent-p">Can we use cookies to see how visitors use this site? <a href={privacyUrl}>Privacy policy</a></p>
+    ) : (
+      <>
+        <p id="consent-p" class="consent-p">We use cookies to understand how visitors use this site, so we can improve it. You can change your choice any time in <a href="#" data-cookie-settings>cookie settings</a>.</p>
+        <div class="consent-links">
+          <a href={privacyUrl}>Privacy policy</a>
+          <a href={termsUrl}>Terms</a>
+        </div>
+      </>
+    )}
     <div class="consent-btns">
       <button type="button" class="consent-btn consent-btn-out" data-consent="denied">Reject</button>
       <button type="button" class="consent-btn consent-btn-pri" data-consent="granted">Accept</button>
@@ -137,5 +145,11 @@ const { clarityId, gaId, privacyUrl, termsUrl } = Astro.props;
   @keyframes consent-in { from { opacity: 0; transform: translateY(8px) scale(0.98); } }
   @media (max-width: 480px) {
     .consent { inset: auto .75em .75em .75em; width: auto; padding: 1.25em; }
+  }
+  .consent-slim { inset: auto 1.5em 1.5em auto; width: min(24em, calc(100% - 3em)); padding: 1em; }
+  .consent-slim .consent-h { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .consent-slim .consent-p { font-size: .875em; margin-bottom: .75em; }
+  @media (max-width: 480px) {
+    .consent-slim { inset: auto .75em .75em .75em; width: auto; padding: .75em; }
   }
 </style>
