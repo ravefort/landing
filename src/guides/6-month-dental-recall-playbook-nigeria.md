@@ -1,7 +1,7 @@
 ---
-title: "The 6-Month Dental Recall Playbook for Clinics in Nigeria"
+title: "The 6-month dental recall playbook for clinics in Nigeria"
 slug: "/blog/6-month-dental-recall-playbook-nigeria/"
-meta_title: "The 6-Month Dental Recall Playbook for Clinics in Nigeria | Ravefort"
+meta_title: "6-Month Dental Recall Playbook for Nigeria | Ravefort"
 meta_description: "How Nigerian dental clinics can track return visits, plan weekly calls and follow up on WhatsApp. Includes four sample messages and a fee calculation."
 target_queries:
   - "how to reduce missed dental appointments Lagos"
@@ -15,10 +15,9 @@ schema:
 category: "Patient retention"
 content_type: "Practical guide"
 author: "Ravefort Team"
+date_published: "2026-12-17"
 last_updated: "2026-12-17"
 ---
-
-# The 6-month dental recall playbook for clinics in Nigeria
 
 A patient replies to your WhatsApp reminder and books a visit for Friday. Friday comes and they miss the appointment. If your list ends at “booked”, how will your team know to follow up again?
 

@@ -143,12 +143,13 @@ const faq = [
 // as they are. They speak to clinics anywhere in Nigeria; the city focus stays in the footer and structured data.
   { q: "Who is Ravefort for?", a: "Clinics in Nigeria that see patients more than once and want them to come back, including dental, eye care, physiotherapy, dermatology, and general practice clinics." },
   { q: "Can any clinic in Nigeria use Ravefort?", a: "Yes. Ravefort runs in a web browser, so there is nothing to install wherever your clinic is located. Book a demo and we will walk you through it." },
-  { q: "How does Ravefort reduce missed appointments?", a: "No-shows and late arrivals stand out in the day’s schedule, and the recall list shows everyone who is overdue, each person once. Your team follows up with the patient and logs every call and reply on their record so nobody is missed or called twice. Automatic reminders are coming next." },
+  { q: "How does Ravefort reduce missed appointments?", a: "No-shows and late arrivals stand out in the day’s schedule, and the recall list shows everyone who is overdue, each person once. Your team follows up with the patient and logs every call and reply on their record so nobody is missed or called twice. Automatic WhatsApp and SMS reminders are coming next." },
+  { q: "Can patients book appointments online?", a: "Yes. Patients book in two steps from your clinic’s link, QR code, or “Book Now” button. New online bookings show on your calendar, and returning patients are matched by phone number." },
   { q: "Can we send invoices to patients from Ravefort?", a: "Yes. You can create and send invoices directly to patients after any visit or procedure. Every invoice and payment saves to the patient’s record and updates your business reports." },
   { q: "Can we bring our patient records from Excel or another system?", a: "Yes. Upload your lists as Excel or CSV files and check every row before anything is saved. Nothing is merged without you deciding." },
   { q: "What reports does Ravefort give clinic owners?", a: "You see how many patients were due back, how many your team contacted, how many booked, and how many returned, along with what those visits and invoices brought in and what each patient has spent with your clinic over time." },
   { q: "Who can see our patients’ information?", a: "Only the staff you invite, and only what their role allows. Front desk staff never see clinical notes, and your clinic’s records stay separate from every other clinic’s." },
-  { q: "What’s coming next?", a: "Online booking for patients and automatic appointment reminders." },
+  { q: "What’s coming next?", a: "Automatic WhatsApp and SMS appointment reminders." },
   { q: "How long does set-up take?", a: "[NEED: typical set-up time.] We go through each step with you on your demo." },
   { q: "Do my staff need training to use Ravefort?", a: "[NEED: what training or onboarding staff get, and how long it takes.]" },
   { q: "Can we use Ravefort on a phone?", a: "[NEED: confirm whether the app works well in a phone browser.]" },
@@ -239,7 +240,10 @@ const structuredData = {
       operatingSystem: "Web browser",
       areaServed,
       audience: { "@type": "BusinessAudience", audienceType: "Clinics in Lagos, Abuja, Port Harcourt and across Nigeria", geographicArea: areaServed },
-      featureList: features.map((f) => `${f.title}: ${f.body}`),
+      featureList: [
+        ...features.map((f) => `${f.title}: ${f.body}`),
+        "Online booking: Patients book in two steps from the clinic’s link, QR code, or “Book Now” button, and new bookings show on the clinic’s calendar.",
+      ],
       publisher: { "@id": `${SITE}/#organization` },
     },
     ...(isSub ? [] : [{
