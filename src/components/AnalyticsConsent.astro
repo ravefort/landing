@@ -1,19 +1,20 @@
 ---
-// Microsoft Clarity, loaded only after the visitor accepts. The privacy policy (section 11) promises a
-// clear accept or reject choice before any non-essential cookie, so nothing from Clarity loads until then.
+// Microsoft Clarity and Google Analytics, loaded only after the visitor accepts. The privacy policy (section 11) promises a
+// clear accept or reject choice before any non-essential cookie, so nothing from either loads until then.
 // The choice is kept in localStorage; the footer's "Cookie settings" link ([data-cookie-settings]) reopens it.
 // A non-modal card in the bottom-left corner (a sheet along the bottom on phones), so the page stays readable
 // and usable. No choice means nothing loads; the banner shows again on the next visit.
 interface Props {
-  projectId: string;
+  clarityId: string;
+  gaId: string;
   privacyUrl: string;
   termsUrl: string;
 }
-const { projectId, privacyUrl, termsUrl } = Astro.props;
+const { clarityId, gaId, privacyUrl, termsUrl } = Astro.props;
 ---
 
-{projectId && (
-  <dialog class="consent" id="consent" aria-labelledby="consent-h" aria-describedby="consent-p" data-clarity={projectId}>
+{(clarityId || gaId) && (
+  <dialog class="consent" id="consent" aria-labelledby="consent-h" aria-describedby="consent-p" data-clarity={clarityId} data-ga={gaId}>
     <h2 id="consent-h" class="consent-h">Your Ravefort privacy settings</h2>
     <p id="consent-p" class="consent-p">We use cookies to understand how visitors use this site, so we can improve it. You can change your choice any time in <a href="#" data-cookie-settings>cookie settings</a>.</p>
     <div class="consent-links">
@@ -28,37 +29,69 @@ const { projectId, privacyUrl, termsUrl } = Astro.props;
 )}
 
 <script>
-  const KEY = "rf-analytics-consent";
+  // v2: Google Analytics joined Clarity, so an earlier Accept (Clarity only) is asked again. An earlier Reject stands.
+  const KEY = "rf-analytics-consent-v2";
+  const OLD_KEY = "rf-analytics-consent";
   const box = document.getElementById("consent") as HTMLDialogElement | null;
   if (box) {
-    const id = box.dataset.clarity!;
-    const load = () => {
-      const w = window as any;
-      if (w.clarity) return;
-      w.clarity = function (...args: unknown[]) { (w.clarity.q = w.clarity.q || []).push(args); };
+    const { clarity: clarityId, ga: gaId } = box.dataset;
+    const w = window as any;
+    const addScript = (src: string) => {
       const s = document.createElement("script");
       s.async = true;
-      s.src = `https://www.clarity.ms/tag/${encodeURIComponent(id)}`;
+      s.src = src;
       document.head.appendChild(s);
+    };
+    const loadClarity = (id: string) => {
+      w.clarity = function (...args: unknown[]) { (w.clarity.q = w.clarity.q || []).push(args); };
+      addScript(`https://www.clarity.ms/tag/${encodeURIComponent(id)}`);
       w.clarity("consentv2", { ad_Storage: "denied", analytics_Storage: "granted" });
     };
+    const loadGoogle = (id: string) => {
+      w.dataLayer = w.dataLayer || [];
+      // gtag.js only reads real `arguments` objects from the queue, not arrays.
+      w.gtag = function () { w.dataLayer.push(arguments); };
+      w.gtag("consent", "default", {
+        ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied", analytics_storage: "granted",
+      });
+      w.gtag("js", new Date());
+      w.gtag("config", id, { allow_google_signals: false, allow_ad_personalization_signals: false });
+      addScript(`https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(id)}`);
+    };
+    let loaded = false;
+    const load = () => {
+      if (loaded) return;
+      loaded = true;
+      if (clarityId) loadClarity(clarityId);
+      if (gaId) loadGoogle(gaId);
+    };
+    // Both tools set their cookies on the site's top-level domain, so expire them there and on this host.
+    const clearCookies = () => {
+      const parts = location.hostname.split(".");
+      const domains = ["", ...parts.slice(0, -1).map((_, i) => `; domain=.${parts.slice(i).join(".")}`)];
+      document.cookie.split("; ").map((c) => c.split("=")[0]).filter((n) => /^(_ga|_clck$|_clsk$)/.test(n))
+        .forEach((n) => domains.forEach((d) => { document.cookie = `${n}=; max-age=0; path=/${d}`; }));
+    };
     const open = () => { if (!box.open) box.show(); };
-    const choice = localStorage.getItem(KEY);
+    const old = localStorage.getItem(OLD_KEY);
+    const choice = localStorage.getItem(KEY) ?? (old === "denied" ? old : null);
     if (choice === "granted") load();
     else if (choice !== "denied") open();
 
     box.querySelectorAll<HTMLButtonElement>("[data-consent]").forEach((b) =>
       b.addEventListener("click", () => {
         const v = b.dataset.consent!;
-        const had = localStorage.getItem(KEY);
         localStorage.setItem(KEY, v);
+        localStorage.removeItem(OLD_KEY);
         box.close();
-        if (v === "granted") load();
-        // Withdrawing consent: tell Clarity to clear its cookies, then reload so its script is gone.
-        else if (had === "granted") {
-          (window as any).clarity?.("consent", false);
-          location.reload();
+        if (v === "granted") return load();
+        // Rejecting or withdrawing: stop both tools and clear their cookies, then reload so their scripts are gone.
+        if (loaded) {
+          if (clarityId) w.clarity("consent", false);
+          if (gaId) w[`ga-disable-${gaId}`] = true;
         }
+        clearCookies();
+        if (loaded) location.reload();
       }),
     );
     document.querySelectorAll("[data-cookie-settings]").forEach((a) =>
