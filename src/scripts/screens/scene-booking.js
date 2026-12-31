@@ -1,7 +1,7 @@
 // The clinic's public booking page: pick a day, pick a time, give a name, done.
 const TIMES = ['9:00am', '9:30am', '10:00am', '11:30am', '2:00pm', '3:30pm'];
 kit.scene('booking', {
-  focus: [[0, 470], [3.7, 470], [4.4, 400]],
+  phone: [[0, 486, 826]],
   init(kit) {
     kit.css(W.css + '.bk{display:flex;flex-direction:column}.bk-top{display:flex;align-items:center;justify-content:space-between;height:88px;padding:0 40px;border-bottom:2px solid var(--ln)}'
       + '.bk-page{flex:1;padding:36px 36px 0;background:var(--sur)}.bk-card{display:flex;height:100%;border:2px solid var(--ln);border-bottom:0;border-radius:26px 26px 0 0;background:var(--bg)}'
@@ -15,7 +15,7 @@ kit.scene('booking', {
       + '.bk-done{display:grid;justify-items:center;align-content:center;gap:26px;text-align:center}.bk-done h3{font-size:44px;line-height:56px}.bk-box{width:100%;margin-top:10px;padding:14px 32px;border:2px solid var(--ln);border-radius:22px}.bk-box .rf-row{justify-content:space-between;height:74px}.bk-box .rf-row+.rf-row{border-top:2px solid var(--ln)}');
     const cal = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].map((d) => '<span class="bk-dow">' + d + '</span>').join('') + '<span></span>'.repeat(4)
       + Array.from({ length: 31 }, (_, i) => i + 1).map((d) => { const wd = (d + 3) % 7; return d === 2 ? '<span class="bk-open bk-pick">2<i>2</i></span>' : '<span class="' + (wd === 0 || d === 1 ? 'bk-shut' : 'bk-open') + '">' + d + '</span>'; }).join('');
-    kit.stage.append(kit.h('<div class="film-ground" style="background:#f6ecfa"><div class="rf rf-light rf-win bk"><div class="bk-top">' + W.bar(210, 24) + W.bar(170) + '</div><div class="bk-page"><div class="bk-card">'
+    kit.stage.append(kit.h('<div class="film-ground" style="background:var(--violet)"><div class="rf rf-light rf-win bk"><div class="bk-top">' + W.bar(210, 24) + W.bar(170) + '</div><div class="bk-page"><div class="bk-card">'
       + '<div class="bk-l"><h3 class="rf-h">Book a visit</h3><p class="rf-row">' + W.clock(32) + '30 min</p><p class="rf-row">' + W.line('M8 14.300C5 11.300 3 9.200 3 6.700a5 5 0 0 1 10 0c0 2.500-2 4.600-5 7.600M8 8.300a1.700 1.700 0 1 0 0-3.400 1.700 1.700 0 0 0 0 3.400', 32) + W.bar(200) + '</p><p class="rf-row bk-when">' + W.icon('calendar', 32) + '<span>Fri 2 Oct<span class="bk-at">, 10:00am</span></span></p></div>'
       + '<div class="bk-r"><div class="bk-step bk-1"><h3>Pick a day and time</h3><p class="bk-month">October 2026 <span class="rf-row rf-mut" style="gap:22px">' + W.line('M10 3.500 5.500 8l4.500 4.500', 30) + W.line('M6 3.500 10.500 8 6 12.500', 30) + '</span></p><div class="bk-cal">' + cal + '</div><div class="bk-times">'
       + TIMES.map((x, i) => '<div class="bk-t"><span>' + x + '</span>' + (i === 2 ? '<span class="bk-set">10:00</span><span class="bk-next">Next</span>' : '') + '</div>').join('') + '</div></div>'

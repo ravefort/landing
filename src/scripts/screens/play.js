@@ -63,15 +63,20 @@ class Screen {
   draw() {
     const w = this.el.clientWidth, h = this.el.clientHeight;
     if (!w) return;
-    const s = Math.max(w / this.wide, h / 1080, this.least);
-    // Where the screen is wider than its panel, the view follows the action, like a camera.
-    let x = (this.wide - w / s) / 2;
-    const stops = this.scene.focus;
-    if (stops && w / s < this.wide - 1) {
-      x = stops[0][1];
-      for (let i = 1; i < stops.length; i++) x += (stops[i][1] - x) * W.inOut(W.part(this.t, stops[i - 1][0], stops[i][0]));
-      x = Math.min(this.wide - w / s, x - 64);
+    let left = 0, across = this.wide;
+    // Where the whole screen would be too small to read, the view follows the action, like a camera.
+    // Each stop is [when it gets there, left edge, width], in the scene's own pixels, set so the words in focus are never cut.
+    const stops = w / this.wide < this.least && this.scene.phone;
+    if (stops) {
+      [, left, across] = stops[0];
+      for (let i = 1; i < stops.length; i++) {
+        const p = W.inOut(W.part(this.t, stops[i - 1][0], stops[i][0]));
+        left += (stops[i][1] - left) * p;
+        across += (stops[i][2] - across) * p;
+      }
     }
+    const s = Math.max(w / across, stops ? 0 : this.least);
+    const x = stops ? left : (this.wide - w / s) / 2;
     this.stage.style.transform = `translate(${-x * s}px, ${(h - 1080 * s) / 2}px) scale(${s})`;
     this.scene.render(this.t);
   }

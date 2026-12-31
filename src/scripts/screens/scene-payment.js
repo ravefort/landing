@@ -1,6 +1,6 @@
 // Checkout: the HMO's part, two ways to pay, then the receipt.
 kit.scene('payment', {
-  focus: [[0, 370], [9, 370]],
+  phone: [[0, 225, 1075], [2.900, 225, 1075], [3.500, 380, 780]],
   init(kit) {
     kit.css(W.css + '.py-panel{padding:0 0 6px;margin-top:24px}.py-t{display:grid;grid-template-columns:1fr 160px 230px 230px;align-items:center;height:62px;padding:0 32px;border-top:2px solid var(--ln)}.py-t>*:not(:first-child){text-align:right}.py-th{height:58px;font-size:25px;color:var(--mut)}.py-t.py-main{height:92px;font-size:30px}'
       + '.py-m{display:grid;grid-template-columns:250px 1fr 190px;align-items:center;gap:20px;margin:0 24px 14px}.py-f{display:flex;align-items:center;justify-content:space-between;height:76px;padding:0 22px;border:2px solid var(--ln2);border-radius:16px;background:var(--card);white-space:nowrap}.py-end{display:flex;align-items:center;justify-content:space-between;padding:12px 24px 24px;color:var(--ok);font-weight:500}.py-end .rf-row{gap:14px}'
@@ -8,7 +8,7 @@ kit.scene('payment', {
       + '.py-r{display:flex;align-items:center;justify-content:space-between;height:86px;border-top:2px solid var(--ln);font-size:32px}.py-r b{font-weight:500}.py-r.py-tot,.py-r.py-tot b{font-weight:600;font-size:40px}.py-r .rf-row{gap:18px}.py-pend{height:44px;padding:0 16px;border-radius:99px;border:0;background:rgba(246,184,79,.14);color:var(--warn)}.py-tools{gap:14px;margin:18px 0 26px}.py-tools span{height:56px;font-size:26px}');
     const m = (a, b, c) => '<div class="py-m"><span class="py-f">' + a + W.icon('down', 26) + '</span><span class="py-f"><span><span class="rf-mut">Paid into</span> ' + b + '</span>' + W.icon('down', 26) + '</span><span class="py-f">' + c + '</span></div>';
     const r = (a, b, c = '') => '<p class="py-r ' + c + '"><span class="rf-row">' + a + '</span><b>' + b + '</b></p>';
-    kit.stage.append(kit.h('<div class="film-ground" style="background:#f4f5fd">' + W.app('payments', '<div class="py-body"><h3 class="rf-h">Check out Bola Johnson</h3>'
+    kit.stage.append(kit.h('<div class="film-ground" style="background:var(--green)">' + W.app('payments', '<div class="py-body"><h3 class="rf-h">Check out Bola Johnson</h3>'
       + '<div class="rf-panel py-panel"><p class="rf-phead">Charges</p><p class="py-t py-th"><span>Item or service</span><span>Price (₦)</span><span>HMO covers (₦)</span><span>Patient pays (₦)</span></p><p class="py-t py-main"><span>Scaling and polishing</span><span>35,000</span><span class="py-hmo">15,000</span><b class="py-pays">20,000</b></p></div>'
       + '<div class="rf-panel py-panel"><p class="rf-phead">Payment</p>' + m('POS (card)', 'Main ••4821', '10,000') + m('Transfer', 'Savings ••0917', '10,000') + '<p class="py-end"><span class="rf-row py-ok">' + W.tick(36) + 'Covers what’s due today</span><span class="rf-btn rf-round py-go">Confirm payment</span></p></div>'
       + '<div class="py-veil"></div><div class="py-dlg"><p class="rf-mut">Fri 2 Oct 2026</p><h3>Receipt for Bola Johnson</h3><div class="rf-row py-tools"><span class="rf-chip">Print</span><span class="rf-chip">Download PDF</span><span class="rf-chip">Email</span></div>'
