@@ -1,7 +1,7 @@
 ---
-title: "How to Move Clinic Patient Records from Excel & Notebooks Without Losing Data"
+title: "How to move clinic patient records from Excel and notebooks without losing data"
 slug: "/blog/import-clinic-patient-records-excel-safely/"
-meta_title: "How to Move Clinic Patient Records from Excel Safely | Ravefort"
+meta_title: "Move Clinic Patient Records from Excel Safely | Ravefort"
 meta_description: "Move patient records from Excel or paper to clinic software. Check Nigerian phone numbers, review possible duplicates and test the new system over 48 hours."
 target_queries:
   - "move clinic patient records from Excel Nigeria"
@@ -15,10 +15,9 @@ schema:
 category: "Clinic operations"
 content_type: "Practical guide"
 author: "Ravefort Team"
+date_published: "2026-12-17"
 last_updated: "2026-12-17"
 ---
-
-# How to move clinic patient records from Excel and notebooks without losing data
 
 Start with a copy of your clinic’s spreadsheet. Put Nigerian mobile numbers in the same `+234` format, check possible duplicates and review each row before saving it. Keep the old register handy for the first 48 hours so you can check bookings and payments as you go.
 

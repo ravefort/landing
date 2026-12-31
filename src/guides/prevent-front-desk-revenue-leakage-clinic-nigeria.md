@@ -1,7 +1,7 @@
 ---
-title: "How Nigerian Clinic Owners Stop Front-Desk Revenue Leakage"
+title: "How Nigerian clinic owners stop front-desk revenue leakage"
 slug: "/blog/prevent-front-desk-revenue-leakage-clinic-nigeria/"
-meta_title: "How Nigerian Clinic Owners Stop Front-Desk Revenue Leakage | Ravefort"
+meta_title: "Front-Desk Revenue Leakage in Nigerian Clinics | Ravefort"
 meta_description: "Use a 10-minute checklist to review discounts, match payments to invoices and follow up on unpaid balances and HMO claims at your clinic."
 target_queries:
   - "clinic invoicing and HMO tracking software Lagos"
@@ -15,10 +15,9 @@ schema:
 category: "Revenue management"
 content_type: "Practical guide"
 author: "Ravefort Team"
+date_published: "2026-12-17"
 last_updated: "2026-12-17"
 ---
-
-# How Nigerian clinic owners stop front-desk revenue leakage
 
 When the money your clinic collected doesn’t match the bills you issued, check four things first. Did someone approve a discount? Did the team record every payment? Who still owes a balance? Which HMO claims are you waiting on?
 

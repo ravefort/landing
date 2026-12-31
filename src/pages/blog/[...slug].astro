@@ -5,7 +5,7 @@ import ListCheck from "@gravity-ui/icons/svgs/list-check.svg";
 import ChevronRight from "@gravity-ui/icons/svgs/chevron-right.svg";
 import Landing from "../../components/Landing.astro";
 import type { MarkdownInstance } from "astro";
-type Post = MarkdownInstance<{category:string; content_type:string; title:string; meta_title:string; meta_description:string; slug:string; author:string; last_updated:string}>;
+type Post = MarkdownInstance<{category:string; content_type:string; title:string; meta_title:string; meta_description:string; slug:string; author:string; date_published:string; last_updated:string}>;
 export function getStaticPaths() {
   const posts = Object.values(import.meta.glob<Post>("../../guides/*.md", { eager:true }));
   return [
@@ -15,10 +15,11 @@ export function getStaticPaths() {
 }
 const {post, posts} = Astro.props as {post?:Post; posts?:Post[]};
 const info = post?.frontmatter;
-const articleTitle = post?.getHeadings()[0].text;
+// Posts have no "# " heading of their own: the title lives in frontmatter and this page prints the one h1.
+const articleTitle = info?.title;
 const Content = post?.Content;
 const guide = info ? { title:info.meta_title, description:info.meta_description, path:info.slug } :
-  {title:"Blog | Ravefort", description:"How Nigerian clinics follow up with patients, track return visits and match payments to care.", path:"/blog/"};
+  {title:"Clinic Operations Blog for Nigeria | Ravefort", description:"How Nigerian clinics follow up with patients, track return visits and match payments to care.", path:"/blog/"};
 const details = (item:Post) => {
  const slug=item.frontmatter.slug;
  const [photo,alt]=slug.includes("recall")?["return-visit-2400","A patient and her dentist talking during a return visit"]:slug.includes("excel")?["patient-records-2400","A clinician comparing a handwritten register with a spreadsheet"]:["clinic-payments-2400","A clinic owner checking a receipt against an invoice"];
@@ -30,6 +31,20 @@ const resources = [
   {icon:ListCheck,label:"End-of-day checklist",href:"/blog/prevent-front-desk-revenue-leakage-clinic-nigeria/#the-10-minute-end-of-day-reconciliation-checklist"}
 ];
 const link=encodeURIComponent(Astro.url.href);
+const organization = {"@id":"https://ravefort.com/#organization"};
+const articleSchema = post && info && {
+  "@context":"https://schema.org",
+  "@type":"Article",
+  headline:info.title,
+  description:info.meta_description,
+  image:new URL(details(post).photo, Astro.site).href,
+  datePublished:info.date_published,
+  dateModified:info.last_updated,
+  author:organization,
+  publisher:organization,
+  mainEntityOfPage:{"@type":"WebPage","@id":Astro.url.href},
+  url:Astro.url.href
+};
 ---
 <Landing version={4} indexed page="guide" guide={guide}>
   <div class={info?"editorial":"blog-index"}>
@@ -47,7 +62,7 @@ const link=encodeURIComponent(Astro.url.href);
         <img class="cover" src={details(post!).photo} alt={details(post!).alt} fetchpriority="high"/>
         <div class="credits">
           <div><small>Written by</small>{info.author}</div>
-          <div><small>Published on</small><time datetime={info.last_updated}>{new Date(info.last_updated).toLocaleDateString("en-GB",{dateStyle:"medium",timeZone:"UTC"})}</time></div>
+          <div><small>Published on</small><time datetime={info.date_published}>{new Date(info.date_published).toLocaleDateString("en-GB",{dateStyle:"medium",timeZone:"UTC"})}</time></div>
           <div><small>Reading time</small>{details(post!).time} min read</div>
           <div class="shares">
             <button type="button" data-copy aria-live="polite"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="3"/><path d="M15 6V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"/></svg><span>Copy link</span></button>
@@ -68,9 +83,9 @@ const link=encodeURIComponent(Astro.url.href);
           </aside>
         </div>
         <section class="related"><div><small>More articles</small><h2>From the blog</h2><a class="btn btn-primary action" href="/blog/">View all posts</a></div>
-          {posts?.filter(item=>item.frontmatter.slug!==info.slug).map(item=><a href={item.frontmatter.slug}><img loading="lazy" src={details(item).photo} alt=""/><div class="tag">{details(item).category} · {details(item).time} min read</div><h3>{item.getHeadings()[0].text}</h3></a>)}
+          {posts?.filter(item=>item.frontmatter.slug!==info.slug).map(item=><a href={item.frontmatter.slug}><img loading="lazy" src={details(item).photo} alt=""/><div class="tag">{details(item).category} · {details(item).time} min read</div><h3>{item.frontmatter.title}</h3></a>)}
         </section>
-        <script type="application/ld+json" set:html={JSON.stringify({"@context":"https://schema.org","@type":"Article",headline:info.title,dateModified:info.last_updated,author:{"@id":"https://ravefort.com/#organization"},url:Astro.url.href})}/>
+        <script type="application/ld+json" set:html={JSON.stringify(articleSchema)}/>
       </article>
     ) : (
       <>
@@ -90,7 +105,7 @@ const link=encodeURIComponent(Astro.url.href);
                 <a class="post-card" href={f.slug}>
                   <img src={photo.replace("-2400","-1280")} alt="" width="600" height="400" />
                   <div class="post-topic">{f.category} · {f.content_type}</div>
-                  <h2>{item.getHeadings()[0].text}</h2>
+                  <h2>{f.title}</h2>
                   <p>{f.meta_description}</p>
                   <div class="post-meta">
                     <time datetime={f.last_updated}>{new Date(f.last_updated).toLocaleDateString("en-GB",{dateStyle:"long",timeZone:"UTC"})}</time>
@@ -157,7 +172,7 @@ const link=encodeURIComponent(Astro.url.href);
 
 .reading {margin:auto;max-width:820px;padding:clamp(116px,12vw,180px) 5% 110px;box-sizing:content-box;font:400 clamp(17px,1.3vw,19px)/1.7 var(--font-sans);overflow-wrap:anywhere}
 .reading .by{font-size:14px;color:var(--muted-foreground);margin-bottom:28px}
-.reading h1,.reading h2{font:400 clamp(38px,5vw,62px)/1.06 Newsreader,Georgia,serif;letter-spacing:-.035em;text-wrap:balance;margin:0 0 24px}
+.reading h2{font:400 clamp(38px,5vw,62px)/1.06 Newsreader,Georgia,serif;letter-spacing:-.035em;text-wrap:balance;margin:0 0 24px}
 .reading h2{font-size:clamp(29px,3vw,39px);margin:1.45em 0 .45em}
 .reading h3{font-size:1.12em;line-height:1.4;margin:1.6em 0 .5em}
 .reading p,.reading ul,.reading ol,.reading blockquote,.reading table{margin:0 0 1.15em}
@@ -239,7 +254,7 @@ if (contents) {
 .shares>*:hover{background:var(--secondary)}
 .columns,.related{display:grid;grid-template-columns:minmax(0,720px) minmax(280px,384px);gap:8%;align-items:start}
 .editorial .reading{margin:0;padding:0;color:var(--primary);font-size:18px;line-height:1.6;min-width:0}
-.editorial .reading h1,.editorial hr{display:none}
+.editorial hr{display:none}
 .editorial h2{font:400 clamp(29px,3vw,39px)/1.12 "Newsreader",Georgia,serif;color:var(--foreground);letter-spacing:-.026em}
 .editorial .reading h2:first-child{margin:0 0 20px}
 .editorial h3,.editorial strong{color:var(--foreground);font-weight:600}
