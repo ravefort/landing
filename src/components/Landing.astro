@@ -61,13 +61,13 @@ const GA_ID = "G-3T904V4Y3R";
 
 const heroH = "Never lose track of a patient again";
 const heroSub =
-  "Ravefort is the clinic system that books your patients, tells your team who’s due back, and shows you who returned and what each patient has spent with you over time.";
+  "Ravefort is the clinic system that books your patients, tells your team who’s due back, and shows you who called them and who came.";
 // The version 4 hero: retention and patient value lead, booking is one stage of the loop.
 // Two short lines: what the clinic does, then what Ravefort does. The subhead names what it runs
 // across the whole clinic, and patient value.
 const v4HeroH = ["You look after patients.", "Ravefort brings them back."];
 const v4HeroSub =
-  "Ravefort runs booking, patient records, recall and reporting in one place, and shows you who came back and what each patient has brought in.";
+  "Ravefort runs booking, patient records, recall and reporting in one place, and shows you who’s due back, who called them and who came.";
 const heroSubPhoto =
   "Ravefort puts your appointments, patient records and recall list in one place, so your team always knows who’s due back.";
 
@@ -77,11 +77,11 @@ type Pill = { label: string; c: string };
 const people: { title: string; body: string; mock: "desk" | "recall" | "reports" | "team" }[] = [
   { title: "Appointment booking", body: "Book, check in or move patients from one shared calendar. Every visit lands on the patient’s record.", mock: "desk" },
   { title: "Patient recall", body: "Ravefort lists who’s due back and what happened on the last call, so your team knows who to ring next and nobody is called twice.", mock: "recall" },
-  { title: "Reports", body: "See how many patients were due back, contacted, booked and came back this month, and what those visits brought in.", mock: "reports" },
-  { title: "Team management", body: "Invite staff and give each person a role. They only see what that role allows, so front desk staff never see clinical notes.", mock: "team" },
+  { title: "Reports", body: "See how many patients your team contacted, how many booked, how many came back, and what those visits brought in.", mock: "reports" },
+  { title: "Team management", body: "Invite staff and give each person a role. They only see what that role allows, and you can change it at any time.", mock: "team" },
 ];
+// The app reports recall per team member and has no "due back" stage, so there is no row for it.
 const funnelRows = [
-  { label: "Due back", n: 48 },
   { label: "Contacted", n: 36 },
   { label: "Booked", n: 22 },
   { label: "Came back", n: 18 },
@@ -118,23 +118,29 @@ const features = [
   { icon: icons.calendar, title: "Appointments", body: "Book, check in, move, or cancel from one shared schedule. No-shows and late arrivals stand out on their own." },
   { icon: icons.recall, title: "Recall list", body: "Set how often patients should return, once. Ravefort lists everyone who is due back, each person once, so nobody slips through." },
   { icon: icons.whatsapp, title: "Patient follow-up", body: "Reach out to patients who are due back or missed a visit, and log every call and reply on their record so your team stays in sync and nobody is called twice." },
-  { icon: icons.receipt, title: "Invoicing", body: "Create and send invoices directly to patients after any visit or procedure. Track paid and unpaid balances right on their record." },
-  { icon: icons.chart, title: "Business reports", body: "See how many patients were due, contacted, booked, and came back each month, what your visits and invoices brought in, and what each patient has been worth over time." },
-  { icon: icons.file, title: "Patient records", body: "Keep every visit, booking, invoice, and note on one clean profile. Bring existing lists from Excel or CSV, checked row by row before anything is saved." },
+  { icon: icons.receipt, title: "Quotes and receipts", body: "Send a quote before treatment, then give a numbered receipt when the patient pays. See what’s been paid and what they still owe on their record." },
+  { icon: icons.chart, title: "Business reports", body: "See what was billed, paid and still owed for any dates you pick, and how many patients your team contacted, booked and brought back." },
+  { icon: icons.file, title: "Patient records", body: "Keep every visit, booking, payment, and receipt on one clean profile. Bring existing lists from Excel or CSV, checked row by row before anything is saved." },
 ];
 
 // ponytail: step 1 has no screenshot yet; it shows the canvas's placeholder until one is made.
 const steps: { title: string; body: string; src?: string; alt?: string; note?: string; more?: string }[] = [
   { title: "Set up your clinic", body: "We set up your clinic workspace with your work email during onboarding so your team can start using it right away.", note: "From onboarding: the Create your clinic form, filled in.", more: "from your work email" },
   { title: "Bring your patients", body: "Upload your existing patient lists from Excel or CSV. You check every row before anything is saved, and nothing is merged without your say.", src: "/shots/import-review.webp", alt: "Reviewing uploaded patient records before they are saved", more: "with the records you keep" },
-  { title: "Turn on recall and invoicing", body: "Set how often patients should come back and start sending invoices from the same system, so no patient or payment gets forgotten.", src: "/shots/recall.webp", alt: "The Recall board: patients due back sorted into to call, calling, call back and booked" },
+  { title: "Set up recall and payments", body: "Set how often patients should come back, then record payments and give receipts in the same system, so no patient or payment gets forgotten.", src: "/shots/recall.webp", alt: "The Recall board: patients due back sorted into to call, calling, call back and booked" },
   { title: "Invite your team", body: "Add your staff and configure each person’s role. Everyone works from the same records and sees only what their role allows.", src: "/shots/team.webp", alt: "Team & access: each member with their role and status", more: "with the right access" },
 ];
 // Each step's video carries its own background, fills the whole picture panel and plays as a muted loop.
-const v4Pictures = [
+const returnRules = [
+  { name: "Scale and polish", every: "6 months" },
+  { name: "Check-up", every: "6 months" },
+  { name: "Braces review", every: "1 month" },
+];
+const v4Pictures: { video?: string; alt: string }[] = [
   { video: "/shots/welcome.mp4", alt: "Welcome to Ravefort: your clinic is ready, with patients and team invited." },
   { video: "/shots/import-records.mp4", alt: "Patient files uploading, then the import review marking each record ready, needs a fix or possible duplicate." },
-  { video: "/shots/recall-funnel.mp4", alt: "Recall funnel showing patients due, contacted, booked and came back." },
+  // Drawn on the page instead (`returnRules`): the recall video shows a "due back" count the app doesn't have.
+  { alt: "" },
   { video: "/shots/invite-team.mp4", alt: "Invite your team by work email and give each person their access." },
 ];
 const OPEN_STEP = 1;
@@ -146,13 +152,13 @@ const faq = [
 // as they are. They speak to clinics anywhere in Nigeria; the city focus stays in the footer and structured data.
   { q: "Who is Ravefort for?", a: "Clinics in Nigeria that see patients more than once and want them to come back, including dental, eye care, physiotherapy, dermatology, and general practice clinics." },
   { q: "Can any clinic in Nigeria use Ravefort?", a: "Yes. Ravefort runs in a web browser, so there is nothing to install wherever your clinic is located. Book a demo and we will walk you through it." },
-  { q: "How does Ravefort reduce missed appointments?", a: "No-shows and late arrivals stand out in the day’s schedule, and the recall list shows everyone who is overdue, each person once. Your team follows up with the patient and logs every call and reply on their record so nobody is missed or called twice. Automatic WhatsApp and SMS reminders are coming next." },
+  { q: "How does Ravefort reduce missed appointments?", a: "No-shows and late arrivals stand out in the day’s schedule, and the recall list shows everyone who is overdue, each person once. Your team follows up with the patient and logs every call and reply on their record so nobody is missed or called twice. You can also turn on email reminders that go out before each visit." },
   { q: "Can patients book appointments online?", a: "Yes. Patients book in two steps from your clinic’s link, QR code, or “Book Now” button. New online bookings show on your calendar, and returning patients are matched by phone number." },
-  { q: "Can we send invoices to patients from Ravefort?", a: "Yes. You can create and send invoices directly to patients after any visit or procedure. Every invoice and payment saves to the patient’s record and updates your business reports." },
+  { q: "Can we give patients quotes and receipts from Ravefort?", a: "Yes. Your staff can send a quote by email or WhatsApp before treatment. When the patient pays, they get a numbered receipt with your clinic’s logo, which you can print, email or download as a PDF. Every payment saves to the patient’s record and updates your business reports." },
   { q: "Can we bring our patient records from Excel or another system?", a: "Yes. Upload your lists as Excel or CSV files and check every row before anything is saved. Nothing is merged without you deciding." },
-  { q: "What reports does Ravefort give clinic owners?", a: "You see how many patients were due back, how many your team contacted, how many booked, and how many returned, along with what those visits and invoices brought in and what each patient has spent with your clinic over time." },
-  { q: "Who can see our patients’ information?", a: "Only the staff you invite, and only what their role allows. Front desk staff never see clinical notes, and your clinic’s records stay separate from every other clinic’s." },
-  { q: "What’s coming next?", a: "Automatic WhatsApp and SMS appointment reminders." },
+  { q: "What reports does Ravefort give clinic owners?", a: "You see what was billed, paid and still owed for any dates you pick. You also see how many patients each team member contacted, how many booked, how many came back, and what those visits brought in." },
+  { q: "Who can see our patients’ information?", a: "Only the staff you invite, and only what their role allows. You can change or suspend anyone’s access at any time, and your clinic’s records stay separate from every other clinic’s." },
+  { q: "Does Ravefort send WhatsApp or SMS reminders automatically?", a: "No. Emails go out by themselves once you turn them on. For WhatsApp, Ravefort opens the message already written and your staff press send. It does not send SMS." },
   { q: "How long does set-up take?", a: "[NEED: typical set-up time.] We go through each step with you on your demo." },
   { q: "Do my staff need training to use Ravefort?", a: "[NEED: what training or onboarding staff get, and how long it takes.]" },
   { q: "Can we use Ravefort on a phone?", a: "[NEED: confirm whether the app works well in a phone browser.]" },
@@ -181,7 +187,7 @@ const CITIES = ["Lagos", "Abuja", "Port Harcourt"];
 // The brand, then what it is and who it's for. The description opens by naming the platform.
 // Titles cut off around 60 characters, snippets around 160; the cities live in the page.
 const homeDescription =
-  "Ravefort is clinic software for Nigeria. Run booking, patient records, recall and reports in one place, and see what each patient is worth. Book a demo.";
+  "Ravefort is clinic software for Nigeria. Run booking, patient records, recall and reports in one place, and see who’s due back and who came. Book a demo.";
 const pages = {
   guide: Astro.props.guide!,
   home: {
@@ -238,7 +244,7 @@ const structuredData = {
       description: heroSub,
       applicationCategory: "BusinessApplication",
       applicationSubCategory: "Clinic management",
-      keywords: "clinic software, clinic management software, patient management software, patient retention, patient recall, clinic reports, patient lifetime value, appointment booking, WhatsApp patient messages, Lagos, Abuja, Port Harcourt, Nigeria",
+      keywords: "clinic software, clinic management software, patient management software, patient retention, patient recall, clinic reports, appointment booking, WhatsApp patient messages, Lagos, Abuja, Port Harcourt, Nigeria",
       potentialAction: { "@type": "ScheduleAction", name: "Book a demo", target: `${SITE}/demo/` },
       operatingSystem: "Web browser",
       areaServed,
@@ -439,7 +445,7 @@ const structuredData = {
                         ))}
                       </div>
                       <div class="tile line">
-                        <span class="grow t-caption muted">Return visits brought in</span>
+                        <span class="grow t-caption muted">Brought in</span>
                         <span class="name">₦412,000</span>
                       </div>
                     </>
@@ -522,7 +528,16 @@ const structuredData = {
                   </div>
                   {version === 4 ? (
                     <div class="v4-step-picture">
-                      <video class="v4-step-video" src={v4Pictures[i].video} aria-label={v4Pictures[i].alt} muted loop playsinline disablepictureinpicture preload="none" data-lazy-video></video>
+                      {v4Pictures[i].video ? (
+                        <video class="v4-step-video" src={v4Pictures[i].video} aria-label={v4Pictures[i].alt} muted loop playsinline disablepictureinpicture preload="none" data-lazy-video></video>
+                      ) : (
+                        <div class="pl-rules" aria-hidden="true">
+                          <div class="pl-rules-card">
+                            <span class="t-heading-base">Return visits</span>
+                            {returnRules.map((x) => <span class="pl-rule"><span>{x.name}</span><span class="muted">After {x.every}</span></span>)}
+                          </div>
+                        </div>
+                      )}
                     </div>
                   ) : <div class="hc-pic" aria-hidden={t.src ? undefined : "true"}>
                     {t.src ? (
@@ -655,7 +670,7 @@ const structuredData = {
         <div class="wrap">
           <div class="cta-band theme-dark" data-reveal>
             <h2 id="cta-h" class="t-display" style="max-width: 21.1111em; text-wrap: balance; --wd: 150ms" data-words><Words text="See who came back this month," />{" "}<br /><span class="muted"><Words text="and who you’re about to lose." start={6} /></span></h2>
-            <p class="lead" style="max-width: 28em; --d: 600ms" data-reveal>Appointments, invoices, patient follow-ups, and business reports all run from the same records. Know everything about your patients, what they have brought in, and who needs a call this week.</p>
+            <p class="lead" style="max-width: 28em; --d: 600ms" data-reveal>Appointments, payments, patient follow-ups, and business reports all run from the same records. See each patient’s visits and payments, what they still owe, and who needs a call this week.</p>
             <div class="cta-btns" data-reveal style="--d: 660ms">
               <a class="btn btn-primary" href={DEMO_URL}>Book a demo</a>
               <a class="btn btn-outline" href={TALK_URL}>Talk to us</a>
@@ -671,7 +686,7 @@ const structuredData = {
         <div class="foot-cols">
           <div class="foot-brand stack-12">
             <a href={to("#top")} aria-label="Ravefort home" class="brand" style="align-self: flex-start"><Logo class="brand-logo" /></a>
-            <p class="t-body-sm" style="max-width: 22.8571em; color: var(--primary)">Ravefort is clinic operations software for clinics in Nigeria. We help clinics book patients, bring them back, and see what each patient is worth over time, all from one system.</p>          </div>
+            <p class="t-body-sm" style="max-width: 22.8571em; color: var(--primary)">Ravefort is clinic operations software for clinics in Nigeria. We help clinics book patients, bring them back, and see who came, all from one system.</p>          </div>
           <nav aria-labelledby="foot-product">
             <h2 id="foot-product" class="t-heading-sm">Product</h2>
             <ul><li><a href={to("#product")}>Appointments</a></li><li><a href={to("#product")}>Patient records</a></li><li><a href={to("#product")}>Recall</a></li><li><a href={to("#product")}>Reports</a></li><li><a href={to("#product")}>Team access</a></li></ul>
@@ -1432,6 +1447,16 @@ const structuredData = {
   .v4 .hc-card { height: 35em; --nav-h: 0em; }
   .v4-step-picture { position: relative; margin: 1em 1em 1em 0; border-radius: var(--radius-card); overflow: hidden; background: #fff; }
   .v4-step-video { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; }
+  .pl-rules { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding: 1.5em; background: linear-gradient(165deg, #b8a98a, #4a5138 45%, #242b1a); }
+  .pl-rules-card { box-sizing: border-box; width: 100%; max-width: 26em; padding: 1.5em; display: flex; flex-direction: column; border-radius: var(--radius-card); background: var(--card); }
+  .pl-rule { display: flex; justify-content: space-between; gap: 1em; padding: .875em 0; border-top: 1px solid var(--border); }
+  .pl-rules-card > .t-heading-base { padding-bottom: 1em; }
+  .pl-rule .muted { white-space: nowrap; }
+  .pl-rule:last-child { padding-bottom: 0; }
+  @container (max-width: 760px) {
+    .pl-rules-card { padding: 1em; font-size: .875em; }
+    .pl-rule { padding: .625em 0; }
+  }
   @container (max-width: 1100px) and (min-width: 761px) {
     .v4 .hc-text { padding: 2em; }
     .v4 .hc-h3 { font-size: 1.75em; line-height: 1.2143; }
