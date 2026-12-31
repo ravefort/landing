@@ -37,17 +37,23 @@ const helpers = [
   { title: "Tomorrow’s calls", body: "Your staff get a list of everyone booked for tomorrow, so they can ring round and note what each person says.", icon: "M4 5.5h16v15H4zM4 10h16M8 3v4M16 3v4M9 15l2 2 4-4" },
   { title: "Missed visits", body: "If someone doesn’t show up, Ravefort keeps the follow-up open until they book again.", icon: "M12 4a8 8 0 1 0 8 8M12 8v4l2.5 2M15.5 4.500l4 4M19.500 4.500l-4 4" },
 ];
+// Each step is a card. `title` splits where the colour changes; `note` is the line beside the icons.
 const steps = [
-  { id: "booking", tab: "Booking", title: "They book a visit", body: "Some patients message at night, when there’s nobody at the desk to reply. Put your booking link on WhatsApp and Instagram, or print the QR code, and they can book there and then.",
-    points: ["They only see times when you’re open, with breaks and public holidays left out", "You add phone calls and walk-ins to the same calendar", "If they’ve been before, Ravefort finds them by phone number"] },
-  { id: "visit", tab: "Visit", title: "You see who’s in", body: "Your team works from the same list for the day, so you don’t have to walk to reception to ask who’s arrived, who’s being seen and who’s finished.",
-    points: ["At check-in, note who’s paying: the patient or their HMO", "Add the doctor, nurse and therapist who looked after them", "Drag a booking to move it to another time"] },
-  { id: "payment", tab: "Payment", title: "They pay at the desk", body: "For bigger treatments, send a quote by email or WhatsApp first. When they come to pay, card, cash, transfer and what the HMO covers all go on one bill, and they get a numbered receipt with your logo on it.",
-    points: ["Staff can only charge within the prices you’ve set", "You can start the bill from the quote, and add things you sell at the desk, like toothbrushes", "You see which bank account a transfer went into, and it stays pending until it settles"] },
-  { id: "recall", tab: "Recall", title: "You call when they’re due", body: "Open the list and you’ll see who’s due back, who’s calling them and how the last call went.",
-    points: ["One person takes each patient, so nobody is called twice", "If they say yes, you book them in on the same screen", "Anyone who asks you to stop calling comes off the list"] },
-  { id: "reports", tab: "Reports", title: "You see who came back", body: "When your team says they’ve called everyone, you can check. You’ll see how many patients each person contacted, how many booked, how many came back and what those visits brought in.",
-    points: ["Staff get the credit once the patient comes back and pays", "You can set a target for the month", "Print the report, or save it as Excel or PDF"] },
+  { id: "booking", tab: "Booking", title: ["They book", "a visit"], body: "Some patients message at night, when there’s nobody at the desk to reply. Put your booking link on WhatsApp and Instagram, or print the QR code, and they can pick a time you’re open.",
+    note: ["Phone calls and walk-ins", "go on the same calendar. If they’ve been before, Ravefort finds them by phone number."],
+    icons: ["M6 3.500h3l1.500 4-2 1.500a11 11 0 0 0 5.500 5.500l1.500-2 4 1.500v3a2 2 0 0 1-2 2A14.500 14.500 0 0 1 4 5.500a2 2 0 0 1 2-2z", "M4 5.500h16v15H4zM4 10h16M8 3v4M16 3v4", "M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2.500v2.500H14zM17.500 17.500H20V20h-2.500z"] },
+  { id: "visit", tab: "Visit", title: ["You see", "who’s in"], body: "Your team works from the same list for the day, so you don’t have to walk to reception to ask who’s arrived, who’s being seen and who’s finished.",
+    note: ["At check-in,", "note whether the patient or their HMO is paying. Then add the doctor, nurse and therapist who looked after them."],
+    icons: ["M12 4a4 4 0 1 1 0 8 4 4 0 0 1 0-8zM4.500 20.500a7.500 7.500 0 0 1 15 0", "M12 4a8 8 0 1 1 0 16 8 8 0 0 1 0-16zM12 8v4.500l3 1.500", "M4 12.500l5 5L20 6.500"] },
+  { id: "payment", tab: "Payment", title: ["They pay", "at the desk"], body: "For bigger treatments, send a quote by email or WhatsApp first. When they pay, card, cash, transfer and what the HMO covers all go on one bill, and they get a numbered receipt with your logo on it.",
+    note: ["When they transfer,", "you see which bank account it went into, and it stays pending until it settles."],
+    icons: ["M3 6h18v12.500H3zM3 10h18M6.500 15h4", "M3 9.500L12 4l9 5.500zM5.500 10v7.500M10 10v7.500M14 10v7.500M18.500 10v7.500M3 20h18", "M6 3.500h12v17l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"] },
+  { id: "recall", tab: "Recall", title: ["You call when", "they’re due"], body: "Open the list and you’ll see who’s due back, who’s calling them and how the last call went. If they say yes, you book them in on the same screen.",
+    note: ["One person takes each patient,", "so nobody is called twice. Anyone who asks you to stop calling comes off the list."],
+    icons: ["M4 6h2M9 6h11M4 12h2M9 12h11M4 18h2M9 18h11", "M6 3.500h3l1.500 4-2 1.500a11 11 0 0 0 5.500 5.500l1.500-2 4 1.500v3a2 2 0 0 1-2 2A14.500 14.500 0 0 1 4 5.500a2 2 0 0 1 2-2z", "M4 20l1.300-4A8 8 0 1 1 8.300 19zM8.500 11h7M8.500 14h4"] },
+  { id: "reports", tab: "Reports", title: ["You see", "who came back"], body: "When your team says they’ve called everyone, you can check. You’ll see how many patients each person contacted, how many booked, how many came back and what those visits brought in.",
+    note: ["Staff get the credit", "once the patient comes back and pays. You can set a target for the month, and print the report or save it as Excel or PDF."],
+    icons: ["M4 20h16M7 16.500v-5M12 16.500V6M17 16.500v-8", "M12 4a8 8 0 1 1 0 16 8 8 0 0 1 0-16zM12 9a3 3 0 1 1 0 6 3 3 0 0 1 0-6z", "M12 4v11M7.500 11l4.500 4.500 4.500-4.500M4 20h16"] },
 ];
 const control = [
   { title: "What’s been paid, and what hasn’t", body: "Pick your dates and see what you billed, what came in, and what patients and HMOs still owe." },
@@ -183,18 +189,27 @@ const faq = [
       <section class="journey" id="journey" aria-labelledby="journey-h">
         <div class="wrap">
           <div class="head" data-reveal><h2 id="journey-h">From first booking to next visit</h2><p>Follow one patient, Bola, through your clinic. What you enter at one step is already there at the next.</p></div>
-          <div class="tabs-scroll" data-reveal>
-            <div class="tabs" id="tabs">
-              {steps.map((s, i) => <a class="tab" id={`tab-${s.id}`} href={`#${s.id}`} data-on={i === 0 ? "" : undefined}>{s.tab}</a>)}
-              <span class="marker" aria-hidden="true"></span>
-            </div>
+          <div class="cards">
+            {steps.map((s, i) => (
+              <>
+                {/* Links land here: a card that is stuck under the header has no fixed place to scroll to. */}
+                <span class="mark" id={s.id}></span>
+                <article class="card" aria-labelledby={`${s.id}-h`}>
+                  <div class="card-text">
+                    <p class="pill"><span class="sr">Step {i + 1} of {steps.length}: </span>{steps.map((_, n) => n === i ? <b>{s.tab}</b> : <i style={`z-index: ${4 - Math.abs(n - i)}`} aria-hidden="true"></i>)}</p>
+                    <h3 id={`${s.id}-h`}>{s.title[0]} <span>{s.title[1]}</span></h3>
+                    <p class="card-body">{s.body}</p>
+                    <div class="note-row">
+                      <div class="tiles" aria-hidden="true">{s.icons.map((d) => <svg viewBox="0 0 24 24"><path d={d} /></svg>)}</div>
+                      <p><strong>{s.note[0]}</strong> {s.note[1]}</p>
+                    </div>
+                    <a class="j-btn j-btn-main" href={DEMO_URL}>Book a free demo</a>
+                  </div>
+                  <AppScreen id={s.id} least={0.38} />
+                </article>
+              </>
+            ))}
           </div>
-          {steps.map((s) => (
-            <div class="step" id={s.id}>
-              <div class="step-text"><h3>{s.title}</h3><p>{s.body}</p><ul class="ticks">{s.points.map((t) => <li><Tick />{t}</li>)}</ul></div>
-              <AppScreen id={s.id} least={0.38} />
-            </div>
-          ))}
         </div>
       </section>
 
@@ -299,51 +314,12 @@ const faq = [
       }, { rootMargin: "99999px 0px 10% 0px" });
       document.querySelectorAll("[data-reveal]").forEach((el) => io.observe(el));
 
-      // Without scripts the steps are a plain list with jump links; with them, tabs.
-      const list = document.getElementById("tabs")!;
-      const tabs = [...list.querySelectorAll<HTMLAnchorElement>(".tab")];
-      const idOf = (t: HTMLAnchorElement) => t.hash.slice(1);
-      const select = (id: string) => {
-        tabs.forEach((t, i) => {
-          const on = idOf(t) === id;
-          t.setAttribute("aria-selected", String(on));
-          t.tabIndex = on ? 0 : -1;
-          document.getElementById(idOf(t))!.hidden = !on;
-          if (!on) return;
-          list.style.setProperty("--at", String(i));
-          const box = list.parentElement!;
-          box.scrollTo({ left: t.offsetLeft - (box.clientWidth - t.offsetWidth) / 2, behavior: "smooth" });
-        });
-      };
-      list.setAttribute("role", "tablist");
-      list.setAttribute("aria-labelledby", "journey-h");
-      tabs.forEach((t) => {
-        t.setAttribute("role", "tab");
-        t.setAttribute("aria-controls", idOf(t));
-        const panel = document.getElementById(idOf(t))!;
-        panel.setAttribute("role", "tabpanel");
-        panel.setAttribute("aria-labelledby", t.id);
-      });
-      const isStep = (id: string) => tabs.some((t) => idOf(t) === id);
-      const journey = document.getElementById("journey")!;
-      // A menu or footer link to a step opens its tab and scrolls to the section; a tab only switches.
-      document.addEventListener("click", (e) => {
-        const a = (e.target as Element).closest<HTMLAnchorElement>('a[href^="#"]');
-        if (!a || !isStep(a.hash.slice(1)) || e.metaKey || e.ctrlKey) return;
-        e.preventDefault();
-        select(a.hash.slice(1));
-        if (!a.matches(".tab")) journey.scrollIntoView();
-      });
-      list.addEventListener("keydown", (e) => {
-        const at = tabs.indexOf(document.activeElement as HTMLAnchorElement);
-        const to = { ArrowRight: at + 1, ArrowLeft: at - 1, Home: 0, End: tabs.length - 1 }[e.key];
-        if (e.key === " " || to !== undefined) e.preventDefault();
-        const next = e.key === " " ? tabs[at] : to === undefined ? undefined : tabs[(to + tabs.length) % tabs.length];
-        if (next) { select(idOf(next)); next.focus({ preventScroll: true }); }
-      });
-      const fromUrl = location.hash.slice(1);
-      select(isStep(fromUrl) ? fromUrl : idOf(tabs[0]));
-      if (isStep(fromUrl)) journey.scrollIntoView();
+      // A stuck card can sit under a later one. Tabbing back to it brings it out again.
+      document.querySelectorAll<HTMLElement>(".card").forEach((card) => card.addEventListener("focusin", (e) => {
+        const box = (e.target as Element).getBoundingClientRect();
+        const top = document.elementFromPoint(box.x + box.width / 2, box.y + box.height / 2);
+        if (top?.closest(".card") && !card.contains(top)) card.previousElementSibling!.scrollIntoView();
+      }));
     </script>
   </body>
 </html>
@@ -361,13 +337,13 @@ const faq = [
   .note strong { font-weight: 600; margin-right: .5rem; }
   .note a { margin-left: auto; padding: .6rem 0; font-weight: 600; text-decoration: underline; text-underline-offset: .25em; }
   .note button { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; margin-right: -.75rem; border: 0; border-radius: 50%; background: none; color: inherit; cursor: pointer; }
-  .note button:hover { background: rgba(12, 12, 12, .1); }
+  .note button:hover { background: rgba(18, 22, 47, .1); }
 
   main { margin-top: calc(-1 * var(--bar)); }
   .hero-wrap { padding: .5rem .5rem 0; }
-  .hero { position: relative; display: grid; min-height: max(38rem, calc(100svh - 4.5rem)); overflow: hidden; border-radius: 1rem; background: #2b221c; color: #fff; }
+  .hero { position: relative; display: grid; min-height: max(38rem, calc(100svh - 4.5rem)); overflow: hidden; border-radius: 1rem; background: var(--night); color: #fff; }
   .hero-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 30%; filter: saturate(.7); animation: settle 1800ms var(--ease-out) both; }
-  .hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(12, 12, 12, .82), rgba(12, 12, 12, .5) 55%, rgba(12, 12, 12, .55)); }
+  .hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(18, 22, 47, .84), rgba(18, 22, 47, .52) 55%, rgba(18, 22, 47, .58)); }
   .hero-text { position: relative; z-index: 1; width: 100%; padding-block: 8rem 4.5rem; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; text-align: center; gap: 1.5rem; }
   .hero h1 { font: 400 clamp(2.625rem, min(6vw, 10vh), 5.25rem)/1.06 "Newsreader", Georgia, serif; letter-spacing: -.025em; }
   .line { display: block; text-wrap: balance; }
@@ -389,7 +365,7 @@ const faq = [
   .facts ul { display: grid; grid-template-columns: repeat(3, 1fr); text-align: center; }
   .facts li { padding: .5rem 1.5rem; }
   .facts li + li { border-left: 1px solid var(--line); }
-  .facts b { display: block; font: 400 clamp(2.75rem, 2rem + 2.5vw, 4rem)/1 "Newsreader", Georgia, serif; letter-spacing: -.02em; }
+  .facts b { display: block; color: var(--violet); font: 400 clamp(2.75rem, 2rem + 2.5vw, 4rem)/1 "Newsreader", Georgia, serif; letter-spacing: -.02em; }
   .facts strong { display: block; margin-top: .75rem; font: 600 1.375rem/1.25 var(--font-display); }
   .facts p { max-width: 20rem; margin: .3rem auto 0; text-wrap: balance; }
 
@@ -418,24 +394,34 @@ const faq = [
   .loop-pause[data-stopped] .i-play { display: inline; }
   .helpers { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2.5rem; margin-top: 2.5rem; }
   .helpers h3 { margin: .75rem 0 .2rem; font-size: 1.375rem; line-height: 1.25; }
-  .helpers p, .local li p, .control dd, .start li p, .facts p, .faq details p { font-size: 1.0625rem; color: #45434a; }
+  .helpers p, .local li p, .control dd, .start li p, .facts p, .faq details p { font-size: 1.0625rem; color: var(--soft); }
 
-  .tabs-scroll { overflow-x: auto; scrollbar-width: none; margin-bottom: 3rem; }
-  .tabs { position: relative; display: grid; grid-template-columns: repeat(5, minmax(7rem, 1fr)); max-width: 60rem; min-width: min-content; margin: 0 auto; box-shadow: inset 0 -1px 0 var(--line); }
-  .tab { display: grid; place-items: center; height: 3.25rem; color: var(--soft); font-weight: 500; transition: color 200ms ease; }
-  .tab:hover, .tab[aria-selected="true"] { color: var(--ink); }
-  .tab:focus-visible { outline-offset: -4px; }
-  .marker { position: absolute; left: 0; bottom: 0; width: 20%; height: 3px; background: var(--black); transform: translateX(calc(var(--at, 0) * 100%)); transition: transform 300ms cubic-bezier(.77, 0, .175, 1); }
-  :global(html:not(.js)) .marker { display: none; }
-  .step { display: grid; grid-template-columns: 1fr 1.3fr; gap: 3.5rem; align-items: center; }
-  .step[hidden] { display: none; }
-  :global(html:not(.js)) .step { margin-bottom: 3rem; }
-  .step h3 { font: 400 clamp(1.875rem, 1.4rem + 1.6vw, 2.75rem)/1.1 "Newsreader", Georgia, serif; letter-spacing: -.015em; }
-  .step-text > p { margin-top: 1rem; max-width: 28rem; font-size: 1.125rem; color: var(--soft); }
-  .step-text .ticks { margin: 1.5rem 0 0; font-size: 1rem; }
-  .step-text > *, .step > :global(.screen) { animation: rise 450ms var(--ease-out) both; }
-  .step-text > p { animation-delay: 60ms; }
-  .step-text > .ticks { animation-delay: 120ms; }
+  /* The five steps as cards: each sticks under the header and the next slides over it. */
+  .cards { --r: 3rem; overflow: clip; border-radius: var(--r); }
+  .card { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); box-sizing: border-box; margin-bottom: calc(var(--r) * -1); padding-bottom: var(--r); border-radius: var(--r) var(--r) 0 0; background: var(--tone); }
+  .card:nth-of-type(odd) { --tone: var(--lavender-100); }
+  .card:nth-of-type(2), .card:nth-of-type(4) { --tone: var(--lavender); }
+  .card:last-child { margin-bottom: 0; padding-bottom: 0; }
+  .mark { display: block; }
+  .card-text { display: flex; flex-direction: column; align-items: flex-start; padding: 3rem 1rem 3rem 3rem; }
+  .card > :global(.screen) { aspect-ratio: auto; min-height: 33rem; margin: 1.5rem; border-radius: 1.5rem; }
+  .pill { display: flex; }
+  .pill b, .pill i { position: relative; height: 2rem; box-sizing: border-box; border-radius: 999px; }
+  .pill b { z-index: 5; display: grid; place-items: center; padding: 0 1.1rem; background: var(--violet); color: #fff; font: 600 .75rem/1 var(--font-sans); letter-spacing: .14em; text-transform: uppercase; }
+  .pill i { width: 2.75rem; border: 1px solid var(--tone); background: color-mix(in srgb, var(--violet) 32%, #fff); }
+  .pill > * + * { margin-left: -1.9rem; }
+  .pill .sr { margin: 0; }
+  .pill .sr + * { margin-left: 0; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .card h3 { margin-top: 1.5rem; font: 400 clamp(2.25rem, 1.2rem + 2.3vw, 3.25rem)/1.04 "Newsreader", Georgia, serif; letter-spacing: -.02em; }
+  .card h3 span { display: inline-block; color: var(--violet); }
+  .card-body { margin-top: 1.25rem; max-width: 29rem; font-size: 1.125rem; color: var(--soft); }
+  .note-row { margin-block: auto; padding-block: 1.75rem; max-width: 27rem; font-size: .9375rem; line-height: 1.5; color: var(--soft); }
+  .note-row strong { font-weight: 600; color: var(--ink); }
+  .tiles { display: flex; margin-bottom: .75rem; }
+  .tiles svg { width: 1.375rem; height: 1.375rem; padding: .6rem; border: 2px solid var(--tone); border-radius: .9rem; background: #fff; fill: none; stroke: var(--ink); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+  .tiles svg + svg { margin-left: -.6rem; }
+  @media (min-width: 960px) and (min-height: 700px) { .card { position: sticky; top: calc(var(--bar) + .5rem); } }
 
   .control, .local, .faq { padding-block: 5rem; }
   .control-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 3.5rem; align-items: center; }
@@ -445,7 +431,7 @@ const faq = [
   .control dd { margin-top: .4rem; }
   .local { background: var(--light-cool); }
   .local ul { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.75rem 3rem; }
-  .local li { padding-top: 1.25rem; border-top: 2px solid var(--black); }
+  .local li { padding-top: 1.25rem; border-top: 2px solid var(--violet); }
   .local h3 { font-size: 1.375rem; line-height: 1.25; }
   .local li p { margin-top: .4rem; }
 
@@ -453,7 +439,7 @@ const faq = [
   .slide { display: grid; grid-template-columns: repeat(4, minmax(16.5rem, 1fr)); gap: 1.25rem; max-width: 84rem; margin: 0 auto; padding: 0 var(--gutter); box-sizing: border-box; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter); scrollbar-width: none; }
   .slide > li { position: relative; height: 27rem; box-sizing: border-box; overflow: hidden; border-radius: 1rem; scroll-snap-align: start; }
   .team img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 600ms var(--ease-out); }
-  .team li > div { position: absolute; inset: auto 0 0; padding: 5rem 1.35rem 1.35rem; background: linear-gradient(to top, rgba(12, 12, 12, .85), rgba(12, 12, 12, .6) 50%, transparent); color: #fff; }
+  .team li > div { position: absolute; inset: auto 0 0; padding: 5rem 1.35rem 1.35rem; background: linear-gradient(to top, rgba(18, 22, 47, .9), rgba(18, 22, 47, .74) 62%, transparent); color: #fff; }
   .team h3 { font-size: 1.375rem; line-height: 1.25; }
   .team li p { font-size: .9375rem; margin-top: .2rem; }
   @media (hover: hover) and (pointer: fine) { .team li:hover img { transform: scale(1.04); } }
@@ -461,15 +447,15 @@ const faq = [
   .safe .slide > li { display: flex; flex-direction: column; justify-content: space-between; padding: 1.75rem 1.5rem; }
   .safe h3 { font: 400 2.25rem/1.08 "Newsreader", Georgia, serif; letter-spacing: -.015em; }
   .c1 { background: var(--black); color: #fff; }
-  .c2 { background: var(--lilac); }
+  .c2 { background: var(--violet); color: #fff; }
   .c3 { background: var(--light-cool); }
-  .c4 { background: var(--lilac-pale); }
-  .import { padding: .9rem 1rem .4rem; border-radius: .625rem; background: #fff; font-size: .875rem; }
+  .c4 { background: var(--lavender); }
+  .import { padding: .9rem 1rem .4rem; border-radius: .625rem; background: #fff; font-size: .875rem; color: var(--ink); }
   .import p { display: flex; justify-content: space-between; align-items: center; padding: .5rem 0; }
   .import p:first-child { font-weight: 600; padding-top: 0; }
   .import p + p { border-top: 1px solid var(--line); }
-  .import b { padding: .1rem .5rem; border-radius: .3rem; background: var(--light); font-size: .75rem; font-weight: 500; }
-  .import b[data-s="Check"] { background: var(--black); color: #fff; }
+  .import b { padding: .1rem .5rem; border-radius: .3rem; background: var(--green); font-size: .75rem; font-weight: 500; }
+  .import b[data-s="Check"] { background: var(--amber); }
   .safe-more { margin-top: 2.5rem; text-align: center; }
 
   .start { padding: 3rem var(--gutter) 5rem; text-align: center; }
@@ -487,32 +473,41 @@ const faq = [
   .faq details[open] summary svg { transform: rotate(45deg); }
   .faq details p { max-width: 40rem; padding: 0 2.5rem 1.35rem 0; }
 
-  .close { margin: 0 .5rem .5rem; padding: 5.5rem var(--gutter); border-radius: 1rem; background: var(--lilac); text-align: center; }
+  .close { margin: 0 .5rem .5rem; padding: 5.5rem var(--gutter); border-radius: 1rem; background: var(--violet); color: #fff; text-align: center; }
+  .close .j-btn { background: #fff; color: var(--ink); }
+  .close .j-btn:hover { background: var(--lavender); }
+  .close :focus-visible, .loop-pause:focus-visible { outline-color: #fff; }
   .close p { max-width: 36rem; margin: 1rem auto 2rem; font-size: 1.125rem; text-wrap: balance; }
 
   .foot { padding-block: 4.5rem 2rem; background: var(--black); color: #fff; font-size: .9375rem; }
   .foot-grid { display: grid; grid-template-columns: repeat(4, 1fr) 1.4fr; gap: 2.5rem; }
   .foot h2 { font: 600 .9375rem/1.5 var(--font-sans); letter-spacing: 0; margin-bottom: .75rem; }
-  .foot li a { display: inline-block; padding: .35rem 0; color: #c9c7ce; }
+  .foot li a { display: inline-block; padding: .35rem 0; color: var(--lavender-200); }
   .foot li a:hover { color: #fff; text-decoration: underline; text-underline-offset: .2em; }
   .foot :global(.foot-logo) { height: 1.6rem; width: auto; display: block; }
-  .foot-grid > div p { margin-top: 1rem; color: #c9c7ce; }
-  .foot-base { margin-top: 4rem; font-size: .875rem; color: #c9c7ce; }
+  .foot-grid > div p { margin-top: 1rem; color: var(--lavender-200); }
+  .foot-base { margin-top: 4rem; font-size: .875rem; color: var(--lavender-200); }
   .foot :focus-visible { outline-color: var(--lilac); }
 
   @media (max-width: 959px) {
-    .one-grid, .step, .control-grid, .faq-grid { grid-template-columns: minmax(0, 1fr); gap: 2.25rem; }
+    .cards { --r: 1.75rem; margin-inline: calc(.6rem - var(--gutter)); }
+    .card { grid-template-columns: minmax(0, 1fr); }
+    .card-text { padding: 1.25rem 1.25rem 2rem; }
+    .card > :global(.screen) { aspect-ratio: 4 / 3; min-height: 0; margin: 0 1.25rem 1.25rem; border-radius: 1rem; }
+    .note-row { margin-block: 0; }
+    .one-grid, .control-grid, .faq-grid { grid-template-columns: minmax(0, 1fr); gap: 2.25rem; }
     .helpers, .local ul { grid-template-columns: 1fr 1fr; }
     .foot-grid { grid-template-columns: 1fr 1fr; }
   }
   @media (max-width: 700px) {
+    .card > :global(.screen) { aspect-ratio: 1 / 1.08; }
     /* Phone type: 30px sections, 24px steps, 20px small headings, 16 and 15px text. */
     h2 { font-size: 1.875rem; }
-    .step-text h3, .safe h3 { font-size: 1.5rem; }
+    .safe h3 { font-size: 1.5rem; }
     .helpers h3, .local h3, .control dt, .start h3, .facts strong { font-size: 1.25rem; }
     .faq summary { font-size: 1.125rem; }
-    .hero-text p, .head p, .lead, .step-text > p, .close p { font-size: 1rem; }
-    .helpers p, .local li p, .control dd, .start li p, .facts p, .faq details p, .ticks, .step-text .ticks { font-size: .9375rem; line-height: 1.55; }
+    .hero-text p, .head p, .lead, .card-body, .close p { font-size: 1rem; }
+    .helpers p, .local li p, .control dd, .start li p, .facts p, .faq details p, .ticks, .note-row { font-size: .9375rem; line-height: 1.55; }
     .hero-text .hero-note { font-size: .875rem; }
     .local ul { gap: 1.75rem; }
     .note { gap: .5rem; font-size: .875rem; line-height: 1.35; }
@@ -530,7 +525,6 @@ const faq = [
     .head { margin-bottom: 2rem; }
     .loop-film :global(.screen) { aspect-ratio: 1.08 / 1; }
     .helpers { gap: 1.75rem; }
-    .tabs-scroll { margin-bottom: 2rem; }
     .slide { grid-template-columns: repeat(4, 78vw); }
     .slide > li { height: 24rem; }
     .start { padding-block: 1rem 2.5rem; }
@@ -541,9 +535,9 @@ const faq = [
   @media (prefers-reduced-motion: reduce) {
     .hero-photo { animation: none; }
     .loop-pause { display: none; }
-    .word, .rise, .step-text > *, .step > :global(.screen) { animation-name: appear; animation-delay: 0ms; }
+    .word, .rise { animation-name: appear; animation-delay: 0ms; }
     :global(.js) [data-reveal], :global(.js) .one-pic .record dl > div  { transform: none; transition-delay: 0ms !important; }
-    .marker, .team img, .faq summary svg { transition: none; }
+    .team img, .faq summary svg { transition: none; }
   }
   @keyframes appear { from { opacity: 0; } }
 </style>
