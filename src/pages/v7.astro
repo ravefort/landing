@@ -23,9 +23,9 @@ const description = "Ravefort helps your clinic from the first booking to the ne
 
 const headline = ["You look after patients.", "Ravefort helps you bring them back."];
 const facts = [
-  { big: "2 steps", label: "to book online", body: "Patients pick a time and leave their details. They don’t have to create an account." },
-  { big: "93 HMOs", label: "ready to pick from", body: "Split the bill at checkout, then check what each HMO still owes you whenever you like." },
-  { big: "1 list", label: "of who to call", body: "Each patient who’s due back is on it once, so two people don’t end up calling the same person." },
+  { big: "2 steps", label: "to book online", body: "Patients pick a time and leave their details." },
+  { big: "93 HMOs", label: "ready to pick from", body: "Split the bill, then see what each HMO still owes you." },
+  { big: "1 list", label: "of who to call", body: "Each patient is on it once, so nobody gets called twice." },
 ];
 const record = [["Booked online", "Fri 2 Oct, 10:00am"], ["Paid", "₦20,000"], ["Last call", "Spoke to Tola"], ["Due back", "April"]];
 const flow = [
@@ -34,27 +34,27 @@ const flow = [
   { when: "After the call", what: "Booked again", note: "Called by Tola" },
 ];
 const helpers = [
-  { title: "Email reminders", body: "Patients can get an email when they book, before they come in, and afterwards to ask how it went. You choose which ones go out.", icon: "envelope" },
-  { title: "WhatsApp messages", body: "When WhatsApp opens, the message is already written. Your staff read it over and press send.", icon: "comment" },
-  { title: "Tomorrow’s calls", body: "Your staff get a list of everyone booked for tomorrow, so they can ring round and note what each person says.", icon: "handset" },
-  { title: "Missed visits", body: "If someone doesn’t show up, Ravefort keeps the follow-up open until they book again.", icon: "calendarXmark" },
+  { title: "Email reminders", body: "Sent when they book and before they come in.", icon: "envelope" },
+  { title: "WhatsApp messages", body: "Already written. Your staff read it and press send.", icon: "comment" },
+  { title: "Tomorrow’s calls", body: "Everyone booked for tomorrow, on one list.", icon: "handset" },
+  { title: "Missed visits", body: "The follow-up stays open until they book again.", icon: "calendarXmark" },
 ];
 // Each step is a card. `title` splits where the colour changes; `note` is the line beside the icons.
 const steps = [
-  { id: "booking", tab: "Booking", title: ["They book", "a visit"], body: "Some patients message at night, when there’s nobody at the desk to reply. Put your booking link on WhatsApp and Instagram, or print the QR code, and they can pick a time you’re open.",
-    note: ["Phone calls and walk-ins", "go on the same calendar. If they’ve been before, Ravefort finds them by phone number."],
+  { id: "booking", tab: "Booking", title: ["They book", "a visit"], body: "Some patients message at night, when nobody’s at the desk. With your booking link, they can pick a time themselves.",
+    note: ["Phone calls and walk-ins", "go on the same calendar."],
     icons: ["handset", "calendar", "qrCode"] },
-  { id: "visit", tab: "Visit", title: ["You see", "who’s in"], body: "Your team works from the same list for the day, so you don’t have to walk to reception to ask who’s arrived, who’s being seen and who’s finished.",
-    note: ["At check-in,", "note whether the patient or their HMO is paying. Then add the doctor, nurse and therapist who looked after them."],
+  { id: "visit", tab: "Visit", title: ["You see", "who’s in"], body: "See who’s arrived, who’s being seen and who’s finished, without walking to reception.",
+    note: ["At check-in,", "note whether the patient or their HMO is paying."],
     icons: ["persons", "clock", "stethoscope"] },
-  { id: "payment", tab: "Payment", title: ["They pay", "at the desk"], body: "For bigger treatments, send a quote by email or WhatsApp first. When they pay, card, cash, transfer and what the HMO covers all go on one bill, and they get a numbered receipt with your logo on it.",
-    note: ["When they transfer,", "you see which bank account it went into, and it stays pending until it settles."],
+  { id: "payment", tab: "Payment", title: ["They pay", "at the desk"], body: "Cash, card, transfer and HMO go on one bill, and they get a receipt with your logo.",
+    note: ["When they transfer,", "you see which bank account it went into."],
     icons: ["creditCard", "fileText", "receipt"] },
-  { id: "recall", tab: "Recall", title: ["You call when", "they’re due"], body: "Open the list and you’ll see who’s due back, who’s calling them and how the last call went. If they say yes, you book them in on the same screen.",
-    note: ["One person takes each patient,", "so nobody is called twice. Anyone who asks you to stop calling comes off the list."],
+  { id: "recall", tab: "Recall", title: ["You call when", "they’re due"], body: "See who’s due back, who’s calling them and how the last call went. If they say yes, book them in right there.",
+    note: ["One person takes each patient,", "so nobody is called twice."],
     icons: ["arrowsRotateRight", "handset", "comment"] },
-  { id: "reports", tab: "Reports", title: ["You see", "who came back"], body: "When your team says they’ve called everyone, you can check. You’ll see how many patients each person contacted, how many booked, how many came back and what those visits brought in.",
-    note: ["Staff get the credit", "once the patient comes back and pays. You can set a target for the month, and print the report or save it as Excel or PDF."],
+  { id: "reports", tab: "Reports", title: ["You see", "who came back"], body: "Your team says they called everyone. Now you can see how many came back, and what those visits brought in.",
+    note: ["Staff get the credit", "once the patient comes back and pays."],
     icons: ["chartColumn", "target", "arrowDownToLine"] },
 ];
 // The colours of the cards, shared by the tiles lower down. Each row starts on a different one.
@@ -63,36 +63,36 @@ const hue = (i: number, from = 0) => `c-${hues[(i + from) % 4]}`;
 // The picture in the closing block: one visit through the five steps, in their card colours.
 const places = [["calendar", "Booking app", "Bola J., Fri 10:00am"], ["excel", "Excel", "Bola Johnson, 20,000"], ["whatsapp", "WhatsApp", "“Please call me in April”"], ["note", "Sticky note", "Call Bola back"]] as const;
 const benefits = [
-  { icon: "magnifier", title: "Check your accounts in one place", body: "Every payment is on one Transactions list. Search it, match it to your bank statement, and export it for your accountant." },
-  { icon: "receipt", title: "Charge the prices you set", body: "Give each service a fixed price, or a range if it varies. Staff can’t charge anything outside it." },
-  { icon: "clock", title: "See who changed what", body: "Every change to a payment or to someone’s access is saved with a name and a time. Cancelled receipts stay on record too." },
-  { icon: "persons", title: "Keep your patients when staff leave", body: "Suspend their access the same day. Your patients and their history stay with the clinic." },
+  { icon: "magnifier", title: "Check your accounts in one place", body: "Match payments to your bank statement, then export them for your accountant." },
+  { icon: "receipt", title: "Charge the prices you set", body: "Staff can’t go outside your price or range." },
+  { icon: "clock", title: "See who changed what", body: "Changes to payments and access are saved with a name and a time." },
+  { icon: "persons", title: "Keep your patients when staff leave", body: "Suspend their access the same day. Your patients stay with the clinic." },
 ];
 const local = [
-  { pic: "hmos", title: "HMOs you already work with", body: "The 93 on the NHIA’s list are already there. If one of yours is missing, you can add it." },
-  { pic: "banks", title: "Your bank accounts", body: "Add the accounts your clinic uses. You’ll see which one each transfer or card payment went to." },
-  { pic: "holidays", title: "Public holidays", body: "They’re already in the calendar, so patients can’t book a day you’re closed, like 1 October." },
-  { pic: "split", title: "Cash, POS and transfer", body: "Patients can mix them on one bill, and all your prices are in naira." },
-  { pic: "plan", title: "Payment plans", body: "For something like braces, you agree the amounts and dates at checkout. The Bills page shows what’s left to pay and what’s overdue." },
-  { pic: "browser", title: "Nothing to install", body: "Open it in the browser on your computer or phone. It works on mobile data too." },
+  { pic: "hmos", title: "HMOs you already work with", body: "All 93 on the NHIA’s list, and you can add your own." },
+  { pic: "banks", title: "Your bank accounts", body: "See which one each transfer or card payment went to." },
+  { pic: "holidays", title: "Public holidays", body: "Patients can’t book a day you’re closed, like 1 October." },
+  { pic: "split", title: "Cash, POS and transfer", body: "Patients can mix them on one bill." },
+  { pic: "plan", title: "Payment plans", body: "For something like braces, agree the amounts and dates at checkout." },
+  { pic: "browser", title: "Nothing to install", body: "Open it in the browser on your computer or phone." },
 ];
 // Short privacy and security benefits. Keep them in step with the privacy policy.
 const secure = [
-  { icon: "lock", title: "Private to your clinic", body: "Your records are kept separate from every other clinic’s." },
-  { icon: "server", title: "On a secure server", body: "Your data sits on Amazon’s cloud servers, and your connection to Ravefort is always encrypted." },
-  { icon: "personPlus", title: "You choose who joins", body: "Invite your staff by email, and suspend anyone’s access the day they leave." },
-  { icon: "arrowDownToLine", title: "Yours to take with you", body: "You can download your whole clinic as one file." },
+  { icon: "lock", title: "Private to your clinic", body: "Kept separate from every other clinic’s records." },
+  { icon: "server", title: "On a secure server", body: "Your connection to it is always encrypted." },
+  { icon: "personPlus", title: "You choose who joins", body: "Invite staff by email, and suspend access anytime." },
+  { icon: "arrowDownToLine", title: "Yours to take with you", body: "Download your whole clinic as one file." },
 ];
 const roles = [
-  { id: "owners", name: "Clinic owners", body: "You see everything, from today’s visits to who came back. You also decide what everyone else can see.", img: "/photos/clinic-payments-1280.webp", pos: "57% center", alt: "A clinic owner checking a payment slip beside a card machine" },
-  { id: "managers", name: "Managers and accountants", body: "Managers run the team and the prices. Accountants check payments against your bank accounts. They only see money if you allow it.", img: "/photos/hero-desk.webp", pos: "82% center", alt: "Two colleagues smiling at a desk as they look at a computer" },
-  { id: "front-desk", name: "Front desk and recall staff", body: "The front desk books patients, checks them in and takes payment. Recall staff call the ones who are due back.", img: "/photos/patient-records-1280.webp", pos: "38% center", alt: "A receptionist working at a clinic’s front desk" },
-  { id: "clinicians", name: "Doctors, nurses and therapists", body: "You put their names on the visits they look after. If you give them a login, they see patients and appointments but no money.", img: "/photos/hero-clinician.webp", pos: "72% center", alt: "A smiling clinician in a white coat at her desk" },
+  { id: "owners", name: "Clinic owners", body: "See everything, and decide what everyone else can see.", img: "/photos/clinic-payments-1280.webp", pos: "57% center", alt: "A clinic owner checking a payment slip beside a card machine" },
+  { id: "managers", name: "Managers and accountants", body: "Run the team and check the payments. They only see money if you allow it.", img: "/photos/hero-desk.webp", pos: "82% center", alt: "Two colleagues smiling at a desk as they look at a computer" },
+  { id: "front-desk", name: "Front desk and recall staff", body: "Book patients, take payment and call the ones who are due back.", img: "/photos/patient-records-1280.webp", pos: "38% center", alt: "A receptionist working at a clinic’s front desk" },
+  { id: "clinicians", name: "Doctors, nurses and therapists", body: "See patients and appointments, but no money.", img: "/photos/hero-clinician.webp", pos: "72% center", alt: "A smiling clinician in a white coat at her desk" },
 ];
 const start = [
-  { id: "hours", title: "Set up your clinic", body: "Put in your opening hours, your prices and your staff. A setup guide shows you what to do next." },
-  { id: "import", title: "Bring your patients in", body: "Upload their names and contacts from Excel. You’ll look over every row before anything is saved." },
-  { id: "rules", title: "Choose your return visits", body: "Pick the treatments that need one, and how many months to wait. Your call list fills up as you finish visits." },
+  { id: "hours", title: "Set up your clinic", body: "Add your opening hours, prices and staff." },
+  { id: "import", title: "Bring your patients in", body: "Upload names and contacts from Excel, and check every row." },
+  { id: "rules", title: "Choose your return visits", body: "Pick the treatments that need one. Your call list fills up as you finish visits." },
 ];
 // The blog posts, first one featured. Covers are drawn, so no photo appears on the page twice.
 type Post = MarkdownInstance<{ title: string; slug: string; category: string; meta_description: string }>;
@@ -103,14 +103,14 @@ const guides = Object.values(import.meta.glob<Post>("../guides/*.md", { eager: t
   pic: COVERS[Object.keys(COVERS).find((k) => f.slug.includes(k))!],
 }));
 const faq = [
-  { q: "Who is Ravefort for?", a: "Private clinics in Nigeria that want their patients to come back. We’re starting with dental. If you run several branches, it can’t show them together yet." },
-  { q: "Does it send WhatsApp messages by itself?", a: "No, your staff still press send. Ravefort opens WhatsApp with the message already written. Emails do go out by themselves, once you turn them on." },
-  { q: "Does it send our HMO claims?", a: "No, your staff still submit them on the HMO’s own site. In Ravefort you mark each claim when it’s submitted and when it’s paid, so you know which HMOs still owe you." },
-  { q: "Can we bring our records from Excel or another system?", a: "Yes, for names and contact details. If two patients in your file look like the same person, Ravefort shows you and you decide. We can’t bring in past visits or payments yet." },
+  { q: "Who is Ravefort for?", a: "Private clinics in Nigeria that want patients to come back, starting with dental. It can’t show several branches together yet." },
+  { q: "Does it send WhatsApp messages by itself?", a: "No, your staff press send. Emails can go out by themselves once you turn them on." },
+  { q: "Does it send our HMO claims?", a: "No, your staff still submit them on the HMO’s own site. In Ravefort you mark what’s submitted and what’s paid." },
+  { q: "Can we bring our records from Excel or another system?", a: "Yes, names and contact details. We can’t bring in past visits or payments yet." },
   { q: "Does it hold medical notes or tooth charts?", a: "Not yet, so keep using what you have for those." },
-  { q: "Can patients pay, move or cancel online?", a: "For now they can only book online. If they need to move or cancel, they call or email you. They pay when they come in, and your staff record it." },
-  { q: "What if our internet is poor?", a: "You do need a connection, but mobile data is fine. If the clinic’s Wi-Fi goes off, open Ravefort on a phone and carry on." },
-  { q: "How much does it cost?", a: "It depends on your clinic. We’ll go through it on your demo, and you’ll have the price in writing before you start." },
+  { q: "Can patients pay, move or cancel online?", a: "For now they can only book online. They call or email you to move or cancel, and pay when they come in." },
+  { q: "What if our internet is poor?", a: "You need a connection, but mobile data is fine. If the Wi-Fi goes off, carry on from a phone." },
+  { q: "How much does it cost?", a: "It depends on your clinic. We’ll go through it on your demo and put it in writing." },
 ];
 ---
 
@@ -151,7 +151,7 @@ const faq = [
             <h1 id="hero-h" aria-label={headline.join(" ")}>
               {headline.map((line, l) => <span class="line" aria-hidden="true">{line.split(" ").map((w, i) => <><span class="word" style={`--i:${l * 4 + i}`}>{w}</span>{" "}</>)}</span>)}
             </h1>
-            <p class="rise" style="--i:10">Ravefort helps your clinic from the first booking to the next visit. Your bookings, payments and HMOs are in one place, and you can see who’s due back, who called them and who came.</p>
+            <p class="rise" style="--i:10">Your bookings, payments and HMOs are in one place, and you can see who’s due back and who came.</p>
             <div class="hero-btns rise" style="--i:12">
               <a class="j-btn j-btn-lilac" href={DEMO_URL}>Book a free demo</a>
               <a class="j-btn ghost" href="#journey">See how it works</a>
@@ -166,20 +166,20 @@ const faq = [
         </ul>
       </section>
 
-      {/* One patient's details sit in four places with nothing joining them. Scrolling sets off the change: the places line up and join into one record. */}
+      {/* One patient's details sit in different places with nothing joining them. Scrolling sets off the change: the places line up and join into one record. */}
       <section class="one" aria-labelledby="one-h">
         <div class="stage">
           <div class="wrap">
             <div class="turn">
               <div class="turn-from">
                 <p class="tag">The problem</p>
-                <h2 id="one-h">You look in four places for one patient</h2>
-                <p class="lead">The booking is in one app, the payment is in Excel, the last chat is on WhatsApp, and the note about calling them back is stuck to somebody’s desk.</p>
+                <h2 id="one-h">You look in different places for one patient</h2>
+                <p class="lead">The booking is in one app, the payment is in Excel and the last chat is on WhatsApp.</p>
               </div>
               <div class="turn-to">
                 <p class="tag">The solution</p>
-                <h3>In Ravefort, you look in one</h3>
-                <p class="lead">Search for the patient from any page. You’ll see their visits, what they’ve paid and still owe, whether they use an HMO, and how the last call went.</p>
+                <h3>In Ravefort, you look in one place</h3>
+                <p class="lead">Search for a patient and see their visits, what they owe and how the last call went.</p>
                 <a class="j-btn j-btn-main" href={DEMO_URL}>Book a free demo</a>
               </div>
             </div>
@@ -202,7 +202,7 @@ const faq = [
         <div class="wrap">
           <div class="head" data-reveal>
             <h2 id="next-h">Every visit sets up the next one</h2>
-            <p>Say a patient comes in for scaling and polishing, and you want them back in six months. Once that visit is finished, Ravefort sets the date and puts them on your list to call when it’s close. You choose which treatments work this way.</p>
+            <p>It’s easy to forget who’s due in six months. Ravefort sets the date and puts them on your list to call when it’s close.</p>
           </div>
           <div class="loop-film" data-reveal>
             <AppScreen id="loop" least={0.29} />
@@ -222,7 +222,7 @@ const faq = [
 
       <section class="journey" id="journey" aria-labelledby="journey-h">
         <div class="wrap">
-          <div class="head" data-reveal><h2 id="journey-h">From first booking to next visit</h2><p>Follow one patient, Bola, through your clinic. What you enter at one step is already there at the next.</p></div>
+          <div class="head" data-reveal><h2 id="journey-h">From first booking to next visit</h2><p>Follow one patient, Bola, through your clinic.</p></div>
           <div class="cards">
             {steps.map((s, i) => (
               <>
@@ -249,9 +249,9 @@ const faq = [
 
       <section class="control" id="control" aria-labelledby="control-h">
         <div class="wrap">
-          <div class="head" data-reveal><p class="tag">Benefits</p><h2 id="control-h">Know how the clinic is doing without asking around</h2><p>You can’t be at the desk all day. Here’s what changes for you when everything is in Ravefort.</p></div>
+          <div class="head" data-reveal><p class="tag">Benefits</p><h2 id="control-h">Know how the clinic is doing without asking around</h2><p>You can’t be at the desk all day.</p></div>
           <div class="gain c-lavender" data-reveal>
-            <div><h3>Know what’s been paid, and what hasn’t</h3><p>Open Reports and pick your dates. You’ll see how many visits you had, what you billed, what’s been paid, and what patients and HMOs still owe.</p></div>
+            <div><h3>Know what’s been paid, and what hasn’t</h3><p>Pick your dates to see what you billed, what’s been paid, and what patients and HMOs still owe.</p></div>
             <AppScreen id="money" />
           </div>
           <ul class="gains">{benefits.map((b, i) => <li class={["c-amber", "c-blue", "c-pink", "c-pale"][i]} data-reveal style={`--i:${i}`}><Icon name={b.icon} size={20} /><h3>{b.title}</h3><p>{b.body}</p></li>)}</ul>
@@ -260,7 +260,7 @@ const faq = [
 
       <section class="tiles-sec" id="nigeria" aria-labelledby="local-h">
         <div class="wrap">
-          <div class="top" data-reveal><p class="tag">Built for Nigeria</p><h2 id="local-h">Made for how your clinic works</h2><p>A lot of clinic software was made for other countries, so you end up working around it. In Ravefort, the Nigerian HMOs, banks and public holidays you deal with are already there.</p></div>
+          <div class="top" data-reveal><p class="tag">Built for Nigeria</p><h2 id="local-h">Made for how your clinic works</h2><p>Nigerian HMOs, banks and public holidays are already there.</p></div>
           <div class="picker" data-reveal>
             {/* One row with the chosen tab in the middle. The script adds copies either side, so the row never ends. */}
             <div class="picker-view"><div class="picker-row"><div class="picker-list" role="tablist" aria-label="What’s already in Ravefort">{local.map((l, i) => <button type="button" role="tab" class={hue(i)} data-n={i} id={`tab-${l.pic}`} aria-controls={`panel-${l.pic}`} aria-selected={i === 0 ? "true" : "false"} tabindex={i === 0 ? 0 : -1}>{l.title}</button>)}</div></div></div>
@@ -273,7 +273,7 @@ const faq = [
 
       <section class="tiles-sec team" id="team" aria-labelledby="team-h">
         <div class="wrap">
-          <div class="top" data-reveal><p class="tag">Who it’s for</p><h2 id="team-h">Your staff only see what they need</h2><p>Give each person a role when you invite them, or make your own. You can change what a role shows at any time.</p></div>
+          <div class="top" data-reveal><p class="tag">Who it’s for</p><h2 id="team-h">Your staff only see what they need</h2><p>Give each person a role, and change it at any time.</p></div>
         </div>
         {/* One row that runs to the edge of the window and scrolls sideways, like the people row on the homepage. */}
         <div class="people" role="region" aria-labelledby="team-h" tabindex="0" data-reveal>
@@ -304,7 +304,7 @@ const faq = [
 
       <section class="tiles-sec guides" id="guides" aria-labelledby="guides-h">
         <div class="wrap">
-          <div class="top" data-reveal><p class="tag">Free guides</p><h2 id="guides-h">From the Ravefort blog</h2><p>How to call patients back, move off Excel and check the day’s money.</p></div>
+          <div class="top" data-reveal><p class="tag">Free guides</p><h2 id="guides-h">From the Ravefort blog</h2><p>Short, practical reads for your clinic.</p></div>
           <ul>{guides.map((g, i) => (
             <li class={["c-lavender", "c-blue", "c-pink"][i]} data-reveal style={`--i:${i}`}><a href={g.href}>
               <MiniPic name={g.pic} />
@@ -327,7 +327,7 @@ const faq = [
           <div class="close-box">
             <div>
               <h2 id="close-h">Let’s show you how it would work at your clinic</h2>
-              <p>The demo is free. We’ll take one patient from booking to return visit, answer whatever you want to ask, and go through the price.</p>
+              <p>The demo is free, and we’ll go through the price.</p>
               <a class="j-btn" href={DEMO_URL}>Book a free demo <Icon name="arrowRight" /></a>
             </div>
             {/* The Ravefort mark, cut out of a clinic photo. Its two halves slide together as it comes into view. */}
@@ -385,7 +385,7 @@ const faq = [
       }, { rootMargin: "99999px 0px 10% 0px" });
       document.querySelectorAll("[data-reveal]").forEach((el) => io.observe(el));
 
-      // Four places into one record. Scrolling past the halfway point sets off the change, which then plays to the end by itself.
+      // Different places into one record. Scrolling past the halfway point sets off the change, which then plays to the end by itself.
       const one = document.querySelector<HTMLElement>(".one")!;
       const scene = one.querySelector<HTMLElement>(".stage")!;
       const calmOne = matchMedia("(prefers-reduced-motion: reduce)");
@@ -642,7 +642,7 @@ const faq = [
   .facts strong { display: block; margin-top: .75rem; font: 500 1.375rem/1.25 var(--font-display); }
   .facts p { max-width: 20rem; margin: .3rem auto 0; text-wrap: balance; }
 
-  /* Four places into one record. Without the script, or with motion off, both parts simply follow each other on lavender. */
+  /* Different places into one record. Without the script, or with motion off, both parts simply follow each other on lavender. */
   .one { background: var(--lavender); }
   .stage { box-sizing: border-box; padding-block: 5rem; }
   .stage .tag { background: #fff; }
@@ -701,6 +701,8 @@ const faq = [
     .pinned:not(.solved) .join li { transform: translate(calc((100cqw - 100%) * var(--x)), calc(var(--tall) * var(--y))) scale(1.25); }
   }
   .lead { margin-top: 1.25rem; max-width: 32rem; font-size: 1.125rem; color: var(--soft); }
+  /* Short lines read better without one word left alone at the end. */
+  .lead, .card-body, .note-row p, .helpers p, .panel p, .people p, .deck p, .close p { text-wrap: pretty; }
 
   .next, .journey, .team { padding-block: 5rem; }
   .flow { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
@@ -762,7 +764,6 @@ const faq = [
     .card h3 { margin-top: 1.1rem; font-size: clamp(2rem, 1.1rem + 1.9vw, 2.75rem); }
     .card-body { margin-top: 1rem; font-size: 1.0625rem; line-height: 1.55; }
     .note-row { padding-block: 1.1rem; font-size: 1rem; }
-    .card .tiles { display: none; }
   }
 
   .control, .faq { padding-block: 5rem; }
