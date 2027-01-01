@@ -603,7 +603,9 @@ const faq = [
   .skip:focus { left: .5rem; }
   .wrap { max-width: 84rem; margin: 0 auto; padding-inline: var(--gutter); box-sizing: border-box; }
   ul, ol { list-style: none; margin: 0; padding: 0; }
-  h2 { font: 400 clamp(2rem, 1.4rem + 1.7vw, 2.75rem)/1.12 "Newsreader", Georgia, serif; letter-spacing: -.018em; }
+  /* Every big headline below the opening one is this size. */
+  main { --headline: clamp(2rem, 1.4rem + 1.7vw, 2.75rem); }
+  h2, .turn h3, .card h3, .gain h3, .panel h3, .guides li:first-child h3 { font: 400 var(--headline)/1.12 "Newsreader", Georgia, serif; letter-spacing: -.018em; }
   .head { max-width: 44rem; margin: 0 auto 3rem; text-align: center; }
   .head p { margin-top: 1rem; font-size: 1.125rem; color: var(--soft); text-wrap: balance; }
 
@@ -648,7 +650,6 @@ const faq = [
   .stage .tag { background: #fff; }
   .stage > .wrap { width: 100%; }
   .turn { display: grid; gap: 2.5rem; }
-  .turn h3 { font: 400 clamp(2rem, 1.4rem + 1.7vw, 2.75rem)/1.12 "Newsreader", Georgia, serif; letter-spacing: -.018em; }
   .turn .lead { max-width: 42rem; margin-top: .9rem; color: var(--ink); }
   .turn .j-btn { margin-top: 1.5rem; }
   .join { --tall: 19rem; container-type: inline-size; display: grid; grid-template-columns: 17rem minmax(0, 1fr) 23rem; align-items: center; margin-top: 2.75rem; }
@@ -737,7 +738,7 @@ const faq = [
   .pill .sr { margin: 0; }
   .pill .sr + * { margin-left: 0; }
   .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-  .card h3 { margin-top: 1.5rem; font: 400 clamp(2.25rem, 1.2rem + 2.3vw, 3.25rem)/1.04 "Newsreader", Georgia, serif; letter-spacing: -.02em; }
+  .card h3 { margin-top: 1.5rem; }
   .card h3 span { display: inline-block; color: var(--deep); }
   .card-body { margin-top: 1.25rem; max-width: 29rem; font-size: 1.125rem; }
   .note-row { margin-block: auto; padding-block: 1.75rem; max-width: 28rem; font-size: 1.0625rem; line-height: 1.5; }
@@ -761,7 +762,7 @@ const faq = [
   @media (min-width: 960px) and (max-height: 760px) {
     .cards { --edge: 1rem; --step: .625rem; }
     .card-text { padding-block: 2rem; }
-    .card h3 { margin-top: 1.1rem; font-size: clamp(2rem, 1.1rem + 1.9vw, 2.75rem); }
+    .card h3 { margin-top: 1.1rem; }
     .card-body { margin-top: 1rem; font-size: 1.0625rem; line-height: 1.55; }
     .note-row { padding-block: 1.1rem; font-size: 1rem; }
   }
@@ -770,7 +771,6 @@ const faq = [
   .head .tag { margin-inline: auto; margin-top: 0; color: var(--ink); font-size: .875rem; }
   .gain { display: grid; grid-template-columns: 1fr 1.35fr; gap: 1rem; align-items: center; border-radius: 1rem; background: var(--tone); }
   .gain > div:first-child { padding: 3rem 1rem 3rem 3rem; }
-  .gain h3 { font: 400 2.25rem/1.1 "Newsreader", Georgia, serif; letter-spacing: -.018em; }
   .gain p { margin-top: 1rem; font-size: 1.125rem; }
   .gains { display: grid; grid-template-columns: repeat(4, 1fr); gap: .75rem; margin-top: .75rem; }
   .gains li { box-sizing: border-box; padding: 1.5rem; border-radius: 1rem; background: var(--tone); }
@@ -806,7 +806,6 @@ const faq = [
   :global(html:not(.js)) .picker-view, :global(html:not(.js)) .picker-pause { display: none; }
   .picker-panels { position: relative; display: grid; gap: .75rem; }
   .panel { display: grid; grid-template-columns: 1fr 1.15fr; align-items: center; gap: 1rem; box-sizing: border-box; min-height: 27rem; padding: 3rem; border-radius: 1rem; background: var(--tone); }
-  .panel h3 { font: 400 2.25rem/1.1 "Newsreader", Georgia, serif; letter-spacing: -.018em; }
   .panel h3 + p { max-width: 24rem; margin-top: 1rem; font-size: 1.125rem; }
   .panel :global(.pic) { --tint: transparent; padding: 0; }
   :global(.js) .panel { grid-area: 1 / 1; visibility: hidden; opacity: 0; transition: opacity 200ms var(--ease-out); }
@@ -835,7 +834,6 @@ const faq = [
   .start .tile { display: flex; flex-direction: column; justify-content: space-between; }
   /* Four short benefits in one box. */
   .secure-box { box-sizing: border-box; padding: 2.5rem; border-radius: 1rem; background: var(--lavender-100); }
-  .secure h2 { font-size: 2.25rem; }
   .secure ul { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; margin-top: 2rem; }
   .secure li :global(.icon) { box-sizing: content-box; padding: .75rem; border-radius: .75rem; background: var(--tone); color: var(--deep); }
   .secure li:first-child :global(.icon) { background: var(--lavender-200); }
@@ -859,7 +857,6 @@ const faq = [
   .guides li:first-child .tile { padding: 2.25rem; }
   .guide-meta { font-size: .875rem; }
   .guides h3 { margin-top: .6rem; font-size: 1.25rem; line-height: 1.3; }
-  .guides li:first-child h3 { font: 400 2.25rem/1.12 "Newsreader", Georgia, serif; letter-spacing: -.018em; }
   .guides h3 + p { margin-top: 1rem; }
   .guide-more { display: inline-flex; align-items: center; gap: .5rem; margin-top: auto; padding-top: 1.25rem; font-weight: 500; }
   .guide-more :global(.icon), .close-box :global(.icon) { transition: transform 200ms var(--ease-out); }
@@ -868,7 +865,7 @@ const faq = [
   /* The closing call is one box: words and button on the left, one visit in the card colours on the right. */
   .close { padding-block: 5rem; }
   .close-box { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); align-items: center; gap: 4rem; box-sizing: border-box; padding: 3.5rem 4rem; border-radius: 3rem; background: var(--violet); color: #fff; }
-  .close h2 { max-width: 13em; font-size: clamp(2rem, 1.4rem + 1.4vw, 2.5rem); line-height: 1.12; }
+  .close h2 { max-width: 13em; }
   .close p { max-width: 31rem; margin-top: 1.25rem; font-size: 1.125rem; }
   .close .j-btn { gap: .6rem; min-height: 3.5rem; margin-top: 2rem; padding-inline: 1.75rem; background: #fff; color: var(--ink); font-size: 1.0625rem; }
   .close .j-btn:hover { background: var(--lavender); }
@@ -968,7 +965,6 @@ const faq = [
     .join li:nth-child(4) { --y: 11.5rem; }
     .pinned .stage { padding-block: calc(var(--bar) + .5rem) .5rem; }
     .pinned .turn .tag { margin-bottom: .6rem; }
-    .pinned .turn :is(h2, h3) { font-size: 1.625rem; }
     .pinned .turn .lead { margin-top: .6rem; font-size: .9375rem; line-height: 1.45; }
     .pinned .join { margin-top: 1rem; }
     .pinned .lines { height: 2.75rem; }
@@ -987,7 +983,7 @@ const faq = [
   }
   @media (max-width: 700px) {
     /* Phone type: 30px sections, 24px steps, 20px small headings, 16 and 15px text. */
-    h2 { font-size: 1.875rem; }
+    main { --headline: 1.875rem; }
     .helpers h3, .facts strong { font-size: 1.25rem; }
     .faq summary { font-size: 1.125rem; }
     .hero-text p, .head p, .lead { font-size: 1rem; }
@@ -1005,7 +1001,6 @@ const faq = [
     .facts li + li { border-left: 0; border-top: 1px solid var(--line); }
     .stage { padding-block: 3.5rem; }
     .turn .lead { font-size: 1rem; line-height: 1.5; }
-    .turn h3, .gain h3 { font-size: 1.875rem; }
     .gain > div:first-child { padding: 1.5rem 1.5rem 0; }
     .gain p { font-size: 1rem; margin-top: .6rem; }
     .gains h3 { margin-top: 1.25rem; }
@@ -1021,7 +1016,6 @@ const faq = [
     .gains, .deck, .start .deck, .guides ul { grid-template-columns: minmax(0, 1fr); }
     .deck p, .people .tile p, .guides .tile p { font-size: .9375rem; line-height: 1.55; }
     .panel { grid-template-columns: minmax(0, 1fr); align-content: space-between; gap: 1.75rem; min-height: 0; padding: 1.5rem; }
-    .panel h3, .guides li:first-child h3 { font-size: 1.625rem; }
     /* On phones the pictures reach the bottom corner, so the button sits beside the heading. */
     .picker-pause { inset: .875rem .875rem auto auto; }
     .panel h3 { padding-right: 2.75rem; }
@@ -1032,7 +1026,6 @@ const faq = [
     .people .tile { padding: 1.25rem; }
     .people-dots { display: flex; }
     .secure-box { padding: 1.5rem 1.25rem; }
-    .secure h2 { font-size: 1.625rem; }
     .secure ul { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; margin-top: 1.25rem; }
     .secure li { display: grid; grid-template-columns: auto 1fr; column-gap: 1rem; }
     .secure li :global(.icon) { grid-row: span 2; }
@@ -1053,7 +1046,6 @@ const faq = [
     .close { padding-block: 3.5rem; }
     .close .wrap { padding-inline: .6rem; }
     .close-box { gap: 2rem; padding: 2rem 1.25rem; }
-    .close h2 { font-size: 1.75rem; }
     .close p { margin-top: 1rem; }
     .close .j-btn { width: 100%; margin-top: 1.5rem; }
     .badge { width: min(78%, 16rem); margin-block: .5rem 1rem; }
