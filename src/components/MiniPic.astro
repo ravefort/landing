@@ -1,0 +1,86 @@
+---
+// Small drawn pictures of Ravefort for the cards on /v7. Each shows whole inside its frame. Names and figures are made up.
+import Icon from "./Icon.astro";
+interface Props { name: string }
+const { name } = Astro.props;
+const days = [["Mon", 28], ["Tue", 29], ["Wed", 30], ["Thu", 1], ["Fri", 2]];
+---
+<div class:list={["pic", `pic-${name}`]} aria-hidden="true">
+  {name === "hmos" && <div class="ui"><p class="ui-field"><Icon name="magnifier" />Search 93 HMOs</p><p><i class="dot"></i><i class="bar" style="width:55%"></i></p><p class="on"><i class="dot"></i><i class="bar" style="width:68%"></i><Icon name="check" /></p><p class="ui-link"><Icon name="plus" />Add your own HMO</p></div>}
+  {name === "banks" && <div class="ui"><p class="ui-head">Paid in today</p><p><span>Main account<small>Transfer</small></span><b>₦10,000</b></p><p><span>POS account<small>Card</small></span><b>₦25,000</b></p></div>}
+  {name === "holidays" && <div class="ui"><p class="ui-head">October 2026</p><div class="week">{days.map(([d, n]) => <span class:list={{ off: n === 1 }}><small>{d}</small>{n}</span>)}</div><p class="closed"><span>Independence Day</span><b class="tag amber">Closed</b></p></div>}
+  {name === "split" && <div class="ui"><p class="ui-head"><span>Bola’s bill</span><b>₦35,000</b></p><div class="split"><i style="flex:10"></i><i style="flex:15"></i><i style="flex:10"></i></div><p><span><i class="key k1"></i>Cash</span><b>₦10,000</b></p><p><span><i class="key k2"></i>POS</span><b>₦15,000</b></p><p><span><i class="key k3"></i>Transfer</span><b>₦10,000</b></p></div>}
+  {name === "plan" && <div class="ui"><p class="ui-head"><span>Braces</span><b>₦300,000</b></p><p><span>Today, 2 Oct</span><b class="tag">₦100,000 paid</b></p><p><span>2 Nov</span><b>₦100,000</b></p><p><span>2 Dec</span><b>₦100,000</b></p></div>}
+  {name === "browser" && <div class="devices"><div class="ui win"><p class="ui-field"><Icon name="lock" />app.ravefort.com</p><i class="bar" style="width:45%"></i><i class="block"></i><i class="block"></i></div><div class="ui phone"><i class="bar" style="width:60%"></i><i class="block"></i><i class="block"></i><i class="block"></i></div></div>}
+
+  {name === "invite" && <div class="ui"><p class="ui-head">Your team</p><p><span>Tola<small>Recall</small></span><b class="tag">Active</b></p><p><span>Ada<small>Front desk</small></span><b class="tag">Invited</b></p><p class="ui-link"><Icon name="personPlus" />Invite by email</p></div>}
+  {name === "import" && <div class="ui"><p class="ui-head">patients.xlsx</p><p><span>Ngozi Adeyemi</span><b class="tag">Ready</b></p><p><span>Tunde Bakare</span><b class="tag">Ready</b></p><p><span>Kola Bello</span><b class="tag amber">Check</b></p></div>}
+  {name === "quote" && <div class="ui"><p class="ui-head">Your price</p><i class="bar" style="width:90%"></i><i class="bar" style="width:76%"></i><i class="bar" style="width:84%"></i><p class="ui-foot"><span>Agreed before you start</span><Icon name="circleCheckFill" size={20} /></p></div>}
+  {name === "export" && <div class="ui"><p class="ui-head">Your whole clinic</p><p>Patients</p><p>Visits</p><p>Payments</p><p class="ui-btn"><Icon name="arrowDownToLine" />Download one file</p></div>}
+
+  {name === "guide-recall" && <div class="talk"><div class="ui"><p class="ui-head">Call this week</p><p><span>Bola Johnson<small>Last visit 2 Oct</small></span><b class="tag">To call</b></p><p><span>Kola Bello<small>Last visit 6 Oct</small></span><b class="tag">To call</b></p></div><p class="bubble">Hello Bola, it’s six months since your last scaling and polishing. Which day suits you?</p></div>}
+  {name === "guide-excel" && <div class="sheet"><b>Name</b><b>Phone</b><span>Ngozi</span><span>+234 …</span><span>Tunde</span><span>+234 …</span><span>Kola</span><span class="amber">080 …</span></div>}
+  {name === "guide-money" && <div class="ui"><p class="ui-head">Before you close</p><p><Icon name="circleCheckFill" />Discounts</p><p><Icon name="circleCheckFill" />Payments</p><p><i class="ring"></i>HMO claims</p></div>}
+</div>
+
+<style>
+  .pic { --tint: var(--lavender); position: relative; display: grid; place-items: center; box-sizing: border-box; width: 100%; padding: 1.25rem; background: var(--tint); color: var(--ink); font-size: .875rem; line-height: 1.35; }
+  .ui { box-sizing: border-box; width: min(100%, 17rem); padding: .85rem 1rem; border-radius: 8px; background: #fff; box-shadow: 0 1rem 2rem -1.25rem rgba(18, 22, 47, .35); }
+  .ui > p { display: flex; align-items: center; justify-content: space-between; gap: .6rem; margin: 0; padding: .5rem 0; }
+  .ui > p + p { border-top: 1px solid var(--line); }
+  .ui > p:last-child:not(.ui-btn) { padding-bottom: 0; }
+  .ui > .ui-head { padding-top: 0; font-weight: 500; }
+  .ui b { font-weight: 500; white-space: nowrap; }
+  small { display: block; font-size: .75rem; color: var(--soft); }
+  .tag { padding: .15rem .5rem; border-radius: .3rem; background: var(--lavender); font-size: .75rem; }
+  .amber { background: var(--amber) !important; }
+  .bar { display: block; height: .5rem; border-radius: 9px; background: var(--lavender-200); }
+  .dot { flex: none; width: 1.25rem; height: 1.25rem; border-radius: 50%; background: var(--lavender-200); }
+  .ui > .ui-field { justify-content: flex-start; margin-bottom: .35rem; padding: .5rem .7rem; border: 1px solid var(--line); border-radius: 8px; color: var(--soft); }
+  .ui > .ui-field + p { border: 0; }
+  .ui > .ui-link { justify-content: flex-start; color: var(--violet); font-weight: 500; }
+  .pic-hmos p:not(.ui-field, .ui-link) { justify-content: flex-start; }
+  .pic-hmos .on :global(.icon) { margin-left: auto; color: var(--violet); }
+  .pic-hmos .on .dot { background: var(--violet); }
+
+  .week { display: grid; grid-template-columns: repeat(5, 1fr); gap: .35rem; text-align: center; font-weight: 500; }
+  .week span { padding: .4rem 0; border-radius: 6px; background: var(--lavender-100); }
+  .week small { font-weight: 400; }
+  .week .off { background: var(--amber); }
+  .week .off small { color: var(--ink); }
+  .ui > .closed { padding-top: .75rem; }
+
+  .split { display: flex; gap: 3px; margin-bottom: .35rem; }
+  .split i { height: .6rem; border-radius: 3px; }
+  .split i:nth-child(1), .k1 { background: var(--night); }
+  .split i:nth-child(2), .k2 { background: var(--violet); }
+  .split i:nth-child(3), .k3 { background: #b7a7f6; }
+  .key { display: inline-block; width: .6rem; height: .6rem; margin-right: .5rem; border-radius: 3px; }
+
+  .devices { position: relative; width: min(100%, 17rem); padding: 0 1.5rem 1rem 0; box-sizing: border-box; }
+  .win { width: 100%; padding-bottom: 1rem; }
+  .block { display: block; height: 1.9rem; margin-top: .5rem; border-radius: 6px; background: var(--lavender-100); }
+  .win .bar { margin-top: .7rem; }
+  .win > .ui-field { gap: .4rem; padding-inline: .55rem; font-size: .8125rem; }
+  .phone { position: absolute; right: 0; bottom: 0; width: 5rem; padding: .85rem .6rem; border: 3px solid var(--night); border-radius: .9rem; }
+  .phone .block { height: 1.35rem; margin-top: .4rem; }
+
+  .pic-quote .bar { margin-block: .55rem; }
+  .ui > .ui-foot { margin-top: .9rem; border-top: 1px solid var(--line); padding-top: .75rem; color: var(--ink); }
+  .ui-foot :global(.icon) { flex: none; color: var(--violet); }
+  .ui > .ui-btn { justify-content: center; margin-top: .5rem; padding: .6rem; border: 0; border-radius: 99px; background: var(--violet); color: #fff; font-weight: 500; }
+
+  .pic-guide-recall { --tint: var(--violet); }
+  .talk { width: min(100%, 24rem); }
+  .talk .ui { width: 86%; }
+  .bubble { box-sizing: border-box; width: 78%; margin: .75rem 0 0 auto; padding: .8rem 1rem; border-radius: 1rem 1rem .25rem 1rem; background: var(--lavender); }
+  .pic-guide-money { --tint: var(--night); }
+  .pic-guide-money p { justify-content: flex-start; }
+  .pic-guide-money p :global(.icon) { color: var(--violet); }
+  .ring { box-sizing: border-box; width: 1rem; height: 1rem; border: 1.5px solid var(--slate); border-radius: 50%; }
+  .sheet { display: grid; grid-template-columns: 1fr 1fr; width: min(100%, 17rem); overflow: hidden; border-radius: 8px; background: #fff; box-shadow: 0 1rem 2rem -1.25rem rgba(18, 22, 47, .35); }
+  .sheet > * { padding: .5rem .7rem; white-space: nowrap; }
+  .sheet > :nth-child(even) { border-left: 1px solid var(--line); }
+  .sheet > :nth-child(n + 3) { border-top: 1px solid var(--line); }
+  .sheet b { background: var(--lavender-100); font-weight: 500; }
+</style>

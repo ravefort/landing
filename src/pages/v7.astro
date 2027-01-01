@@ -5,9 +5,11 @@
 import MegaNav from "../components/MegaNav.astro";
 import AppScreen from "../components/AppScreen.astro";
 import Icon from "../components/Icon.astro";
+import MiniPic from "../components/MiniPic.astro";
 import Logo from "../components/Logo.astro";
 import AnalyticsConsent from "../components/AnalyticsConsent.astro";
 import "../styles/journey.css";
+import type { MarkdownInstance } from "astro";
 
 const DEMO_URL = "/demo/";
 const LOGIN_URL = "https://app.ravefort.com/login";
@@ -63,12 +65,18 @@ const control = [
   { title: "When someone leaves", body: "Suspend their access the same day. Your patients and their history stay with the clinic." },
 ];
 const local = [
-  { title: "HMOs you already work with", body: "The 93 on the NHIA’s list are already there. If one of yours is missing, you can add it." },
-  { title: "Your bank accounts", body: "Add the accounts your clinic uses. You’ll see which one each transfer or card payment went to." },
-  { title: "Public holidays", body: "They’re already in the calendar, so patients can’t book a day you’re closed, like 1 October." },
-  { title: "Cash, POS and transfer", body: "Patients can mix them on one bill, and all your prices are in naira." },
-  { title: "Payment plans", body: "For something like braces, you agree the amounts and dates at checkout. The Bills page shows what’s left to pay and what’s overdue." },
-  { title: "Nothing to install", body: "Open it in the browser on your computer or phone. It works on mobile data too." },
+  { pic: "hmos", title: "HMOs you already work with", body: "The 93 on the NHIA’s list are already there. If one of yours is missing, you can add it." },
+  { pic: "banks", title: "Your bank accounts", body: "Add the accounts your clinic uses. You’ll see which one each transfer or card payment went to." },
+  { pic: "holidays", title: "Public holidays", body: "They’re already in the calendar, so patients can’t book a day you’re closed, like 1 October." },
+  { pic: "split", title: "Cash, POS and transfer", body: "Patients can mix them on one bill, and all your prices are in naira." },
+  { pic: "plan", title: "Payment plans", body: "For something like braces, you agree the amounts and dates at checkout. The Bills page shows what’s left to pay and what’s overdue." },
+  { pic: "browser", title: "Nothing to install", body: "Open it in the browser on your computer or phone. It works on mobile data too." },
+];
+const records = [
+  { pic: "invite", title: "Only people you invite can get in", body: "Your records are kept separate from every other clinic’s." },
+  { pic: "import", title: "You check every row before it’s saved", body: "If two patients look like the same person, you decide." },
+  { pic: "quote", title: "You get the price in writing", body: "We’ll talk it through on your demo and agree it before you start." },
+  { pic: "export", title: "You can stop at any time", body: "Download your whole clinic as one file and take it with you." },
 ];
 const roles = [
   { id: "owners", name: "Clinic owners", body: "You see everything, from today’s visits to who came back. You also decide what everyone else can see.", img: "/photos/clinic-payments-1280.webp", pos: "57% center", alt: "A clinic owner checking a payment slip beside a card machine" },
@@ -81,6 +89,14 @@ const start = [
   { id: "import", title: "Bring your patients in", body: "Upload their names and contacts from Excel. You’ll look over every row before anything is saved." },
   { id: "rules", title: "Choose your return visits", body: "Pick the treatments that need one, and how many months to wait. Your call list fills up as you finish visits." },
 ];
+// The blog posts, first one featured. Covers are drawn, so no photo appears on the page twice.
+type Post = MarkdownInstance<{ title: string; slug: string; category: string; meta_description: string }>;
+const COVERS: Record<string, string> = { recall: "guide-recall", excel: "guide-excel", leakage: "guide-money" };
+const guides = Object.values(import.meta.glob<Post>("../guides/*.md", { eager: true })).map(({ frontmatter: f, rawContent }) => ({
+  title: f.title, href: f.slug, category: f.category, body: f.meta_description,
+  time: Math.ceil(rawContent().split(/\s+/).length / 220), // the same sum as the blog page
+  pic: COVERS[Object.keys(COVERS).find((k) => f.slug.includes(k))!],
+}));
 const faq = [
   { q: "Who is Ravefort for?", a: "Private clinics in Nigeria that want their patients to come back. We’re starting with dental. If you run several branches, it can’t show them together yet." },
   { q: "Does it send WhatsApp messages by itself?", a: "No, your staff still press send. Ravefort opens WhatsApp with the message already written. Emails do go out by themselves, once you turn them on." },
@@ -222,65 +238,78 @@ const faq = [
         </div>
       </section>
 
-      <section class="local" id="nigeria" aria-labelledby="local-h">
+      <section class="tiles-sec" id="nigeria" aria-labelledby="local-h">
         <div class="wrap">
-          <div class="head" data-reveal><h2 id="local-h">Made for how clinics work here</h2><p>A lot of clinic software was made for other countries, so you end up working around it. Ravefort comes with Nigerian HMOs, banks and public holidays already in it.</p></div>
-          <ul>{local.map((l, i) => <li data-reveal style={`--i:${i % 3}`}><h3>{l.title}</h3><p>{l.body}</p></li>)}</ul>
+          <div class="top" data-reveal><p class="tag">Built for Nigeria</p><h2 id="local-h">Made for how clinics work here</h2><p>A lot of clinic software was made for other countries, so you end up working around it. Ravefort comes with Nigerian HMOs, banks and public holidays already in it.</p></div>
+          <div class="picker" data-reveal>
+            <div class="picker-list" role="tablist" aria-label="What’s already in Ravefort">{local.map((l, i) => <button type="button" role="tab" id={`tab-${l.pic}`} aria-controls={`panel-${l.pic}`} aria-selected={i === 0 ? "true" : "false"} tabindex={i === 0 ? 0 : -1}>{l.title}</button>)}</div>
+            <div class="picker-panels">{local.map((l, i) => <div class:list={["panel", { on: i === 0 }]} role="tabpanel" id={`panel-${l.pic}`} aria-labelledby={`tab-${l.pic}`}><div><h3>{l.title}</h3><p>{l.body}</p></div><MiniPic name={l.pic} /></div>)}</div>
+          </div>
         </div>
       </section>
 
-      <section class="team" id="team" aria-labelledby="team-h">
+      <section class="tiles-sec team" id="team" aria-labelledby="team-h">
         <div class="wrap">
-          <div class="head" data-reveal><h2 id="team-h">Your staff only see what they need</h2><p>Give each person a role when you invite them, or make your own. You can change what a role shows at any time.</p></div>
+          <div class="top" data-reveal><p class="tag">Who it’s for</p><h2 id="team-h">Your staff only see what they need</h2><p>Give each person a role when you invite them, or make your own. You can change what a role shows at any time.</p></div>
+          <ul class="deck">{roles.map((r, i) => <li id={r.id} data-reveal style={`--i:${i}`}><img src={r.img} loading="lazy" alt={r.alt} style={`object-position:${r.pos}`} /><div class="tile"><h3>{r.name}</h3><p>{r.body}</p></div></li>)}</ul>
         </div>
-        <ul class="slide">
-          {roles.map((r, i) => <li id={r.id} data-reveal style={`--i:${i}`}><img src={r.img} loading="lazy" alt={r.alt} style={`object-position:${r.pos}`} /><div><h3>{r.name}</h3><p>{r.body}</p></div></li>)}
-        </ul>
       </section>
 
-      <section class="safe" id="records" aria-labelledby="safe-h">
-        <div class="wrap"><div class="head" data-reveal><h2 id="safe-h">Your records belong to your clinic</h2></div></div>
-        <ul class="slide">
-          <li class="c1" data-reveal style="--i:0"><h3>Only people you invite can get in</h3><p>Your records are kept separate from every other clinic’s.</p></li>
-          <li class="c2" data-reveal style="--i:1">
-            <div class="import" aria-hidden="true"><p>patients.xlsx</p>{[["Ngozi Adeyemi", "Ready"], ["Tunde Bakare", "Ready"], ["Kola Bello", "Check"]].map(([n, s]) => <p><span>{n}</span><b data-s={s}>{s}</b></p>)}</div>
-            <h3>You check every row before it’s saved</h3>
-          </li>
-          <li class="c3" data-reveal style="--i:2"><h3>You get the price in writing</h3><p>We’ll talk it through on your demo and agree it before you start.</p></li>
-          <li class="c4" data-reveal style="--i:3"><h3>You can stop at any time</h3><p>Download your whole clinic as one file and take it with you.</p></li>
-        </ul>
-        <p class="safe-more"><a class="j-btn j-btn-line" href="/privacy/">Read our privacy policy</a></p>
+      <section class="tiles-sec safe" id="records" aria-labelledby="safe-h">
+        <div class="wrap">
+          <div class="top" data-reveal><p class="tag">Your data</p><h2 id="safe-h">Your records belong to your clinic</h2></div>
+          <ul class="deck">{records.map((r, i) => <li class="tile" data-reveal style={`--i:${i}`}><div><h3>{r.title}</h3><p>{r.body}</p></div><MiniPic name={r.pic} /></li>)}</ul>
+          <p class="safe-more"><a class="j-btn j-btn-line" href="/privacy/">Read our privacy policy</a></p>
+        </div>
       </section>
 
-      <section class="start" id="start" aria-labelledby="start-h">
-        <h2 id="start-h" data-reveal>Start with the patient list you already have</h2>
-        <ol>{start.map((s, i) => <li data-reveal style={`--i:${i}`}><AppScreen id={s.id} /><h3>{i + 1}. {s.title}</h3><p>{s.body}</p></li>)}</ol>
+      <section class="tiles-sec start" id="start" aria-labelledby="start-h">
+        <div class="wrap">
+          <div class="top" data-reveal><p class="tag">Getting started</p><h2 id="start-h">Start with the patient list you already have</h2></div>
+          <ol class="deck">{start.map((s, i) => <li class="tile" data-reveal style={`--i:${i}`}><div><b>{i + 1}</b><h3>{s.title}</h3><p>{s.body}</p></div><AppScreen id={s.id} /></li>)}</ol>
+        </div>
+      </section>
+
+      <section class="tiles-sec guides" id="guides" aria-labelledby="guides-h">
+        <div class="wrap">
+          <div class="top" data-reveal><p class="tag">Free guides</p><h2 id="guides-h">From the Ravefort blog</h2><p>How to call patients back, move off Excel and check the day’s money.</p></div>
+          <ul>{guides.map((g, i) => (
+            <li data-reveal style={`--i:${i}`}><a href={g.href}>
+              <MiniPic name={g.pic} />
+              <div class="tile"><p class="guide-meta">{g.category} · {g.time} min read</p><h3>{g.title}</h3>{i === 0 && <p>{g.body}</p>}<span class="guide-more" aria-hidden="true">Read the guide <Icon name="arrowRight" /></span></div>
+            </a></li>
+          ))}</ul>
+          <p class="guides-all"><a class="j-btn j-btn-line" href="/blog/">See all guides</a></p>
+        </div>
       </section>
 
       <section class="faq" id="questions" aria-labelledby="faq-h">
         <div class="wrap faq-grid">
-          <h2 id="faq-h" data-reveal>Questions you might have</h2>
+          <div class="top" data-reveal><p class="tag">Good to know</p><h2 id="faq-h">Questions you might have</h2></div>
           <div>{faq.map((f, i) => <details open={i === 0}><summary>{f.q}<Icon name="plus" /></summary><p>{f.a}</p></details>)}</div>
         </div>
       </section>
-
-      <section class="close" aria-labelledby="close-h">
-        <h2 id="close-h">Let’s show you how it would work at your clinic</h2>
-        <p>The demo is free. We’ll take one patient from booking to return visit, answer whatever you want to ask, and go through the price.</p>
-        <a class="j-btn j-btn-main" href={DEMO_URL}>Book a free demo</a>
-      </section>
     </main>
 
-    <footer class="foot">
-      <div class="wrap foot-grid">
-        <nav aria-labelledby="f1"><h2 id="f1">What it does</h2><ul>{steps.map((s) => <li><a href={`#${s.id}`}>{s.tab}</a></li>)}</ul></nav>
-        <nav aria-labelledby="f2"><h2 id="f2">Who it’s for</h2><ul>{roles.map((r) => <li><a href={`#${r.id}`}>{r.name}</a></li>)}</ul></nav>
-        <nav aria-labelledby="f3"><h2 id="f3">Ravefort</h2><ul><li><a href={DEMO_URL}>Book a demo</a></li><li><a href="/blog/">Guides</a></li><li><a href={LOGIN_URL}>Log in</a></li><li><a href="mailto:hello@ravefort.com">Email us</a></li></ul></nav>
-        <nav aria-labelledby="f4"><h2 id="f4">Legal</h2><ul><li><a href="/privacy/">Privacy policy</a></li><li><a href="/terms/">Terms</a></li><li><a href="#" data-cookie-settings>Cookie settings</a></li></ul></nav>
-        <div><a href="#top" aria-label="Ravefort home"><Logo class="foot-logo" /></a><p>Built for clinics in Nigeria, starting with dental.</p></div>
-      </div>
-      <p class="wrap foot-base">© 2026 Ravefort Ltd. All rights reserved.</p>
-    </footer>
+    <div class="finale">
+      <section class="close" aria-labelledby="close-h">
+        <div class="tile"><h2 id="close-h">Let’s show you how it would work at your clinic</h2><p>The demo is free. We’ll take one patient from booking to return visit, answer whatever you want to ask, and go through the price.</p></div>
+        <a class="demo-bar" href={DEMO_URL}>Book a free demo <Icon name="arrowRight" size={24} /></a>
+      </section>
+
+      <footer class="foot">
+        <a class="foot-mark" href="#top" aria-label="Ravefort home"><Logo class="foot-logo" /></a>
+        <div class="tile">
+          <div class="foot-grid">
+            <nav aria-labelledby="f1"><h2 id="f1">What it does</h2><ul>{steps.map((s) => <li><a href={`#${s.id}`}>{s.tab}</a></li>)}</ul></nav>
+            <nav aria-labelledby="f2"><h2 id="f2">Who it’s for</h2><ul>{roles.map((r) => <li><a href={`#${r.id}`}>{r.name}</a></li>)}</ul></nav>
+            <nav aria-labelledby="f3"><h2 id="f3">Ravefort</h2><ul><li><a href={DEMO_URL}>Book a demo</a></li><li><a href="/blog/">Guides</a></li><li><a href={LOGIN_URL}>Log in</a></li><li><a href="mailto:hello@ravefort.com">Email us</a></li></ul></nav>
+            <nav aria-labelledby="f4"><h2 id="f4">Legal</h2><ul><li><a href="/privacy/">Privacy policy</a></li><li><a href="/terms/">Terms</a></li><li><a href="#" data-cookie-settings>Cookie settings</a></li></ul></nav>
+          </div>
+          <p class="foot-base">Built for clinics in Nigeria, starting with dental.<br />© 2026 Ravefort Ltd. All rights reserved.</p>
+        </div>
+      </footer>
+    </div>
 
     <AnalyticsConsent clarityId={CLARITY_ID} gaId={GA_ID} privacyUrl="/privacy/" termsUrl="/terms/" compact />
 
@@ -299,19 +328,34 @@ const faq = [
         for (const e of entries) {
           const el = e.target as HTMLElement;
           if (!e.isIntersecting || el.classList.contains("in")) continue;
-          const slide = el.closest(".slide"); // cards still off to the side come in with the first one
-          const blocks = slide ? [...slide.querySelectorAll<HTMLElement>("[data-reveal]")] : [el];
-          for (const b of blocks) {
-            const top = Math.round(b.getBoundingClientRect().top);
-            at = top === row ? at + 1 : 0;
-            row = top;
-            b.style.setProperty("--wait", `${Math.min(at, 3) * 60}ms`);
-            b.classList.add("in");
-            io.unobserve(b);
-          }
+          const top = Math.round(el.getBoundingClientRect().top);
+          at = top === row ? at + 1 : 0;
+          row = top;
+          el.style.setProperty("--wait", `${Math.min(at, 3) * 60}ms`);
+          el.classList.add("in");
+          io.unobserve(el);
         }
       }, { rootMargin: "99999px 0px 10% 0px" });
       document.querySelectorAll("[data-reveal]").forEach((el) => io.observe(el));
+
+      // The list of what's built in: pick one, by click or arrow key, and its panel shows.
+      const tabs = [...document.querySelectorAll<HTMLElement>(".picker [role=tab]")];
+      const pick = (tab: HTMLElement) => tabs.forEach((other) => {
+        other.setAttribute("aria-selected", String(other === tab));
+        other.tabIndex = other === tab ? 0 : -1;
+        document.getElementById(other.getAttribute("aria-controls")!)!.classList.toggle("on", other === tab);
+      });
+      tabs.forEach((tab, i) => {
+        tab.addEventListener("click", () => pick(tab));
+        tab.addEventListener("keydown", (e) => {
+          const to = { ArrowDown: i + 1, ArrowRight: i + 1, ArrowUp: i - 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[e.key];
+          if (to === undefined) return;
+          e.preventDefault();
+          const next = tabs[(to + tabs.length) % tabs.length];
+          pick(next);
+          next.focus();
+        });
+      });
 
       // A stuck card can sit under a later one. Tabbing back to it brings it out again.
       document.querySelectorAll<HTMLElement>(".card").forEach((card) => card.addEventListener("focusin", (e) => {
@@ -327,7 +371,7 @@ const faq = [
   /* Brand guidelines v2: Inter at Medium for small headings and buttons. The large serif headlines are Sesan's choice. */
   :global(html:root) { --font-display: var(--font-sans); }
   :global(body :is(h1, h2, h3)), :global(body .j-btn) { font-weight: 500; }
-  .helpers h3, .local h3, .team h3, .start h3, .control dt, .facts strong, .faq summary { letter-spacing: -.015em; }
+  .helpers h3, .team h3, .control dt, .facts strong, .faq summary { letter-spacing: -.015em; }
   .skip { position: absolute; left: -999rem; top: .5rem; z-index: 40; padding: .75rem 1rem; background: #fff; }
   .skip:focus { left: .5rem; }
   .wrap { max-width: 84rem; margin: 0 auto; padding-inline: var(--gutter); box-sizing: border-box; }
@@ -395,7 +439,7 @@ const faq = [
   .loop-pause[data-stopped] :global(.i-play) { display: block; }
   .helpers { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2.5rem; margin-top: 2.5rem; }
   .helpers h3 { margin: .75rem 0 .2rem; font-size: 1.375rem; line-height: 1.25; }
-  .helpers p, .local li p, .control dd, .start li p, .facts p, .faq details p { font-size: 1.0625rem; color: var(--soft); }
+  .helpers p, .control dd, .facts p, .faq details p { font-size: 1.0625rem; color: var(--soft); }
 
   /* The five steps as cards: each sticks under the header and the next slides over it. */
   .cards { --r: 3rem; overflow: clip; border-radius: var(--r); }
@@ -424,48 +468,96 @@ const faq = [
   .tiles :global(.icon + .icon) { margin-left: -.6rem; }
   @media (min-width: 960px) and (min-height: 700px) { .card { position: sticky; top: calc(var(--bar) + .5rem); } }
 
-  .control, .local, .faq { padding-block: 5rem; }
+  .control, .faq { padding-block: 5rem; }
   .control-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 3.5rem; align-items: center; }
   .control dl > div { padding: 1.35rem 0; }
   .control dl > div + div { border-top: 1px solid var(--line); }
   .control dt { font: 500 1.375rem/1.25 var(--font-display); }
   .control dd { margin-top: .4rem; }
-  .local { background: var(--light-cool); }
-  .local ul { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.75rem 3rem; }
-  .local li { padding-top: 1.25rem; border-top: 2px solid var(--violet); }
-  .local h3 { font-size: 1.375rem; line-height: 1.25; }
-  .local li p { margin-top: .4rem; }
 
-  /* Rows that fit on wide screens and swipe on small ones. */
-  .slide { display: grid; grid-template-columns: repeat(4, minmax(16.5rem, 1fr)); gap: 1.25rem; max-width: 84rem; margin: 0 auto; padding: 0 var(--gutter); box-sizing: border-box; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter); scrollbar-width: none; }
-  .slide > li { position: relative; height: 27rem; box-sizing: border-box; overflow: hidden; border-radius: 1rem; scroll-snap-align: start; }
-  .team img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 600ms var(--ease-out); }
-  .team li > div { position: absolute; inset: auto 0 0; padding: 5rem 1.35rem 1.35rem; background: linear-gradient(to top, rgba(18, 22, 47, .9), rgba(18, 22, 47, .74) 62%, transparent); color: #fff; }
-  .team h3 { font-size: 1.375rem; line-height: 1.25; }
-  .team li p { font-size: .9375rem; margin-top: .2rem; }
-  @media (hover: hover) and (pointer: fine) { .team li:hover img { transform: scale(1.04); } }
+  /* From here down the page stays white and the colour sits in tiles, one violet in four strengths. */
+  .tiles-sec { padding-block: 5rem; }
+  .tiles-sec + .tiles-sec { padding-top: 2.5rem; }
+  .top { max-width: 46rem; margin-bottom: 2.5rem; }
+  .tag { width: max-content; margin-bottom: 1rem; padding: .3rem .65rem; border-radius: .375rem; background: var(--lavender); font: 500 .875rem/1.4 var(--font-sans); }
+  .top h2 + p { max-width: 38rem; margin-top: 1rem; font-size: 1.125rem; color: var(--soft); }
+  .tile { box-sizing: border-box; border-radius: 1rem; background: var(--tone, var(--lavender-100)); }
+  .deck { display: grid; grid-template-columns: repeat(4, 1fr); gap: .75rem; }
+  .deck > li:nth-child(2) { --tone: #ebe7fd; }
+  .deck > li:nth-child(3) { --tone: var(--lavender); }
+  .deck > li:nth-child(4) { --tone: #d5cdfb; }
+  .deck h3 { font-size: 1.25rem; line-height: 1.25; }
+  .deck h3 + p { margin-top: .5rem; }
 
-  .safe .slide > li { display: flex; flex-direction: column; justify-content: space-between; padding: 1.75rem 1.5rem; }
-  .safe h3 { font: 400 2.25rem/1.08 "Newsreader", Georgia, serif; letter-spacing: -.015em; }
-  .c1 { background: var(--black); color: #fff; }
-  .c2 { background: var(--violet); color: #fff; }
-  .c3 { background: var(--light-cool); }
-  .c4 { background: var(--lavender); }
-  .import { padding: .9rem 1rem .4rem; border-radius: .625rem; background: #fff; font-size: .875rem; color: var(--ink); }
-  .import p { display: flex; justify-content: space-between; align-items: center; padding: .5rem 0; }
-  .import p:first-child { font-weight: 500; padding-top: 0; }
-  .import p + p { border-top: 1px solid var(--line); }
-  .import b { padding: .1rem .5rem; border-radius: .3rem; background: var(--lavender); font-size: .75rem; font-weight: 500; }
-  .import b[data-s="Check"] { background: var(--amber); }
-  .safe-more { margin-top: 2.5rem; text-align: center; }
+  .picker { display: grid; grid-template-columns: 15rem minmax(0, 1fr); gap: 1.5rem; }
+  .picker-list { display: flex; flex-direction: column; align-items: flex-start; gap: .25rem; }
+  .picker-list button { position: relative; min-height: 2.75rem; padding: 0 0 0 1.1rem; border: 0; background: none; color: var(--soft); font: 500 1rem/1.3 var(--font-sans); text-align: left; cursor: pointer; }
+  .picker-list button:hover, .picker-list [aria-selected="true"] { color: var(--ink); }
+  .picker-list button::before { content: ""; position: absolute; left: 0; top: calc(50% - .25rem); width: .5rem; height: .5rem; border-radius: 50%; background: var(--violet); transform: scale(.5); opacity: 0; transition: transform 200ms var(--ease-out), opacity 200ms var(--ease-out); }
+  .picker-list [aria-selected="true"]::before { transform: none; opacity: 1; }
+  :global(html:not(.js)) .picker-list { display: none; }
+  .picker-panels { display: grid; gap: .75rem; }
+  .panel { display: grid; grid-template-columns: 1fr 1.15fr; align-items: center; gap: 1rem; box-sizing: border-box; min-height: 27rem; padding: 3rem; border-radius: 1rem; background: var(--lavender); }
+  .panel h3 { font: 400 2.25rem/1.1 "Newsreader", Georgia, serif; letter-spacing: -.018em; }
+  .panel h3 + p { max-width: 24rem; margin-top: 1rem; font-size: 1.125rem; }
+  .panel :global(.pic) { --tint: transparent; padding: 0; }
+  :global(.js) .panel { grid-area: 1 / 1; visibility: hidden; opacity: 0; transition: opacity 200ms var(--ease-out); }
+  :global(.js) .panel.on { visibility: visible; opacity: 1; }
+  @media (min-width: 1100px) { .panel :global(.pic) { zoom: 1.35; } }
 
-  .start { padding: 3rem var(--gutter) 5rem; text-align: center; }
-  .start ol { max-width: 84rem; margin: 3rem auto 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
-  .start :global(.screen) { --gap: 1rem; }
-  .start h3 { margin: 1.25rem 0 .3rem; font-size: 1.375rem; line-height: 1.25; }
-  .start li p { max-width: 22rem; margin: 0 auto; text-wrap: balance; }
+  .team li { display: flex; flex-direction: column; gap: .75rem; }
+  .team img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 1rem; }
+  .team .tile { flex: 1; padding: 1.5rem; }
 
-  .faq { padding-top: 2rem; }
+  .safe .tile, .start .tile { display: flex; flex-direction: column; justify-content: space-between; }
+  .safe .tile > div:first-child { padding: 1.75rem 1.5rem .5rem; }
+  .safe .tile :global(.pic) { --tint: transparent; align-items: end; min-height: 15rem; padding: 1.25rem 1.5rem 1.5rem; }
+  .safe h3 { font: 400 1.75rem/1.12 "Newsreader", Georgia, serif; letter-spacing: -.015em; }
+  .safe-more, .guides-all { margin-top: 1.75rem; }
+
+  .start .deck { grid-template-columns: repeat(3, 1fr); }
+  .start .tile > div:first-child { padding: 1.75rem 1.5rem .25rem; }
+  .start b { display: block; margin-bottom: 1.25rem; font: 400 2.5rem/1 "Newsreader", Georgia, serif; color: var(--violet); }
+  .start .tile :global(.screen) { --gap: 1.5rem; background: none; }
+  .start :global(.film-ground) { background: none !important; } /* the tile behind is the colour here */
+
+  .guides ul { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; }
+  .guides li:first-child { grid-column: span 2; }
+  .guides li a { display: grid; grid-template-columns: 15rem 1fr; gap: .75rem; height: 100%; }
+  .guides li:first-child a { grid-template-columns: 1.5fr 1fr; }
+  .guides li :global(.pic) { border-radius: 1rem; }
+  .guides li:first-child :global(.pic) { min-height: 25rem; }
+  .guides .tile { display: flex; flex-direction: column; align-items: flex-start; padding: 1.5rem; }
+  .guides li:first-child .tile { --tone: var(--lavender); padding: 2.25rem; }
+  .guide-meta { font-size: .875rem; }
+  .guides h3 { margin-top: .6rem; font-size: 1.25rem; line-height: 1.3; }
+  .guides li:first-child h3 { font: 400 2.25rem/1.12 "Newsreader", Georgia, serif; letter-spacing: -.018em; }
+  .guides h3 + p { margin-top: 1rem; }
+  .guide-more { display: inline-flex; align-items: center; gap: .5rem; margin-top: auto; padding-top: 1.25rem; font-weight: 500; }
+  .guide-more :global(.icon), .demo-bar :global(.icon) { transition: transform 200ms var(--ease-out); }
+  @media (hover: hover) and (pointer: fine) { .guides a:hover .guide-more :global(.icon), .demo-bar:hover :global(.icon) { transform: translateX(.25rem); } }
+
+  .finale { display: grid; grid-template-columns: 1.35fr 1fr; gap: .75rem; max-width: 84rem; margin: 0 auto; padding: 0 var(--gutter) var(--gutter); box-sizing: border-box; }
+  .close, .foot { display: flex; flex-direction: column; gap: .75rem; }
+  .close .tile { --tone: var(--lavender); flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 3rem; padding: 2.5rem; }
+  .close h2 { max-width: 12em; font-size: clamp(2.5rem, 1.2rem + 3.8vw, 4.5rem); line-height: 1.04; }
+  .close p { max-width: 30rem; font-size: 1.125rem; }
+  .demo-bar { display: flex; align-items: center; justify-content: space-between; padding: 1.75rem 2.5rem; border-radius: 1rem; background: var(--violet); color: #fff; font: 500 1.375rem/1.3 var(--font-sans); transition: background-color 150ms ease-out; }
+  .demo-bar:hover { background: var(--night); }
+  .foot-mark { display: grid; place-items: center; min-height: 10rem; border-radius: 1rem; background: var(--night); color: #fff; }
+  .foot :global(.foot-logo) { display: block; width: auto; height: 2.5rem; }
+  .foot .tile { flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 2.5rem; padding: 2rem; font-size: .9375rem; }
+  .foot-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.75rem 1.5rem; }
+  .foot h2 { margin-bottom: .35rem; font: 400 .875rem/1.5 var(--font-sans); letter-spacing: 0; color: var(--soft); }
+  .foot li a { display: inline-block; padding: .3rem 0; }
+  .foot li a:hover { text-decoration: underline; text-underline-offset: .2em; }
+  .foot-base { font-size: .875rem; color: var(--soft); }
+
+
+
+
+
+  .faq { padding-top: 5rem; }
   .faq-grid { display: grid; grid-template-columns: 1fr 1.7fr; gap: 4rem; }
   .faq details { border-top: 1px solid var(--line); }
   .faq details:last-child { border-bottom: 1px solid var(--line); }
@@ -475,21 +567,8 @@ const faq = [
   .faq details[open] summary :global(.icon) { transform: rotate(45deg); }
   .faq details p { max-width: 40rem; padding: 0 2.5rem 1.35rem 0; }
 
-  .close { margin: 0 .5rem .5rem; padding: 5.5rem var(--gutter); border-radius: 1rem; background: var(--violet); color: #fff; text-align: center; }
-  .close .j-btn { background: #fff; color: var(--ink); }
-  .close .j-btn:hover { background: var(--lavender); }
-  .close :focus-visible, .loop-pause:focus-visible { outline-color: #fff; }
-  .close p { max-width: 36rem; margin: 1rem auto 2rem; font-size: 1.125rem; text-wrap: balance; }
+  .loop-pause:focus-visible { outline-color: #fff; }
 
-  .foot { padding-block: 4.5rem 2rem; background: var(--black); color: #fff; font-size: .9375rem; }
-  .foot-grid { display: grid; grid-template-columns: repeat(4, 1fr) 1.4fr; gap: 2.5rem; }
-  .foot h2 { font: 500 .9375rem/1.5 var(--font-sans); letter-spacing: 0; margin-bottom: .75rem; }
-  .foot li a { display: inline-block; padding: .35rem 0; color: var(--lavender-200); }
-  .foot li a:hover { color: #fff; text-decoration: underline; text-underline-offset: .2em; }
-  .foot :global(.foot-logo) { height: 1.6rem; width: auto; display: block; }
-  .foot-grid > div p { margin-top: 1rem; color: var(--lavender-200); }
-  .foot-base { margin-top: 4rem; font-size: .875rem; color: var(--lavender-200); }
-  .foot :focus-visible { outline-color: var(--lilac); }
 
   @media (max-width: 959px) {
     .cards { --r: 1.75rem; margin-inline: calc(.6rem - var(--gutter)); }
@@ -498,38 +577,73 @@ const faq = [
     .card > :global(.screen) { margin: 0 1.25rem 1.25rem; border-radius: 1rem; }
     .note-row { margin-block: 0; }
     .one-grid, .control-grid, .faq-grid { grid-template-columns: minmax(0, 1fr); gap: 2.25rem; }
-    .helpers, .local ul { grid-template-columns: 1fr 1fr; }
-    .foot-grid { grid-template-columns: 1fr 1fr; }
+    .helpers { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 1099px) {
+    .team .deck, .safe .deck { grid-template-columns: 1fr 1fr; }
+    .picker { grid-template-columns: minmax(0, 1fr); }
+    .picker-list { flex-flow: row wrap; gap: .5rem; }
+    .picker-list button { padding: 0 1rem; border-radius: 999px; background: var(--lavender-100); color: var(--ink); font-size: .9375rem; }
+    .picker-list button::before { content: none; }
+    .picker-list [aria-selected="true"], .picker-list [aria-selected="true"]:hover { background: var(--violet); color: #fff; }
+    .panel { min-height: 22rem; padding: 2rem; }
+    .guides li:not(:first-child) a { grid-template-columns: minmax(0, 1fr); grid-template-rows: 15rem 1fr; }
   }
   @media (max-width: 700px) {
     /* Phone type: 30px sections, 24px steps, 20px small headings, 16 and 15px text. */
     h2 { font-size: 1.875rem; }
-    .safe h3 { font-size: 1.5rem; }
-    .helpers h3, .local h3, .control dt, .start h3, .facts strong { font-size: 1.25rem; }
+    .helpers h3, .control dt, .facts strong { font-size: 1.25rem; }
     .faq summary { font-size: 1.125rem; }
-    .hero-text p, .head p, .lead, .card-body, .close p { font-size: 1rem; }
-    .helpers p, .local li p, .control dd, .start li p, .facts p, .faq details p, .ticks, .note-row { font-size: .9375rem; line-height: 1.55; }
-    .local ul { gap: 1.75rem; }
+    .hero-text p, .head p, .lead, .card-body { font-size: 1rem; }
+    .helpers p, .control dd, .facts p, .faq details p, .ticks, .note-row { font-size: .9375rem; line-height: 1.55; }
     .note { gap: .5rem; font-size: .875rem; line-height: 1.35; }
     .note strong { display: block; }
     .note a { white-space: nowrap; }
     .hero-photo { object-position: 72% center; }
     .hero-text { padding-bottom: 3rem; padding-inline: 1rem; }
     .facts { padding-block: 3.5rem 1.5rem; }
-    .facts ul, .helpers, .start ol, .local ul { grid-template-columns: minmax(0, 1fr); }
+    .facts ul, .helpers { grid-template-columns: minmax(0, 1fr); }
     .facts li { padding: 1.75rem 0; }
     .facts li + li { border-left: 0; border-top: 1px solid var(--line); }
     .one { padding-block: 2rem; }
     .one-pic { height: 26rem; }
-    .next, .journey, .control, .local, .team, .safe, .faq { padding-block: 3.5rem; }
+    .next, .journey, .control, .faq { padding-block: 3.5rem; }
     .head { margin-bottom: 2rem; }
     .loop-film :global(.screen) { aspect-ratio: 1.08 / 1; }
     .helpers { gap: 1.75rem; }
-    .slide { grid-template-columns: repeat(4, 78vw); }
-    .slide > li { height: 24rem; }
-    .start { padding-block: 1rem 2.5rem; }
-    .close { padding-block: 4rem; }
-    .start ol { gap: 2.5rem; margin-top: 2.5rem; }
+    .tiles-sec { padding-block: 3rem; }
+    .tiles-sec + .tiles-sec { padding-top: 1rem; }
+    .top { margin-bottom: 1.75rem; }
+    .top h2 + p, .close p { font-size: 1rem; }
+    .deck, .team .deck, .safe .deck, .start .deck, .guides ul, .finale { grid-template-columns: minmax(0, 1fr); }
+    .deck p, .guides .tile p { font-size: .9375rem; line-height: 1.55; }
+    .panel { grid-template-columns: minmax(0, 1fr); align-content: space-between; gap: 1.75rem; min-height: 0; padding: 1.5rem; }
+    .panel h3, .safe h3, .guides li:first-child h3 { font-size: 1.625rem; }
+    .panel h3 + p { margin-top: .6rem; font-size: 1rem; }
+    .panel :global(.pic) { min-height: 12.5rem; }
+    .team li { display: grid; grid-template-columns: 7rem 1fr; gap: 0; overflow: hidden; border-radius: 1rem; background: var(--tone, var(--lavender-100)); }
+    .team img { height: 100%; aspect-ratio: auto; border-radius: 0; }
+    .team .tile { padding: 1.25rem; }
+    .safe .tile :global(.pic) { display: none; }
+    .safe .tile > div:first-child { padding: 1.5rem; }
+    .start .tile > div:first-child { display: grid; grid-template-columns: auto 1fr; column-gap: .9rem; align-items: baseline; padding: 1.5rem 1.25rem 0; }
+    .start .tile p { grid-column: span 2; }
+    .start b { margin: 0; font-size: 2rem; }
+    .faq .top { margin-bottom: 0; }
+    .start .tile :global(.screen) { --gap: 1rem; }
+    .guides li:first-child { grid-column: auto; }
+    .guides li a, .guides li:first-child a { grid-template: auto / minmax(0, 1fr); }
+    .guides li:first-child :global(.pic) { min-height: 0; }
+    .guides li:not(:first-child) a { grid-template: auto / minmax(0, 1fr); }
+    .guides li:not(:first-child) :global(.pic) { display: none; }
+    .guides li:first-child .tile { padding: 1.5rem; }
+    .guides li:not(:first-child) h3 { font-size: 1.125rem; }
+    .finale { padding-inline: .75rem; padding-bottom: .75rem; }
+    .close .tile { gap: 1.5rem; padding: 1.75rem 1.5rem; }
+    .close h2 { font-size: 2.25rem; }
+    .demo-bar { padding: 1.4rem 1.5rem; font-size: 1.125rem; }
+    .foot-mark { min-height: 7rem; }
+    .foot .tile { padding: 1.5rem; }
   }
   /* Reduced motion keeps the fades and drops the movement. */
   @media (prefers-reduced-motion: reduce) {
@@ -537,7 +651,6 @@ const faq = [
     .loop-pause { display: none; }
     .word, .rise { animation-name: appear; animation-delay: 0ms; }
     :global(.js) [data-reveal], :global(.js) .one-pic .record dl > div  { transform: none; transition-delay: 0ms !important; }
-    .team img, .faq summary :global(.icon) { transition: none; }
   }
   @keyframes appear { from { opacity: 0; } }
 </style>
