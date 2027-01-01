@@ -4,7 +4,7 @@
 // 2026-12-31): receipts, never invoices; staff press send on WhatsApp; finished visits build the call list.
 import MegaNav from "../components/MegaNav.astro";
 import AppScreen from "../components/AppScreen.astro";
-import Tick from "../components/Tick.astro";
+import Icon from "../components/Icon.astro";
 import Logo from "../components/Logo.astro";
 import AnalyticsConsent from "../components/AnalyticsConsent.astro";
 import "../styles/journey.css";
@@ -32,28 +32,28 @@ const flow = [
   { when: "After the call", what: "Booked again", note: "Called by Tola" },
 ];
 const helpers = [
-  { title: "Email reminders", body: "Patients can get an email when they book, before they come in, and afterwards to ask how it went. You choose which ones go out.", icon: "M3 6.5h18v12H3zM3.5 7l8.5 6.5L20.5 7" },
-  { title: "WhatsApp messages", body: "When WhatsApp opens, the message is already written. Your staff read it over and press send.", icon: "M4 20l1.3-4A8 8 0 1 1 8.3 19zM8.5 11h7M8.5 14h4" },
-  { title: "Tomorrow’s calls", body: "Your staff get a list of everyone booked for tomorrow, so they can ring round and note what each person says.", icon: "M4 5.5h16v15H4zM4 10h16M8 3v4M16 3v4M9 15l2 2 4-4" },
-  { title: "Missed visits", body: "If someone doesn’t show up, Ravefort keeps the follow-up open until they book again.", icon: "M12 4a8 8 0 1 0 8 8M12 8v4l2.5 2M15.5 4.500l4 4M19.500 4.500l-4 4" },
+  { title: "Email reminders", body: "Patients can get an email when they book, before they come in, and afterwards to ask how it went. You choose which ones go out.", icon: "envelope" },
+  { title: "WhatsApp messages", body: "When WhatsApp opens, the message is already written. Your staff read it over and press send.", icon: "comment" },
+  { title: "Tomorrow’s calls", body: "Your staff get a list of everyone booked for tomorrow, so they can ring round and note what each person says.", icon: "handset" },
+  { title: "Missed visits", body: "If someone doesn’t show up, Ravefort keeps the follow-up open until they book again.", icon: "calendarXmark" },
 ];
 // Each step is a card. `title` splits where the colour changes; `note` is the line beside the icons.
 const steps = [
   { id: "booking", tab: "Booking", title: ["They book", "a visit"], body: "Some patients message at night, when there’s nobody at the desk to reply. Put your booking link on WhatsApp and Instagram, or print the QR code, and they can pick a time you’re open.",
     note: ["Phone calls and walk-ins", "go on the same calendar. If they’ve been before, Ravefort finds them by phone number."],
-    icons: ["M6 3.500h3l1.500 4-2 1.500a11 11 0 0 0 5.500 5.500l1.500-2 4 1.500v3a2 2 0 0 1-2 2A14.500 14.500 0 0 1 4 5.500a2 2 0 0 1 2-2z", "M4 5.500h16v15H4zM4 10h16M8 3v4M16 3v4", "M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2.500v2.500H14zM17.500 17.500H20V20h-2.500z"] },
+    icons: ["handset", "calendar", "qrCode"] },
   { id: "visit", tab: "Visit", title: ["You see", "who’s in"], body: "Your team works from the same list for the day, so you don’t have to walk to reception to ask who’s arrived, who’s being seen and who’s finished.",
     note: ["At check-in,", "note whether the patient or their HMO is paying. Then add the doctor, nurse and therapist who looked after them."],
-    icons: ["M12 4a4 4 0 1 1 0 8 4 4 0 0 1 0-8zM4.500 20.500a7.500 7.500 0 0 1 15 0", "M12 4a8 8 0 1 1 0 16 8 8 0 0 1 0-16zM12 8v4.500l3 1.500", "M4 12.500l5 5L20 6.500"] },
+    icons: ["persons", "clock", "stethoscope"] },
   { id: "payment", tab: "Payment", title: ["They pay", "at the desk"], body: "For bigger treatments, send a quote by email or WhatsApp first. When they pay, card, cash, transfer and what the HMO covers all go on one bill, and they get a numbered receipt with your logo on it.",
     note: ["When they transfer,", "you see which bank account it went into, and it stays pending until it settles."],
-    icons: ["M3 6h18v12.500H3zM3 10h18M6.500 15h4", "M3 9.500L12 4l9 5.500zM5.500 10v7.500M10 10v7.500M14 10v7.500M18.500 10v7.500M3 20h18", "M6 3.500h12v17l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"] },
+    icons: ["creditCard", "fileText", "receipt"] },
   { id: "recall", tab: "Recall", title: ["You call when", "they’re due"], body: "Open the list and you’ll see who’s due back, who’s calling them and how the last call went. If they say yes, you book them in on the same screen.",
     note: ["One person takes each patient,", "so nobody is called twice. Anyone who asks you to stop calling comes off the list."],
-    icons: ["M4 6h2M9 6h11M4 12h2M9 12h11M4 18h2M9 18h11", "M6 3.500h3l1.500 4-2 1.500a11 11 0 0 0 5.500 5.500l1.500-2 4 1.500v3a2 2 0 0 1-2 2A14.500 14.500 0 0 1 4 5.500a2 2 0 0 1 2-2z", "M4 20l1.300-4A8 8 0 1 1 8.300 19zM8.500 11h7M8.500 14h4"] },
+    icons: ["arrowsRotateRight", "handset", "comment"] },
   { id: "reports", tab: "Reports", title: ["You see", "who came back"], body: "When your team says they’ve called everyone, you can check. You’ll see how many patients each person contacted, how many booked, how many came back and what those visits brought in.",
     note: ["Staff get the credit", "once the patient comes back and pays. You can set a target for the month, and print the report or save it as Excel or PDF."],
-    icons: ["M4 20h16M7 16.500v-5M12 16.500V6M17 16.500v-8", "M12 4a8 8 0 1 1 0 16 8 8 0 0 1 0-16zM12 9a3 3 0 1 1 0 6 3 3 0 0 1 0-6z", "M12 4v11M7.500 11l4.500 4.500 4.500-4.500M4 20h16"] },
+    icons: ["chartColumn", "target", "arrowDownToLine"] },
 ];
 const control = [
   { title: "What’s been paid, and what hasn’t", body: "Pick your dates and see what you billed, what came in, and what patients and HMOs still owe." },
@@ -103,12 +103,12 @@ const faq = [
     <meta name="robots" content="noindex" />
     <link rel="canonical" href="https://ravefort.com/" />
     <meta name="theme-color" content="#ffffff" />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="icon" href="/favicon-violet.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-violet-32.png" type="image/png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon-violet.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;600;700&family=Inter:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400&display=swap" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400&display=swap" />
     <!-- Content only starts hidden for its reveal when scripts can show it again. -->
     <script is:inline>document.documentElement.classList.add("js");</script>
     <noscript><style is:inline>.jn { position: relative !important; }</style></noscript>
@@ -118,7 +118,7 @@ const faq = [
     <aside class="note" id="note" aria-label="New guide">
       <p><strong>New guide</strong> Plan your six-month return visits</p>
       <a href="/blog/6-month-dental-recall-playbook-nigeria/">Read the guide</a>
-      <button type="button" id="note-x" aria-label="Dismiss"><svg width="14" height="14" viewBox="0 0 14 14" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="m2 2 10 10M12 2 2 12"></path></svg></button>
+      <button type="button" id="note-x" aria-label="Dismiss"><Icon name="xmark" /></button>
     </aside>
     <MegaNav demoUrl={DEMO_URL} loginUrl={LOGIN_URL} />
 
@@ -158,7 +158,7 @@ const faq = [
           <div data-reveal style="--i:1">
             <h2 id="one-h">Stop looking in four places for one patient</h2>
             <p class="lead">The booking is in one app, the payment is in Excel, the last chat is on WhatsApp, and the note about calling them back is stuck to somebody’s desk. In Ravefort you search for the patient from any page, and it’s all there.</p>
-            <ul class="ticks">{onRecord.map((t) => <li><Tick />{t}</li>)}</ul>
+            <ul class="ticks">{onRecord.map((t) => <li><Icon name="circleCheckFill" size={22} />{t}</li>)}</ul>
             <a class="j-btn j-btn-main" href={DEMO_URL}>Book a free demo</a>
           </div>
         </div>
@@ -172,13 +172,13 @@ const faq = [
           </div>
           <div class="loop-film" data-reveal>
             <AppScreen id="loop" least={0.29} />
-            <button type="button" class="loop-pause" aria-label="Pause animation"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path class="i-pause" d="M3 2h3.5v12H3zM9.5 2H13v12H9.5z"></path><path class="i-play" d="M4 2l10 6-10 6z"></path></svg></button>
+            <button type="button" class="loop-pause" aria-label="Pause animation"><Icon name="pauseFill" class="i-pause" /><Icon name="playFill" class="i-play" /></button>
           </div>
           <ol class="flow">{flow.map((f) => <li>{f.when}: {f.what}. {f.note}.</li>)}</ol>
           <ul class="helpers">
             {helpers.map((h, i) => (
               <li data-reveal style={`--i:${i}`}>
-                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={h.icon}></path></svg>
+                <Icon name={h.icon} size={24} />
                 <h3>{h.title}</h3><p>{h.body}</p>
               </li>
             ))}
@@ -200,12 +200,12 @@ const faq = [
                     <h3 id={`${s.id}-h`}>{s.title[0]} <span>{s.title[1]}</span></h3>
                     <p class="card-body">{s.body}</p>
                     <div class="note-row">
-                      <div class="tiles" aria-hidden="true">{s.icons.map((d) => <svg viewBox="0 0 24 24"><path d={d} /></svg>)}</div>
+                      <div class="tiles" aria-hidden="true">{s.icons.map((name) => <Icon name={name} />)}</div>
                       <p><strong>{s.note[0]}</strong> {s.note[1]}</p>
                     </div>
                     <a class="j-btn j-btn-main" href={DEMO_URL}>Book a free demo</a>
                   </div>
-                  <AppScreen id={s.id} least={0.38} />
+                  <AppScreen id={s.id} />
                 </article>
               </>
             ))}
@@ -217,7 +217,7 @@ const faq = [
         <div class="wrap">
           <div class="head" data-reveal><h2 id="control-h">Know how the clinic is doing without asking around</h2><p>You can’t be at the desk all day. Open Reports and pick your dates. You’ll see how many patients came in, which treatments you do most, and how much came from patients and from HMOs.</p></div>
           <div class="control-grid">
-            <div data-reveal><AppScreen id="money" least={0.38} /></div>
+            <div data-reveal><AppScreen id="money" /></div>
             <dl>{control.map((c, i) => <div data-reveal style={`--i:${i}`}><dt>{c.title}</dt><dd>{c.body}</dd></div>)}</dl>
           </div>
         </div>
@@ -261,7 +261,7 @@ const faq = [
       <section class="faq" id="questions" aria-labelledby="faq-h">
         <div class="wrap faq-grid">
           <h2 id="faq-h" data-reveal>Questions you might have</h2>
-          <div>{faq.map((f, i) => <details open={i === 0}><summary>{f.q}<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M8 2.500v11M2.500 8h11"></path></svg></summary><p>{f.a}</p></details>)}</div>
+          <div>{faq.map((f, i) => <details open={i === 0}><summary>{f.q}<Icon name="plus" /></summary><p>{f.a}</p></details>)}</div>
         </div>
       </section>
 
@@ -325,6 +325,10 @@ const faq = [
 </html>
 
 <style>
+  /* Brand guidelines v2: Inter at Medium for small headings and buttons. The large serif headlines are Sesan's choice. */
+  :global(html:root) { --font-display: var(--font-sans); }
+  :global(body :is(h1, h2, h3)), :global(body .j-btn) { font-weight: 500; }
+  .helpers h3, .local h3, .team h3, .start h3, .control dt, .facts strong, .faq summary { letter-spacing: -.015em; }
   .skip { position: absolute; left: -999rem; top: .5rem; z-index: 40; padding: .75rem 1rem; background: #fff; }
   .skip:focus { left: .5rem; }
   .wrap { max-width: 84rem; margin: 0 auto; padding-inline: var(--gutter); box-sizing: border-box; }
@@ -334,8 +338,8 @@ const faq = [
   .head p { margin-top: 1rem; font-size: 1.125rem; color: var(--soft); text-wrap: balance; }
 
   .note { display: flex; align-items: center; gap: 1.5rem; min-height: 3.5rem; padding: .25rem var(--gutter); background: var(--lilac); font-size: .9375rem; }
-  .note strong { font-weight: 600; margin-right: .5rem; }
-  .note a { margin-left: auto; padding: .6rem 0; font-weight: 600; text-decoration: underline; text-underline-offset: .25em; }
+  .note strong { font-weight: 500; margin-right: .5rem; }
+  .note a { margin-left: auto; padding: .6rem 0; font-weight: 500; text-decoration: underline; text-underline-offset: .25em; }
   .note button { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; margin-right: -.75rem; border: 0; border-radius: 50%; background: none; color: inherit; cursor: pointer; }
   .note button:hover { background: rgba(18, 22, 47, .1); }
 
@@ -366,7 +370,7 @@ const faq = [
   .facts li { padding: .5rem 1.5rem; }
   .facts li + li { border-left: 1px solid var(--line); }
   .facts b { display: block; color: var(--violet); font: 400 clamp(2.75rem, 2rem + 2.5vw, 4rem)/1 "Newsreader", Georgia, serif; letter-spacing: -.02em; }
-  .facts strong { display: block; margin-top: .75rem; font: 600 1.375rem/1.25 var(--font-display); }
+  .facts strong { display: block; margin-top: .75rem; font: 500 1.375rem/1.25 var(--font-display); }
   .facts p { max-width: 20rem; margin: .3rem auto 0; text-wrap: balance; }
 
   .one { padding-block: 4rem; }
@@ -375,23 +379,22 @@ const faq = [
   .one-pic { position: relative; height: 30rem; border-radius: 1rem; overflow: hidden; }
   .one-pic img { width: 100%; height: 100%; object-fit: cover; object-position: 78% center; display: block; transform: scale(1.06); /* crops the black edges in the file */ }
   .record { position: absolute; left: 1.5rem; bottom: 1.5rem; width: min(17rem, calc(100% - 3rem)); box-sizing: border-box; padding: 1.1rem 1.25rem .5rem; border-radius: .75rem; background: #fff; font-size: .9375rem; }
-  .record > p { font: 600 1.125rem/1.3 var(--font-display); margin-bottom: .6rem; }
+  .record > p { font: 500 1.125rem/1.3 var(--font-display); margin-bottom: .6rem; }
   .record dl > div { display: flex; justify-content: space-between; padding: .55rem 0; border-top: 1px solid var(--line); }
   .record dt { color: var(--soft); }
-  .record dd { font-weight: 600; }
+  .record dd { font-weight: 500; }
   :global(.js) .one-pic .record dl > div { opacity: 0; transform: translateY(.5rem); }
   :global(.js) .one-pic.in .record dl > div { opacity: 1; transform: none; transition: opacity 600ms cubic-bezier(.39, .575, .565, 1), transform 600ms cubic-bezier(.215, .61, .355, 1); transition-delay: calc(300ms + var(--i) * 130ms); }
   .ticks { margin: 1.75rem 0 2.25rem; display: grid; gap: .9rem; font-size: 1.125rem; }
   .ticks li { display: flex; align-items: flex-start; gap: .8rem; }
-  .ticks :global(svg) { flex: none; margin-top: .15em; }
+  .ticks :global(.icon) { flex: none; margin-top: .15em; color: var(--violet); }
 
   .next, .journey, .team, .safe { padding-block: 5rem; }
   .flow { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .loop-film { position: relative; }
-  .loop-film :global(.screen) { aspect-ratio: 16 / 9; }
   .loop-pause { position: absolute; right: 1rem; bottom: 1rem; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border: 0; border-radius: 50%; background: #fff; color: var(--ink); cursor: pointer; }
-  .loop-pause .i-play, .loop-pause[data-stopped] .i-pause { display: none; }
-  .loop-pause[data-stopped] .i-play { display: inline; }
+  .loop-pause :global(.i-play), .loop-pause[data-stopped] :global(.i-pause) { display: none; }
+  .loop-pause[data-stopped] :global(.i-play) { display: block; }
   .helpers { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2.5rem; margin-top: 2.5rem; }
   .helpers h3 { margin: .75rem 0 .2rem; font-size: 1.375rem; line-height: 1.25; }
   .helpers p, .local li p, .control dd, .start li p, .facts p, .faq details p { font-size: 1.0625rem; color: var(--soft); }
@@ -404,10 +407,10 @@ const faq = [
   .card:last-child { margin-bottom: 0; padding-bottom: 0; }
   .mark { display: block; }
   .card-text { display: flex; flex-direction: column; align-items: flex-start; padding: 3rem 1rem 3rem 3rem; }
-  .card > :global(.screen) { aspect-ratio: auto; min-height: 33rem; margin: 1.5rem; border-radius: 1.5rem; }
+  .card > :global(.screen) { margin: 1.5rem; border-radius: 1.5rem; }
   .pill { display: flex; }
   .pill b, .pill i { position: relative; height: 2rem; box-sizing: border-box; border-radius: 999px; }
-  .pill b { z-index: 5; display: grid; place-items: center; padding: 0 1.1rem; background: var(--violet); color: #fff; font: 600 .75rem/1 var(--font-sans); letter-spacing: .14em; text-transform: uppercase; }
+  .pill b { z-index: 5; display: grid; place-items: center; padding: 0 1.1rem; background: var(--violet); color: #fff; font: 500 .875rem/1 var(--font-sans); }
   .pill i { width: 2.75rem; border: 1px solid var(--tone); background: color-mix(in srgb, var(--violet) 32%, #fff); }
   .pill > * + * { margin-left: -1.9rem; }
   .pill .sr { margin: 0; }
@@ -417,17 +420,17 @@ const faq = [
   .card h3 span { display: inline-block; color: var(--violet); }
   .card-body { margin-top: 1.25rem; max-width: 29rem; font-size: 1.125rem; color: var(--soft); }
   .note-row { margin-block: auto; padding-block: 1.75rem; max-width: 27rem; font-size: .9375rem; line-height: 1.5; color: var(--soft); }
-  .note-row strong { font-weight: 600; color: var(--ink); }
+  .note-row strong { font-weight: 500; color: var(--ink); }
   .tiles { display: flex; margin-bottom: .75rem; }
-  .tiles svg { width: 1.375rem; height: 1.375rem; padding: .6rem; border: 2px solid var(--tone); border-radius: .9rem; background: #fff; fill: none; stroke: var(--ink); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
-  .tiles svg + svg { margin-left: -.6rem; }
+  .tiles :global(.icon) { width: 1.25rem; height: 1.25rem; padding: .65rem; border: 2px solid var(--tone); border-radius: .9rem; background: #fff; color: var(--ink); }
+  .tiles :global(.icon + .icon) { margin-left: -.6rem; }
   @media (min-width: 960px) and (min-height: 700px) { .card { position: sticky; top: calc(var(--bar) + .5rem); } }
 
   .control, .local, .faq { padding-block: 5rem; }
   .control-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 3.5rem; align-items: center; }
   .control dl > div { padding: 1.35rem 0; }
   .control dl > div + div { border-top: 1px solid var(--line); }
-  .control dt { font: 600 1.375rem/1.25 var(--font-display); }
+  .control dt { font: 500 1.375rem/1.25 var(--font-display); }
   .control dd { margin-top: .4rem; }
   .local { background: var(--light-cool); }
   .local ul { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.75rem 3rem; }
@@ -452,14 +455,15 @@ const faq = [
   .c4 { background: var(--lavender); }
   .import { padding: .9rem 1rem .4rem; border-radius: .625rem; background: #fff; font-size: .875rem; color: var(--ink); }
   .import p { display: flex; justify-content: space-between; align-items: center; padding: .5rem 0; }
-  .import p:first-child { font-weight: 600; padding-top: 0; }
+  .import p:first-child { font-weight: 500; padding-top: 0; }
   .import p + p { border-top: 1px solid var(--line); }
-  .import b { padding: .1rem .5rem; border-radius: .3rem; background: var(--green); font-size: .75rem; font-weight: 500; }
+  .import b { padding: .1rem .5rem; border-radius: .3rem; background: var(--lavender); font-size: .75rem; font-weight: 500; }
   .import b[data-s="Check"] { background: var(--amber); }
   .safe-more { margin-top: 2.5rem; text-align: center; }
 
   .start { padding: 3rem var(--gutter) 5rem; text-align: center; }
   .start ol { max-width: 84rem; margin: 3rem auto 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+  .start :global(.screen) { --gap: 1rem; }
   .start h3 { margin: 1.25rem 0 .3rem; font-size: 1.375rem; line-height: 1.25; }
   .start li p { max-width: 22rem; margin: 0 auto; text-wrap: balance; }
 
@@ -467,10 +471,10 @@ const faq = [
   .faq-grid { display: grid; grid-template-columns: 1fr 1.7fr; gap: 4rem; }
   .faq details { border-top: 1px solid var(--line); }
   .faq details:last-child { border-bottom: 1px solid var(--line); }
-  .faq summary { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; padding: 1.15rem 0; font: 600 1.25rem/1.35 var(--font-display); cursor: pointer; list-style: none; }
+  .faq summary { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; padding: 1.15rem 0; font: 500 1.25rem/1.35 var(--font-display); cursor: pointer; list-style: none; }
   .faq summary::-webkit-details-marker { display: none; }
-  .faq summary svg { flex: none; transition: transform 200ms var(--ease-out); }
-  .faq details[open] summary svg { transform: rotate(45deg); }
+  .faq summary :global(.icon) { flex: none; transition: transform 200ms var(--ease-out); }
+  .faq details[open] summary :global(.icon) { transform: rotate(45deg); }
   .faq details p { max-width: 40rem; padding: 0 2.5rem 1.35rem 0; }
 
   .close { margin: 0 .5rem .5rem; padding: 5.5rem var(--gutter); border-radius: 1rem; background: var(--violet); color: #fff; text-align: center; }
@@ -481,7 +485,7 @@ const faq = [
 
   .foot { padding-block: 4.5rem 2rem; background: var(--black); color: #fff; font-size: .9375rem; }
   .foot-grid { display: grid; grid-template-columns: repeat(4, 1fr) 1.4fr; gap: 2.5rem; }
-  .foot h2 { font: 600 .9375rem/1.5 var(--font-sans); letter-spacing: 0; margin-bottom: .75rem; }
+  .foot h2 { font: 500 .9375rem/1.5 var(--font-sans); letter-spacing: 0; margin-bottom: .75rem; }
   .foot li a { display: inline-block; padding: .35rem 0; color: var(--lavender-200); }
   .foot li a:hover { color: #fff; text-decoration: underline; text-underline-offset: .2em; }
   .foot :global(.foot-logo) { height: 1.6rem; width: auto; display: block; }
@@ -493,14 +497,13 @@ const faq = [
     .cards { --r: 1.75rem; margin-inline: calc(.6rem - var(--gutter)); }
     .card { grid-template-columns: minmax(0, 1fr); }
     .card-text { padding: 1.25rem 1.25rem 2rem; }
-    .card > :global(.screen) { aspect-ratio: 4 / 3; min-height: 0; margin: 0 1.25rem 1.25rem; border-radius: 1rem; }
+    .card > :global(.screen) { margin: 0 1.25rem 1.25rem; border-radius: 1rem; }
     .note-row { margin-block: 0; }
     .one-grid, .control-grid, .faq-grid { grid-template-columns: minmax(0, 1fr); gap: 2.25rem; }
     .helpers, .local ul { grid-template-columns: 1fr 1fr; }
     .foot-grid { grid-template-columns: 1fr 1fr; }
   }
   @media (max-width: 700px) {
-    .card > :global(.screen) { aspect-ratio: 1 / 1.08; }
     /* Phone type: 30px sections, 24px steps, 20px small headings, 16 and 15px text. */
     h2 { font-size: 1.875rem; }
     .safe h3 { font-size: 1.5rem; }
@@ -537,7 +540,7 @@ const faq = [
     .loop-pause { display: none; }
     .word, .rise { animation-name: appear; animation-delay: 0ms; }
     :global(.js) [data-reveal], :global(.js) .one-pic .record dl > div  { transform: none; transition-delay: 0ms !important; }
-    .team img, .faq summary svg { transition: none; }
+    .team img, .faq summary :global(.icon) { transition: none; }
   }
   @keyframes appear { from { opacity: 0; } }
 </style>
