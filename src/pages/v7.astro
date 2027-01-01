@@ -891,6 +891,9 @@ const faq = [
   .foot { padding-block: 0 2rem; font-size: .9375rem; }
   .foot-in { display: grid; grid-template-columns: 1.7fr repeat(4, auto); gap: 2.5rem 3.5rem; }
   .foot :global(.foot-logo) { display: block; width: auto; height: 2.25rem; }
+  /* On white the symbol is Violet and the name stays Night. Over the photo the whole logo is white. */
+  :global(.jn-logo path:nth-child(-n + 2)), .foot :global(.foot-logo path:nth-child(-n + 2)) { fill: var(--violet); }
+  :global(.jn.is-over .jn-logo path:nth-child(-n + 2)) { fill: currentColor; }
   .foot-about p { max-width: 14rem; margin-top: 1rem; }
   .foot h2 { margin-bottom: .35rem; font: 500 .9375rem/1.6 var(--font-sans); letter-spacing: 0; }
   .foot li a { display: inline-block; padding: .3rem 0; color: var(--soft); }
