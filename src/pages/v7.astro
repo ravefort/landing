@@ -72,7 +72,7 @@ const control = [
 const local = [
   { pic: "hmos", title: "HMOs you already work with", body: "The 93 on the NHIA’s list are already there. If one of yours is missing, you can add it." },
   { pic: "banks", title: "Your bank accounts", body: "Add the accounts your clinic uses. You’ll see which one each transfer or card payment went to." },
-  { pic: "holidays", title: "Public holidays", body: "They’re already in the calendar, so patients can’t book a day you’re closed, like 1 October." },
+  { pic: "holidays", title: "Public holidays", body: "They’re already in the calendar, so patients can’t book a day you’re closed, like 1 October." },
   { pic: "split", title: "Cash, POS and transfer", body: "Patients can mix them on one bill, and all your prices are in naira." },
   { pic: "plan", title: "Payment plans", body: "For something like braces, you agree the amounts and dates at checkout. The Bills page shows what’s left to pay and what’s overdue." },
   { pic: "browser", title: "Nothing to install", body: "Open it in the browser on your computer or phone. It works on mobile data too." },
@@ -215,7 +215,7 @@ const faq = [
               <>
                 {/* Links land here: a card that is stuck under the header has no fixed place to scroll to. */}
                 <span class="mark" id={s.id}></span>
-                <article class:list={["card", i === 4 ? "c-pale" : hue(i)]} aria-labelledby={`${s.id}-h`}>
+                <article class:list={["card", i === 4 ? "c-pale" : hue(i)]} aria-labelledby={`${s.id}-h`} style={`--n: ${i}`}>
                   <div class="card-text">
                     <p class="pill"><span class="sr">Step {i + 1} of {steps.length}: </span>{steps.map((_, n) => n === i ? <b>{s.tab}</b> : <i style={`z-index: ${4 - Math.abs(n - i)}`} aria-hidden="true"></i>)}</p>
                     <h3 id={`${s.id}-h`}>{s.title[0]} <span>{s.title[1]}</span></h3>
@@ -248,8 +248,11 @@ const faq = [
         <div class="wrap">
           <div class="top" data-reveal><p class="tag">Built for Nigeria</p><h2 id="local-h">Made for how your clinic works</h2><p>A lot of clinic software was made for other countries, so you end up working around it. In Ravefort, the Nigerian HMOs, banks and public holidays you deal with are already there.</p></div>
           <div class="picker" data-reveal>
-            <div class="picker-list" role="tablist" aria-label="What’s already in Ravefort">{local.map((l, i) => <button type="button" role="tab" id={`tab-${l.pic}`} aria-controls={`panel-${l.pic}`} aria-selected={i === 0 ? "true" : "false"} tabindex={i === 0 ? 0 : -1}>{l.title}</button>)}</div>
-            <div class="picker-panels">{local.map((l, i) => <div class:list={["panel", hue(i), { on: i === 0 }]} role="tabpanel" id={`panel-${l.pic}`} aria-labelledby={`tab-${l.pic}`}><div><h3>{l.title}</h3><p>{l.body}</p></div><MiniPic name={l.pic} /></div>)}</div>
+            {/* One row with the chosen tab in the middle. The script adds copies either side, so the row never ends. */}
+            <div class="picker-view"><div class="picker-row"><div class="picker-list" role="tablist" aria-label="What’s already in Ravefort">{local.map((l, i) => <button type="button" role="tab" class={hue(i)} data-n={i} id={`tab-${l.pic}`} aria-controls={`panel-${l.pic}`} aria-selected={i === 0 ? "true" : "false"} tabindex={i === 0 ? 0 : -1}>{l.title}</button>)}</div></div></div>
+            <div class="picker-panels">{local.map((l, i) => <div class:list={["panel", hue(i), { on: i === 0 }]} role="tabpanel" id={`panel-${l.pic}`} aria-labelledby={`tab-${l.pic}`}><div><h3>{l.title}</h3><p>{l.body}</p></div><MiniPic name={l.pic} /></div>)}
+              <button type="button" class="picker-pause" aria-label="Pause the tabs"><Icon name="pauseFill" class="i-pause" /><Icon name="playFill" class="i-play" /></button>
+            </div>
           </div>
         </div>
       </section>
@@ -352,24 +355,151 @@ const faq = [
       }, { rootMargin: "99999px 0px 10% 0px" });
       document.querySelectorAll("[data-reveal]").forEach((el) => io.observe(el));
 
-      // The list of what's built in: pick one, by click or arrow key, and its panel shows.
-      const tabs = [...document.querySelectorAll<HTMLElement>(".picker [role=tab]")];
-      const pick = (tab: HTMLElement) => tabs.forEach((other) => {
-        other.setAttribute("aria-selected", String(other === tab));
-        other.tabIndex = other === tab ? 0 : -1;
-        document.getElementById(other.getAttribute("aria-controls")!)!.classList.toggle("on", other === tab);
-      });
-      tabs.forEach((tab, i) => {
-        tab.addEventListener("click", () => pick(tab));
-        tab.addEventListener("keydown", (e) => {
-          const to = { ArrowDown: i + 1, ArrowRight: i + 1, ArrowUp: i - 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[e.key];
-          if (to === undefined) return;
-          e.preventDefault();
-          const next = tabs[(to + tabs.length) % tabs.length];
-          pick(next);
-          next.focus();
+      // The row of what's built in. The chosen tab glides to the middle, and every 6 seconds the next one takes its turn
+      // until the visitor picks one, by click, drag or arrow key.
+      const picker = document.querySelector<HTMLElement>(".picker")!;
+      const view = picker.querySelector<HTMLElement>(".picker-view")!;
+      const row = picker.querySelector<HTMLElement>(".picker-row")!;
+      const list = picker.querySelector<HTMLElement>(".picker-list")!;
+      const pauseTabs = picker.querySelector<HTMLButtonElement>(".picker-pause")!;
+      const tabs = [...list.querySelectorAll<HTMLElement>("[role=tab]")];
+      const calmTabs = matchMedia("(prefers-reduced-motion: reduce)");
+      for (const where of ["beforebegin", "beforebegin", "afterend", "afterend"] as const) {
+        const copy = list.cloneNode(true) as HTMLElement;
+        for (const name of ["role", "aria-label"]) copy.removeAttribute(name);
+        copy.setAttribute("aria-hidden", "true");
+        for (const chip of copy.children) {
+          for (const name of ["role", "id", "aria-controls", "aria-selected"]) chip.removeAttribute(name);
+          (chip as HTMLElement).tabIndex = -1;
+        }
+        list.insertAdjacentElement(where, copy);
+      }
+      const chips = [...row.querySelectorAll<HTMLElement>("button")];
+      let chosen = 0;
+      const middle = (chip: HTMLElement) => view.clientWidth / 2 - chip.offsetLeft - chip.offsetWidth / 2;
+      const place = (x: number) => { row.style.transform = `translateX(${x}px)`; };
+      const now = () => new DOMMatrix(getComputedStyle(row).transform).m41;
+      const jump = (x: number) => { row.style.transition = "none"; place(x); row.offsetWidth; };
+      const pick = (n: number) => {
+        chosen = n;
+        tabs.forEach((tab, i) => {
+          tab.setAttribute("aria-selected", String(i === n));
+          tab.tabIndex = i === n ? 0 : -1;
+          document.getElementById(tab.getAttribute("aria-controls")!)!.classList.toggle("on", i === n);
         });
+        chips.forEach((chip) => chip.classList.toggle("on", Number(chip.dataset.n) === n));
+        // Every copy of the row looks the same, so start from the one that makes the shortest trip to the real tab.
+        const to = middle(tabs[n]), lap = list.offsetWidth, from = now();
+        jump(from + Math.round((to - from) / lap) * lap);
+        row.style.transition = "";
+        place(to);
+      };
+
+      let turning = !calmTabs.matches, seen = false, turn = 0;
+      const queueTurn = () => {
+        clearTimeout(turn);
+        picker.toggleAttribute("data-stopped", !turning);
+        pauseTabs.setAttribute("aria-label", turning ? "Pause the tabs" : "Play the tabs");
+        if (turning && seen && !picker.matches(":hover, :focus-within")) turn = window.setTimeout(() => { pick((chosen + 1) % tabs.length); queueTurn(); }, 6000);
+      };
+      const choose = (n: number) => { turning = false; pick(n); queueTurn(); };
+      new IntersectionObserver(([e]) => { seen = e.isIntersecting; queueTurn(); }, { threshold: 0.3 }).observe(picker);
+      for (const name of ["pointerenter", "pointerleave", "focusin"]) picker.addEventListener(name, queueTurn);
+      picker.addEventListener("focusout", () => setTimeout(queueTurn));
+      pauseTabs.addEventListener("click", () => {
+        turning = !turning;
+        if (turning) pick((chosen + 1) % tabs.length);
+        pauseTabs.blur();
+        queueTurn();
       });
+      calmTabs.addEventListener("change", () => { turning = !calmTabs.matches; queueTurn(); });
+
+      let held: { x: number; row: number } | null = null, dragged = false;
+      view.addEventListener("pointerdown", (e) => { if (e.button === 0) { held = { x: e.clientX, row: now() }; dragged = false; } });
+      view.addEventListener("pointermove", (e) => {
+        if (!held) return;
+        const by = e.clientX - held.x;
+        if (!dragged && Math.abs(by) < 8) return;
+        if (!dragged) { dragged = true; view.setPointerCapture(e.pointerId); }
+        const far = list.offsetWidth;
+        jump(held.row + Math.max(-far, Math.min(far, by)));
+      });
+      const drop = () => {
+        if (held && dragged) {
+          const x = now(), gap = (chip: HTMLElement) => Math.abs(middle(chip) - x);
+          choose(Number(chips.reduce((a, b) => (gap(b) < gap(a) ? b : a)).dataset.n));
+        }
+        held = null;
+      };
+      for (const name of ["pointerup", "pointercancel"]) view.addEventListener(name, drop);
+      view.addEventListener("click", (e) => {
+        const chip = (e.target as Element).closest<HTMLElement>("button");
+        if (chip && !dragged) choose(Number(chip.dataset.n));
+        dragged = false;
+      });
+      list.addEventListener("keydown", (e) => {
+        const to = { ArrowDown: chosen + 1, ArrowRight: chosen + 1, ArrowUp: chosen - 1, ArrowLeft: chosen - 1, Home: 0, End: tabs.length - 1 }[e.key];
+        if (to === undefined) return;
+        e.preventDefault();
+        choose((to + tabs.length) % tabs.length);
+        tabs[chosen].focus({ preventScroll: true });
+      });
+      pick(0);
+      new ResizeObserver(() => jump(middle(tabs[chosen]))).observe(view);
+      new ResizeObserver(() => jump(middle(tabs[chosen]))).observe(list);
+
+      // The card stack, the same as on the homepage. Everything follows the scroll position, with no timers.
+      const stack = document.querySelector<HTMLElement>(".cards")!;
+      const cards = [...stack.querySelectorAll<HTMLElement>(".card")];
+      const bar = document.getElementById("jn")!;
+      const calm = matchMedia("(prefers-reduced-motion: reduce)");
+      let lastY = scrollY, travel = 0, queued = false;
+      const settle = () => {
+        queued = false;
+        const on = stack.classList.contains("stacks");
+        // Read first, then write, so the page is laid out once a frame.
+        const tops = cards.map((card) => card.getBoundingClientRect().top);
+        const area = stack.getBoundingClientRect();
+        const h = cards[0].offsetHeight;
+        cards.forEach((card, i) => {
+          if (!on || calm.matches || i === cards.length - 1) return card.style.removeProperty("--shrink");
+          // 0 when the next card reaches this card's bottom edge, 1 once it has stuck.
+          const from = stuckAt[i] + h, p = Math.min(1, Math.max(0, (from - tops[i + 1]) / (from - stuckAt[i + 1])));
+          card.style.setProperty("--shrink", String(1 - 0.04 * p));
+        });
+        // The bar moves out of the way while you scroll down through the stack, and comes back when you scroll up.
+        const y = Math.max(0, scrollY), by = y - lastY;
+        if (by) travel = Math.sign(by) === Math.sign(travel) ? travel + by : by;
+        lastY = y;
+        const inStack = on && area.top < bar.offsetHeight + 40 && area.bottom > h / 2;
+        if (!inStack || travel <= -8 || bar.querySelector(":focus-visible, [aria-expanded=true]")) bar.classList.remove("is-away");
+        else if (travel >= 12) bar.classList.add("is-away");
+      };
+      const queue = () => { if (!queued) { queued = true; requestAnimationFrame(settle); } };
+      let stuckAt: number[] = [];
+      const measure = () => {
+        stack.classList.remove("stacks");
+        stack.style.removeProperty("--card-h");
+        if (innerWidth >= 960) {
+          // Equal heights, so no card shows below the one on top of it.
+          const h = Math.max(...cards.map((card) => card.offsetHeight));
+          stack.style.setProperty("--card-h", `${h}px`);
+          stack.classList.add("stacks");
+          stuckAt = cards.map((card) => parseFloat(getComputedStyle(card).top));
+          if (stuckAt[cards.length - 1] + h > innerHeight) {
+            stack.classList.remove("stacks");
+            stack.style.removeProperty("--card-h");
+          }
+        }
+        settle();
+      };
+      measure();
+      document.fonts.ready.then(measure);
+      addEventListener("load", measure); // on a slow connection the styles can land after the first measure
+      addEventListener("resize", measure);
+      addEventListener("scroll", queue, { passive: true });
+      calm.addEventListener("change", queue);
+      bar.addEventListener("focusin", queue);
 
       // A stuck card can sit under a later one. Tabbing back to it brings it out again.
       document.querySelectorAll<HTMLElement>(".card").forEach((card) => card.addEventListener("focusin", (e) => {
@@ -462,7 +592,7 @@ const faq = [
   .c-pink { --tone: #fde0e5; --deep: #8c1f45; --frame: #f5a3b5; }
   .c-pale { --tone: var(--lavender-100); --deep: #4526b5; --frame: var(--lavender); }
 
-  /* The five steps as cards: each sticks under the header and the next slides over it. */
+  /* The five steps as cards. On phones and tablets each one tucks under the next. */
   .cards { --r: 3rem; overflow: clip; border-radius: var(--r); }
   .card { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); box-sizing: border-box; margin-bottom: calc(var(--r) * -1); padding-bottom: var(--r); border-radius: var(--r) var(--r) 0 0; background: var(--tone); }
   .card > :global(.screen), .card :global(.film-ground) { background: var(--frame) !important; }
@@ -486,7 +616,29 @@ const faq = [
   .tiles { display: flex; margin-bottom: .75rem; }
   .tiles :global(.icon) { width: 1.25rem; height: 1.25rem; padding: .65rem; border: 2px solid var(--tone); border-radius: .9rem; background: #fff; color: var(--ink); }
   .tiles :global(.icon + .icon) { margin-left: -.6rem; }
-  @media (min-width: 1200px) and (min-height: 700px), (min-width: 960px) and (min-height: 800px) { .card { position: sticky; top: calc(var(--bar) + .5rem); } }
+  /* On a computer they stack, as on the homepage: each sticks 1rem lower than the last, so the edges of the earlier ones stay in view.
+     The script adds .stacks when a whole card fits the window, and shrinks each card a little as the next slides over it. */
+  @media (min-width: 960px) {
+    .cards { --edge: 1.5rem; --step: 1rem; overflow: visible; border-radius: 0; }
+    /* The app screen gets no wider than lets its whole height fit the window. */
+    .card { --fit: calc((100svh - var(--edge) - 4 * var(--step) - 7.5rem) * 1.21875 + 6rem); grid-template-columns: minmax(0, 1fr) minmax(0, min(56.5%, max(var(--fit), 30rem))); min-height: var(--card-h, 0); margin-bottom: 0; padding-bottom: 0; border-radius: 2.5rem; }
+    /* The gap sits above each card: below it, it would push the stack up just before the last card settles. */
+    .card + .mark { margin-top: 1.5rem; }
+    .card-text { padding: 2.5rem 1rem 2.5rem 2.5rem; }
+    .card > :global(.screen) { margin: 1.25rem; }
+    .stacks .card { position: sticky; top: calc(var(--edge) + var(--n) * var(--step)); transform: scale(var(--shrink, 1)); transform-origin: 50% 0; }
+    :global(.jn) { transition: background-color 200ms ease, color 200ms ease, transform 300ms var(--ease-out); }
+    :global(.jn.is-away) { transform: translateY(-100%); }
+  }
+  /* Short laptop windows: tighter cards, so they still stack. */
+  @media (min-width: 960px) and (max-height: 760px) {
+    .cards { --edge: 1rem; --step: .625rem; }
+    .card-text { padding-block: 2rem; }
+    .card h3 { margin-top: 1.1rem; font-size: clamp(2rem, 1.1rem + 1.9vw, 2.75rem); }
+    .card-body { margin-top: 1rem; font-size: 1.0625rem; line-height: 1.55; }
+    .note-row { padding-block: 1.1rem; font-size: 1rem; }
+    .card .tiles { display: none; }
+  }
 
   .control, .faq { padding-block: 5rem; }
   .control-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 3.5rem; align-items: center; }
@@ -506,14 +658,22 @@ const faq = [
   .deck h3 { font-size: 1.25rem; line-height: 1.25; }
   .deck h3 + p { margin-top: .5rem; }
 
-  .picker { display: grid; grid-template-columns: 15rem minmax(0, 1fr); gap: 1.5rem; }
-  .picker-list { display: flex; flex-direction: column; align-items: flex-start; gap: .25rem; }
-  .picker-list button { position: relative; min-height: 2.75rem; padding: 0 0 0 1.1rem; border: 0; background: none; color: var(--soft); font: 500 1rem/1.3 var(--font-sans); text-align: left; cursor: pointer; }
-  .picker-list button:hover, .picker-list [aria-selected="true"] { color: var(--ink); }
-  .picker-list button::before { content: ""; position: absolute; left: 0; top: calc(50% - .25rem); width: .5rem; height: .5rem; border-radius: 50%; background: var(--violet); transform: scale(.5); opacity: 0; transition: transform 200ms var(--ease-out), opacity 200ms var(--ease-out); }
-  .picker-list [aria-selected="true"]::before { transform: none; opacity: 1; }
-  :global(html:not(.js)) .picker-list { display: none; }
-  .picker-panels { display: grid; gap: .75rem; }
+  #nigeria .top { margin-inline: auto; text-align: center; }
+  #nigeria .tag, #nigeria .top h2 + p { margin-inline: auto; text-wrap: balance; }
+  .picker-view { --fade: clamp(2rem, 14vw, 10rem); position: relative; margin-bottom: 1rem; padding-block: .5rem; overflow-x: clip; cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; -webkit-mask-image: linear-gradient(90deg, transparent, #000 var(--fade), #000 calc(100% - var(--fade)), transparent); mask-image: linear-gradient(90deg, transparent, #000 var(--fade), #000 calc(100% - var(--fade)), transparent); }
+  .picker-view:active { cursor: grabbing; }
+  .picker-row { display: flex; width: max-content; transition: transform 500ms var(--ease-out); }
+  .picker-list { display: flex; }
+  /* The gap is part of each tab's own margin, so every copy of the row is exactly as wide as the last. */
+  .picker-list button { flex: none; min-height: 2.75rem; margin-inline: .25rem; padding: 0 1rem; border: 0; border-radius: .75rem; background: var(--lavender-100); color: var(--ink); font: 500 1rem/1.3 var(--font-sans); white-space: nowrap; cursor: pointer; transition: background-color 200ms ease, color 200ms ease; }
+  .picker-list button.on { background: var(--frame); }
+  .picker-list button.on.c-lavender { color: #fff; }
+  @media (hover: hover) and (pointer: fine) { .picker-list button:not(.on):hover { background: var(--lavender-200); } }
+  .picker-pause { position: absolute; right: 1rem; bottom: 1rem; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border: 0; border-radius: 50%; background: #fff; color: var(--ink); cursor: pointer; }
+  .picker-pause :global(.i-play), .picker[data-stopped] .picker-pause :global(.i-pause) { display: none; }
+  .picker[data-stopped] .picker-pause :global(.i-play) { display: block; }
+  :global(html:not(.js)) .picker-view, :global(html:not(.js)) .picker-pause { display: none; }
+  .picker-panels { position: relative; display: grid; gap: .75rem; }
   .panel { display: grid; grid-template-columns: 1fr 1.15fr; align-items: center; gap: 1rem; box-sizing: border-box; min-height: 27rem; padding: 3rem; border-radius: 1rem; background: var(--tone); }
   .panel h3 { font: 400 2.25rem/1.1 "Newsreader", Georgia, serif; letter-spacing: -.018em; }
   .panel h3 + p { max-width: 24rem; margin-top: 1rem; font-size: 1.125rem; }
@@ -606,11 +766,6 @@ const faq = [
   }
   @media (max-width: 1099px) {
     .team .deck, .secure ul { grid-template-columns: 1fr 1fr; }
-    .picker { grid-template-columns: minmax(0, 1fr); }
-    .picker-list { flex-flow: row wrap; gap: .5rem; }
-    .picker-list button { padding: 0 1rem; border-radius: 999px; background: var(--lavender-100); color: var(--ink); font-size: .9375rem; }
-    .picker-list button::before { content: none; }
-    .picker-list [aria-selected="true"], .picker-list [aria-selected="true"]:hover { background: var(--violet); color: #fff; }
     .panel { min-height: 22rem; padding: 2rem; }
     .guides li:not(:first-child) a { grid-template-columns: minmax(0, 1fr); grid-template-rows: 15rem 1fr; }
     .foot-in { grid-template-columns: repeat(4, auto); }
@@ -642,6 +797,7 @@ const faq = [
     .loop-film :global(.screen) { aspect-ratio: 1.08 / 1; }
     .helpers { gap: 1.75rem; }
     .tiles-sec { padding-block: 3rem; }
+    .picker-view { margin-inline: calc(-1 * var(--gutter)); }
     .tiles-sec + .tiles-sec { padding-top: 1rem; }
     .top { margin-bottom: 1.75rem; }
     .top h2 + p, .close p { font-size: 1rem; }
@@ -649,6 +805,9 @@ const faq = [
     .deck p, .guides .tile p { font-size: .9375rem; line-height: 1.55; }
     .panel { grid-template-columns: minmax(0, 1fr); align-content: space-between; gap: 1.75rem; min-height: 0; padding: 1.5rem; }
     .panel h3, .guides li:first-child h3 { font-size: 1.625rem; }
+    /* On phones the pictures reach the bottom corner, so the button sits beside the heading. */
+    .picker-pause { inset: .875rem .875rem auto auto; }
+    .panel h3 { padding-right: 2.75rem; }
     .panel h3 + p { margin-top: .6rem; font-size: 1rem; }
     .panel :global(.pic) { min-height: 12.5rem; }
     .team li { display: grid; grid-template-columns: 7rem 1fr; gap: 0; overflow: hidden; border-radius: 1rem; background: var(--tone, var(--lavender-100)); }
@@ -687,6 +846,8 @@ const faq = [
   }
   /* Reduced motion keeps the fades and drops the movement. */
   @media (prefers-reduced-motion: reduce) {
+    .picker-row, .picker-list button { transition: none; }
+    .picker-pause { display: none; }
     .hero-photo { animation: none; }
     .loop-pause { display: none; }
     .word, .rise { animation-name: appear; animation-delay: 0ms; }
