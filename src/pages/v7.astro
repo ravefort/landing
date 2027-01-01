@@ -57,6 +57,11 @@ const steps = [
     note: ["Staff get the credit", "once the patient comes back and pays. You can set a target for the month, and print the report or save it as Excel or PDF."],
     icons: ["chartColumn", "target", "arrowDownToLine"] },
 ];
+// The colours of the cards, shared by the tiles lower down. Each row starts on a different one.
+const hues = ["lavender", "amber", "blue", "pink"];
+const hue = (i: number, from = 0) => `c-${hues[(i + from) % 4]}`;
+// The picture in the closing block: one visit through the five steps, in their card colours.
+const trip = [["Booking", "Fri 2 Oct, 10:00am"], ["Visit", "Completed"], ["Payment", "₦20,000"], ["Recall", "Due 2 April"], ["Reports", "Came back"]];
 const control = [
   { title: "What’s been paid, and what hasn’t", body: "Pick your dates and see what you billed, what came in, and what patients and HMOs still owe." },
   { title: "When it’s time to check your accounts", body: "Every payment is on one Transactions list. Search it, match it to your bank statement, and export it for your accountant." },
@@ -72,11 +77,12 @@ const local = [
   { pic: "plan", title: "Payment plans", body: "For something like braces, you agree the amounts and dates at checkout. The Bills page shows what’s left to pay and what’s overdue." },
   { pic: "browser", title: "Nothing to install", body: "Open it in the browser on your computer or phone. It works on mobile data too." },
 ];
-const records = [
-  { pic: "invite", title: "Only people you invite can get in", body: "Your records are kept separate from every other clinic’s." },
-  { pic: "import", title: "You check every row before it’s saved", body: "If two patients look like the same person, you decide." },
-  { pic: "quote", title: "You get the price in writing", body: "We’ll talk it through on your demo and agree it before you start." },
-  { pic: "export", title: "You can stop at any time", body: "Download your whole clinic as one file and take it with you." },
+// Short privacy and security benefits. Keep them in step with the privacy policy.
+const secure = [
+  { icon: "lock", title: "Private to your clinic", body: "Your records are kept separate from every other clinic’s." },
+  { icon: "server", title: "On a secure server", body: "Your data sits on Amazon’s cloud servers, and your connection to Ravefort is always encrypted." },
+  { icon: "personPlus", title: "You choose who joins", body: "Invite your staff by email, and suspend anyone’s access the day they leave." },
+  { icon: "arrowDownToLine", title: "Yours to take with you", body: "You can download your whole clinic as one file." },
 ];
 const roles = [
   { id: "owners", name: "Clinic owners", body: "You see everything, from today’s visits to who came back. You also decide what everyone else can see.", img: "/photos/clinic-payments-1280.webp", pos: "57% center", alt: "A clinic owner checking a payment slip beside a card machine" },
@@ -209,7 +215,7 @@ const faq = [
               <>
                 {/* Links land here: a card that is stuck under the header has no fixed place to scroll to. */}
                 <span class="mark" id={s.id}></span>
-                <article class="card" aria-labelledby={`${s.id}-h`}>
+                <article class:list={["card", i === 4 ? "c-pale" : hue(i)]} aria-labelledby={`${s.id}-h`}>
                   <div class="card-text">
                     <p class="pill"><span class="sr">Step {i + 1} of {steps.length}: </span>{steps.map((_, n) => n === i ? <b>{s.tab}</b> : <i style={`z-index: ${4 - Math.abs(n - i)}`} aria-hidden="true"></i>)}</p>
                     <h3 id={`${s.id}-h`}>{s.title[0]} <span>{s.title[1]}</span></h3>
@@ -240,10 +246,10 @@ const faq = [
 
       <section class="tiles-sec" id="nigeria" aria-labelledby="local-h">
         <div class="wrap">
-          <div class="top" data-reveal><p class="tag">Built for Nigeria</p><h2 id="local-h">Made for how clinics work here</h2><p>A lot of clinic software was made for other countries, so you end up working around it. Ravefort comes with Nigerian HMOs, banks and public holidays already in it.</p></div>
+          <div class="top" data-reveal><p class="tag">Built for Nigeria</p><h2 id="local-h">Made for how your clinic works</h2><p>A lot of clinic software was made for other countries, so you end up working around it. In Ravefort, the Nigerian HMOs, banks and public holidays you deal with are already there.</p></div>
           <div class="picker" data-reveal>
             <div class="picker-list" role="tablist" aria-label="What’s already in Ravefort">{local.map((l, i) => <button type="button" role="tab" id={`tab-${l.pic}`} aria-controls={`panel-${l.pic}`} aria-selected={i === 0 ? "true" : "false"} tabindex={i === 0 ? 0 : -1}>{l.title}</button>)}</div>
-            <div class="picker-panels">{local.map((l, i) => <div class:list={["panel", { on: i === 0 }]} role="tabpanel" id={`panel-${l.pic}`} aria-labelledby={`tab-${l.pic}`}><div><h3>{l.title}</h3><p>{l.body}</p></div><MiniPic name={l.pic} /></div>)}</div>
+            <div class="picker-panels">{local.map((l, i) => <div class:list={["panel", hue(i), { on: i === 0 }]} role="tabpanel" id={`panel-${l.pic}`} aria-labelledby={`tab-${l.pic}`}><div><h3>{l.title}</h3><p>{l.body}</p></div><MiniPic name={l.pic} /></div>)}</div>
           </div>
         </div>
       </section>
@@ -251,22 +257,23 @@ const faq = [
       <section class="tiles-sec team" id="team" aria-labelledby="team-h">
         <div class="wrap">
           <div class="top" data-reveal><p class="tag">Who it’s for</p><h2 id="team-h">Your staff only see what they need</h2><p>Give each person a role when you invite them, or make your own. You can change what a role shows at any time.</p></div>
-          <ul class="deck">{roles.map((r, i) => <li id={r.id} data-reveal style={`--i:${i}`}><img src={r.img} loading="lazy" alt={r.alt} style={`object-position:${r.pos}`} /><div class="tile"><h3>{r.name}</h3><p>{r.body}</p></div></li>)}</ul>
+          <ul class="deck">{roles.map((r, i) => <li id={r.id} class={hue(i)} data-reveal style={`--i:${i}`}><img src={r.img} loading="lazy" alt={r.alt} style={`object-position:${r.pos}`} /><div class="tile"><h3>{r.name}</h3><p>{r.body}</p></div></li>)}</ul>
         </div>
       </section>
 
-      <section class="tiles-sec safe" id="records" aria-labelledby="safe-h">
+      <section class="tiles-sec secure" id="security" aria-labelledby="secure-h">
         <div class="wrap">
-          <div class="top" data-reveal><p class="tag">Your data</p><h2 id="safe-h">Your records belong to your clinic</h2></div>
-          <ul class="deck">{records.map((r, i) => <li class="tile" data-reveal style={`--i:${i}`}><div><h3>{r.title}</h3><p>{r.body}</p></div><MiniPic name={r.pic} /></li>)}</ul>
-          <p class="safe-more"><a class="j-btn j-btn-line" href="/privacy/">Read our privacy policy</a></p>
+          <div class="secure-box" data-reveal>
+            <h2 id="secure-h">Private and secure</h2>
+            <ul>{secure.map((b, i) => <li class={hue(i)}><Icon name={b.icon} size={20} /><h3>{b.title}</h3><p>{b.body}</p></li>)}</ul>
+          </div>
         </div>
       </section>
 
       <section class="tiles-sec start" id="start" aria-labelledby="start-h">
         <div class="wrap">
           <div class="top" data-reveal><p class="tag">Getting started</p><h2 id="start-h">Start with the patient list you already have</h2></div>
-          <ol class="deck">{start.map((s, i) => <li class="tile" data-reveal style={`--i:${i}`}><div><b>{i + 1}</b><h3>{s.title}</h3><p>{s.body}</p></div><AppScreen id={s.id} /></li>)}</ol>
+          <ol class="deck">{start.map((s, i) => <li class:list={["tile", hue(i, 1)]} data-reveal style={`--i:${i}`}><div><b>{i + 1}</b><h3>{s.title}</h3><p>{s.body}</p></div><AppScreen id={s.id} /></li>)}</ol>
         </div>
       </section>
 
@@ -274,7 +281,7 @@ const faq = [
         <div class="wrap">
           <div class="top" data-reveal><p class="tag">Free guides</p><h2 id="guides-h">From the Ravefort blog</h2><p>How to call patients back, move off Excel and check the day’s money.</p></div>
           <ul>{guides.map((g, i) => (
-            <li data-reveal style={`--i:${i}`}><a href={g.href}>
+            <li class={["c-lavender", "c-blue", "c-pink"][i]} data-reveal style={`--i:${i}`}><a href={g.href}>
               <MiniPic name={g.pic} />
               <div class="tile"><p class="guide-meta">{g.category} · {g.time} min read</p><h3>{g.title}</h3>{i === 0 && <p>{g.body}</p>}<span class="guide-more" aria-hidden="true">Read the guide <Icon name="arrowRight" /></span></div>
             </a></li>
@@ -289,27 +296,34 @@ const faq = [
           <div>{faq.map((f, i) => <details open={i === 0}><summary>{f.q}<Icon name="plus" /></summary><p>{f.a}</p></details>)}</div>
         </div>
       </section>
+
+      <section class="close" aria-labelledby="close-h">
+        <div class="wrap">
+          <div class="close-box">
+            <div>
+              <h2 id="close-h">Let’s show you how it would work at your clinic</h2>
+              <p>The demo is free. We’ll take one patient from booking to return visit, answer whatever you want to ask, and go through the price.</p>
+              <a class="j-btn" href={DEMO_URL}>Book a free demo <Icon name="arrowRight" /></a>
+            </div>
+            <ol class="trip" aria-hidden="true">{trip.map(([step, what], i) => <li class={i === 4 ? "c-pale" : hue(i)}><b>{step}</b>{what}</li>)}</ol>
+          </div>
+        </div>
+      </section>
     </main>
 
-    <div class="finale">
-      <section class="close" aria-labelledby="close-h">
-        <div class="tile"><h2 id="close-h">Let’s show you how it would work at your clinic</h2><p>The demo is free. We’ll take one patient from booking to return visit, answer whatever you want to ask, and go through the price.</p></div>
-        <a class="demo-bar" href={DEMO_URL}>Book a free demo <Icon name="arrowRight" size={24} /></a>
-      </section>
-
-      <footer class="foot">
-        <a class="foot-mark" href="#top" aria-label="Ravefort home"><Logo class="foot-logo" /></a>
-        <div class="tile">
-          <div class="foot-grid">
-            <nav aria-labelledby="f1"><h2 id="f1">What it does</h2><ul>{steps.map((s) => <li><a href={`#${s.id}`}>{s.tab}</a></li>)}</ul></nav>
-            <nav aria-labelledby="f2"><h2 id="f2">Who it’s for</h2><ul>{roles.map((r) => <li><a href={`#${r.id}`}>{r.name}</a></li>)}</ul></nav>
-            <nav aria-labelledby="f3"><h2 id="f3">Ravefort</h2><ul><li><a href={DEMO_URL}>Book a demo</a></li><li><a href="/blog/">Guides</a></li><li><a href={LOGIN_URL}>Log in</a></li><li><a href="mailto:hello@ravefort.com">Email us</a></li></ul></nav>
-            <nav aria-labelledby="f4"><h2 id="f4">Legal</h2><ul><li><a href="/privacy/">Privacy policy</a></li><li><a href="/terms/">Terms</a></li><li><a href="#" data-cookie-settings>Cookie settings</a></li></ul></nav>
-          </div>
-          <p class="foot-base">Built for clinics in Nigeria, starting with dental.<br />© 2026 Ravefort Ltd. All rights reserved.</p>
+    <footer class="foot">
+      <div class="wrap foot-in">
+        <div class="foot-about">
+          <a href="#top" aria-label="Ravefort home"><Logo class="foot-logo" /></a>
+          <p>Built for clinics in Nigeria, starting with dental.</p>
         </div>
-      </footer>
-    </div>
+        <nav aria-labelledby="f1"><h2 id="f1">What it does</h2><ul>{steps.map((s) => <li><a href={`#${s.id}`}>{s.tab}</a></li>)}</ul></nav>
+        <nav aria-labelledby="f2"><h2 id="f2">Who it’s for</h2><ul>{roles.map((r) => <li><a href={`#${r.id}`}>{r.name}</a></li>)}</ul></nav>
+        <nav aria-labelledby="f3"><h2 id="f3">Ravefort</h2><ul><li><a href={DEMO_URL}>Book a demo</a></li><li><a href="/blog/">Guides</a></li><li><a href={LOGIN_URL}>Log in</a></li><li><a href="mailto:hello@ravefort.com">Email us</a></li></ul></nav>
+        <nav aria-labelledby="f4"><h2 id="f4">Legal</h2><ul><li><a href="/privacy/">Privacy policy</a></li><li><a href="/terms/">Terms</a></li><li><a href="#" data-cookie-settings>Cookie settings</a></li></ul></nav>
+        <p class="foot-base">© 2026 Ravefort Ltd. All rights reserved.</p>
+      </div>
+    </footer>
 
     <AnalyticsConsent clarityId={CLARITY_ID} gaId={GA_ID} privacyUrl="/privacy/" termsUrl="/terms/" compact />
 
@@ -431,7 +445,7 @@ const faq = [
   .ticks li { display: flex; align-items: flex-start; gap: .8rem; }
   .ticks :global(.icon) { flex: none; margin-top: .15em; color: var(--violet); }
 
-  .next, .journey, .team, .safe { padding-block: 5rem; }
+  .next, .journey, .team { padding-block: 5rem; }
   .flow { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .loop-film { position: relative; }
   .loop-pause { position: absolute; right: 1rem; bottom: 1rem; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border: 0; border-radius: 50%; background: #fff; color: var(--ink); cursor: pointer; }
@@ -441,15 +455,16 @@ const faq = [
   .helpers h3 { margin: .75rem 0 .2rem; font-size: 1.375rem; line-height: 1.25; }
   .helpers p, .control dd, .facts p, .faq details p { font-size: 1.0625rem; color: var(--soft); }
 
+  /* The page's colours. --tone fills a card or tile, --deep is for words on it (7:1 or better), --frame goes round a picture. */
+  .c-lavender { --tone: var(--lavender); --deep: #4526b5; --frame: var(--violet); }
+  .c-amber { --tone: #ffecc4; --deep: #733c00; --frame: var(--amber); }
+  .c-blue { --tone: #d8e8fc; --deep: #17468a; --frame: #86b8f2; }
+  .c-pink { --tone: #fde0e5; --deep: #8c1f45; --frame: #f5a3b5; }
+  .c-pale { --tone: var(--lavender-100); --deep: #4526b5; --frame: var(--lavender); }
+
   /* The five steps as cards: each sticks under the header and the next slides over it. */
   .cards { --r: 3rem; overflow: clip; border-radius: var(--r); }
   .card { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); box-sizing: border-box; margin-bottom: calc(var(--r) * -1); padding-bottom: var(--r); border-radius: var(--r) var(--r) 0 0; background: var(--tone); }
-  /* One colour per step: the card, its words (7:1 or better on the card) and the frame round the app screen. */
-  .card { --tone: var(--lavender); --deep: #4526b5; --frame: var(--violet); }
-  .card:nth-of-type(2) { --tone: #ffecc4; --deep: #733c00; --frame: var(--amber); }
-  .card:nth-of-type(3) { --tone: #d8e8fc; --deep: #17468a; --frame: #86b8f2; }
-  .card:nth-of-type(4) { --tone: #fde0e5; --deep: #8c1f45; --frame: #f5a3b5; }
-  .card:nth-of-type(5) { --tone: var(--lavender-100); --frame: var(--lavender); }
   .card > :global(.screen), .card :global(.film-ground) { background: var(--frame) !important; }
   .card:last-child { margin-bottom: 0; padding-bottom: 0; }
   .mark { display: block; }
@@ -480,7 +495,7 @@ const faq = [
   .control dt { font: 500 1.375rem/1.25 var(--font-display); }
   .control dd { margin-top: .4rem; }
 
-  /* From here down the page stays white and the colour sits in tiles, one violet in four strengths. */
+  /* From here down the page stays white and the colour sits in tiles. */
   .tiles-sec { padding-block: 5rem; }
   .tiles-sec + .tiles-sec { padding-top: 2.5rem; }
   .top { max-width: 46rem; margin-bottom: 2.5rem; }
@@ -488,9 +503,6 @@ const faq = [
   .top h2 + p { max-width: 38rem; margin-top: 1rem; font-size: 1.125rem; color: var(--soft); }
   .tile { box-sizing: border-box; border-radius: 1rem; background: var(--tone, var(--lavender-100)); }
   .deck { display: grid; grid-template-columns: repeat(4, 1fr); gap: .75rem; }
-  .deck > li:nth-child(2) { --tone: #ebe7fd; }
-  .deck > li:nth-child(3) { --tone: var(--lavender); }
-  .deck > li:nth-child(4) { --tone: #d5cdfb; }
   .deck h3 { font-size: 1.25rem; line-height: 1.25; }
   .deck h3 + p { margin-top: .5rem; }
 
@@ -502,7 +514,7 @@ const faq = [
   .picker-list [aria-selected="true"]::before { transform: none; opacity: 1; }
   :global(html:not(.js)) .picker-list { display: none; }
   .picker-panels { display: grid; gap: .75rem; }
-  .panel { display: grid; grid-template-columns: 1fr 1.15fr; align-items: center; gap: 1rem; box-sizing: border-box; min-height: 27rem; padding: 3rem; border-radius: 1rem; background: var(--lavender); }
+  .panel { display: grid; grid-template-columns: 1fr 1.15fr; align-items: center; gap: 1rem; box-sizing: border-box; min-height: 27rem; padding: 3rem; border-radius: 1rem; background: var(--tone); }
   .panel h3 { font: 400 2.25rem/1.1 "Newsreader", Georgia, serif; letter-spacing: -.018em; }
   .panel h3 + p { max-width: 24rem; margin-top: 1rem; font-size: 1.125rem; }
   .panel :global(.pic) { --tint: transparent; padding: 0; }
@@ -514,15 +526,20 @@ const faq = [
   .team img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 1rem; }
   .team .tile { flex: 1; padding: 1.5rem; }
 
-  .safe .tile, .start .tile { display: flex; flex-direction: column; justify-content: space-between; }
-  .safe .tile > div:first-child { padding: 1.75rem 1.5rem .5rem; }
-  .safe .tile :global(.pic) { --tint: transparent; align-items: end; min-height: 15rem; padding: 1.25rem 1.5rem 1.5rem; }
-  .safe h3 { font: 400 1.75rem/1.12 "Newsreader", Georgia, serif; letter-spacing: -.015em; }
-  .safe-more, .guides-all { margin-top: 1.75rem; }
+  .start .tile { display: flex; flex-direction: column; justify-content: space-between; }
+  /* Four short benefits in one box. */
+  .secure-box { box-sizing: border-box; padding: 2.5rem; border-radius: 1rem; background: var(--lavender-100); }
+  .secure h2 { font-size: 2.25rem; }
+  .secure ul { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; margin-top: 2rem; }
+  .secure li :global(.icon) { box-sizing: content-box; padding: .75rem; border-radius: .75rem; background: var(--tone); color: var(--deep); }
+  .secure li:first-child :global(.icon) { background: var(--lavender-200); }
+  .secure h3 { margin-top: 1rem; font-size: 1.25rem; line-height: 1.25; }
+  .secure p { margin-top: .4rem; text-wrap: pretty; }
 
+  .guides-all { margin-top: 1.75rem; }
   .start .deck { grid-template-columns: repeat(3, 1fr); }
   .start .tile > div:first-child { padding: 1.75rem 1.5rem .25rem; }
-  .start b { display: block; margin-bottom: 1.25rem; font: 400 2.5rem/1 "Newsreader", Georgia, serif; color: var(--violet); }
+  .start b { display: block; margin-bottom: 1.25rem; font: 400 2.5rem/1 "Newsreader", Georgia, serif; color: var(--deep); }
   .start .tile :global(.screen) { --gap: 1.5rem; background: none; }
   .start :global(.film-ground) { background: none !important; } /* the tile behind is the colour here */
 
@@ -530,37 +547,39 @@ const faq = [
   .guides li:first-child { grid-column: span 2; }
   .guides li a { display: grid; grid-template-columns: 15rem 1fr; gap: .75rem; height: 100%; }
   .guides li:first-child a { grid-template-columns: 1.5fr 1fr; }
-  .guides li :global(.pic) { border-radius: 1rem; }
+  .guides li :global(.pic) { --tint: var(--frame); border-radius: 1rem; }
   .guides li:first-child :global(.pic) { min-height: 25rem; }
   .guides .tile { display: flex; flex-direction: column; align-items: flex-start; padding: 1.5rem; }
-  .guides li:first-child .tile { --tone: var(--lavender); padding: 2.25rem; }
+  .guides li:first-child .tile { padding: 2.25rem; }
   .guide-meta { font-size: .875rem; }
   .guides h3 { margin-top: .6rem; font-size: 1.25rem; line-height: 1.3; }
   .guides li:first-child h3 { font: 400 2.25rem/1.12 "Newsreader", Georgia, serif; letter-spacing: -.018em; }
   .guides h3 + p { margin-top: 1rem; }
   .guide-more { display: inline-flex; align-items: center; gap: .5rem; margin-top: auto; padding-top: 1.25rem; font-weight: 500; }
-  .guide-more :global(.icon), .demo-bar :global(.icon) { transition: transform 200ms var(--ease-out); }
-  @media (hover: hover) and (pointer: fine) { .guides a:hover .guide-more :global(.icon), .demo-bar:hover :global(.icon) { transform: translateX(.25rem); } }
+  .guide-more :global(.icon), .close-box :global(.icon) { transition: transform 200ms var(--ease-out); }
+  @media (hover: hover) and (pointer: fine) { .guides a:hover .guide-more :global(.icon), .close-box .j-btn:hover :global(.icon) { transform: translateX(.25rem); } }
 
-  .finale { display: grid; grid-template-columns: 1.35fr 1fr; gap: .75rem; max-width: 84rem; margin: 0 auto; padding: 0 var(--gutter) var(--gutter); box-sizing: border-box; }
-  .close, .foot { display: flex; flex-direction: column; gap: .75rem; }
-  .close .tile { --tone: var(--lavender); flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 3rem; padding: 2.5rem; }
-  .close h2 { max-width: 12em; font-size: clamp(2.5rem, 1.2rem + 3.8vw, 4.5rem); line-height: 1.04; }
-  .close p { max-width: 30rem; font-size: 1.125rem; }
-  .demo-bar { display: flex; align-items: center; justify-content: space-between; padding: 1.75rem 2.5rem; border-radius: 1rem; background: var(--violet); color: #fff; font: 500 1.375rem/1.3 var(--font-sans); transition: background-color 150ms ease-out; }
-  .demo-bar:hover { background: var(--night); }
-  .foot-mark { display: grid; place-items: center; min-height: 10rem; border-radius: 1rem; background: var(--night); color: #fff; }
-  .foot :global(.foot-logo) { display: block; width: auto; height: 2.5rem; }
-  .foot .tile { flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 2.5rem; padding: 2rem; font-size: .9375rem; }
-  .foot-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.75rem 1.5rem; }
-  .foot h2 { margin-bottom: .35rem; font: 400 .875rem/1.5 var(--font-sans); letter-spacing: 0; color: var(--soft); }
-  .foot li a { display: inline-block; padding: .3rem 0; }
-  .foot li a:hover { text-decoration: underline; text-underline-offset: .2em; }
-  .foot-base { font-size: .875rem; color: var(--soft); }
+  /* The closing call is one box: words and button on the left, one visit in the card colours on the right. */
+  .close { padding-block: 1rem 5rem; }
+  .close-box { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); align-items: center; gap: 4rem; box-sizing: border-box; padding: 4.5rem 4rem; border-radius: 3rem; background: var(--violet); color: #fff; }
+  .close h2 { max-width: 11em; font-size: clamp(2.5rem, 1.4rem + 2.8vw, 3.75rem); line-height: 1.05; }
+  .close p { max-width: 31rem; margin-top: 1.25rem; font-size: 1.125rem; }
+  .close .j-btn { gap: .6rem; min-height: 3.5rem; margin-top: 2rem; padding-inline: 1.75rem; background: #fff; color: var(--ink); font-size: 1.0625rem; }
+  .close .j-btn:hover { background: var(--lavender); }
+  .close .j-btn:focus-visible { outline-color: #fff; }
+  .trip { border-radius: 1.5rem; overflow: clip; color: var(--ink); }
+  .trip li { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: -1.5rem; padding: 1.25rem 1.5rem 2.75rem; border-radius: 1.5rem 1.5rem 0 0; background: var(--tone); position: relative; }
+  .trip li:last-child { margin: 0; padding-bottom: 1.25rem; }
+  .trip b { font: 400 1.5rem/1.2 "Newsreader", Georgia, serif; letter-spacing: -.01em; color: var(--deep); }
 
-
-
-
+  .foot { padding-block: 0 2rem; font-size: .9375rem; }
+  .foot-in { display: grid; grid-template-columns: 1.7fr repeat(4, auto); gap: 2.5rem 3.5rem; }
+  .foot :global(.foot-logo) { display: block; width: auto; height: 2.25rem; }
+  .foot-about p { max-width: 14rem; margin-top: 1rem; }
+  .foot h2 { margin-bottom: .35rem; font: 500 .9375rem/1.6 var(--font-sans); letter-spacing: 0; }
+  .foot li a { display: inline-block; padding: .3rem 0; color: var(--soft); }
+  .foot li a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: .2em; }
+  .foot-base { grid-column: 1 / -1; padding-top: 1.5rem; border-top: 1px solid var(--line); font-size: .875rem; color: var(--soft); }
 
   .faq { padding-top: 5rem; }
   .faq-grid { display: grid; grid-template-columns: 1fr 1.7fr; gap: 4rem; }
@@ -583,9 +602,10 @@ const faq = [
     .note-row { margin-block: 0; }
     .one-grid, .control-grid, .faq-grid { grid-template-columns: minmax(0, 1fr); gap: 2.25rem; }
     .helpers { grid-template-columns: 1fr 1fr; }
+    .close-box { grid-template-columns: minmax(0, 1fr); gap: 2.5rem; padding: 3rem 2.5rem; border-radius: 1.75rem; }
   }
   @media (max-width: 1099px) {
-    .team .deck, .safe .deck { grid-template-columns: 1fr 1fr; }
+    .team .deck, .secure ul { grid-template-columns: 1fr 1fr; }
     .picker { grid-template-columns: minmax(0, 1fr); }
     .picker-list { flex-flow: row wrap; gap: .5rem; }
     .picker-list button { padding: 0 1rem; border-radius: 999px; background: var(--lavender-100); color: var(--ink); font-size: .9375rem; }
@@ -593,6 +613,9 @@ const faq = [
     .picker-list [aria-selected="true"], .picker-list [aria-selected="true"]:hover { background: var(--violet); color: #fff; }
     .panel { min-height: 22rem; padding: 2rem; }
     .guides li:not(:first-child) a { grid-template-columns: minmax(0, 1fr); grid-template-rows: 15rem 1fr; }
+    .foot-in { grid-template-columns: repeat(4, auto); }
+    .foot-about { grid-column: 1 / -1; }
+    .foot-about p { max-width: none; }
   }
   @media (max-width: 700px) {
     /* Phone type: 30px sections, 24px steps, 20px small headings, 16 and 15px text. */
@@ -622,17 +645,22 @@ const faq = [
     .tiles-sec + .tiles-sec { padding-top: 1rem; }
     .top { margin-bottom: 1.75rem; }
     .top h2 + p, .close p { font-size: 1rem; }
-    .deck, .team .deck, .safe .deck, .start .deck, .guides ul, .finale { grid-template-columns: minmax(0, 1fr); }
+    .deck, .team .deck, .start .deck, .guides ul { grid-template-columns: minmax(0, 1fr); }
     .deck p, .guides .tile p { font-size: .9375rem; line-height: 1.55; }
     .panel { grid-template-columns: minmax(0, 1fr); align-content: space-between; gap: 1.75rem; min-height: 0; padding: 1.5rem; }
-    .panel h3, .safe h3, .guides li:first-child h3 { font-size: 1.625rem; }
+    .panel h3, .guides li:first-child h3 { font-size: 1.625rem; }
     .panel h3 + p { margin-top: .6rem; font-size: 1rem; }
     .panel :global(.pic) { min-height: 12.5rem; }
     .team li { display: grid; grid-template-columns: 7rem 1fr; gap: 0; overflow: hidden; border-radius: 1rem; background: var(--tone, var(--lavender-100)); }
     .team img { height: 100%; aspect-ratio: auto; border-radius: 0; }
     .team .tile { padding: 1.25rem; }
-    .safe .tile :global(.pic) { display: none; }
-    .safe .tile > div:first-child { padding: 1.5rem; }
+    .secure-box { padding: 1.5rem 1.25rem; }
+    .secure h2 { font-size: 1.625rem; }
+    .secure ul { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; margin-top: 1.25rem; }
+    .secure li { display: grid; grid-template-columns: auto 1fr; column-gap: 1rem; }
+    .secure li :global(.icon) { grid-row: span 2; }
+    .secure h3 { margin-top: 0; font-size: 1.125rem; }
+    .secure p { margin-top: .2rem; font-size: .9375rem; line-height: 1.55; }
     .start .tile > div:first-child { display: grid; grid-template-columns: auto 1fr; column-gap: .9rem; align-items: baseline; padding: 1.5rem 1.25rem 0; }
     .start .tile p { grid-column: span 2; }
     .start b { margin: 0; font-size: 2rem; }
@@ -645,12 +673,17 @@ const faq = [
     .guides li:not(:first-child) :global(.pic) { display: none; }
     .guides li:first-child .tile { padding: 1.5rem; }
     .guides li:not(:first-child) h3 { font-size: 1.125rem; }
-    .finale { padding-inline: .75rem; padding-bottom: .75rem; }
-    .close .tile { gap: 1.5rem; padding: 1.75rem 1.5rem; }
+    .close { padding-block: 0 3.5rem; }
+    .close .wrap { padding-inline: .6rem; }
+    .close-box { gap: 2rem; padding: 2rem 1.25rem 1.25rem; }
     .close h2 { font-size: 2.25rem; }
-    .demo-bar { padding: 1.4rem 1.5rem; font-size: 1.125rem; }
-    .foot-mark { min-height: 7rem; }
-    .foot .tile { padding: 1.5rem; }
+    .close p { margin-top: 1rem; }
+    .close .j-btn { width: 100%; margin-top: 1.5rem; }
+    .trip { border-radius: 1.25rem; }
+    .trip li { padding: 1rem 1.15rem 2.5rem; border-radius: 1.25rem 1.25rem 0 0; }
+    .trip li:last-child { padding-bottom: 1rem; }
+    .trip b { font-size: 1.25rem; }
+    .foot-in { grid-template-columns: 1fr 1fr; gap: 1.75rem 1.5rem; }
   }
   /* Reduced motion keeps the fades and drops the movement. */
   @media (prefers-reduced-motion: reduce) {
