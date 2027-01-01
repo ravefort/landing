@@ -260,7 +260,15 @@ const faq = [
       <section class="tiles-sec team" id="team" aria-labelledby="team-h">
         <div class="wrap">
           <div class="top" data-reveal><p class="tag">Who it’s for</p><h2 id="team-h">Your staff only see what they need</h2><p>Give each person a role when you invite them, or make your own. You can change what a role shows at any time.</p></div>
-          <ul class="deck">{roles.map((r, i) => <li id={r.id} class={hue(i)} data-reveal style={`--i:${i}`}><img src={r.img} loading="lazy" alt={r.alt} style={`object-position:${r.pos}`} /><div class="tile"><h3>{r.name}</h3><p>{r.body}</p></div></li>)}</ul>
+        </div>
+        {/* One row that runs to the edge of the window and scrolls sideways, like the people row on the homepage. */}
+        <div class="people" role="region" aria-labelledby="team-h" tabindex="0" data-reveal>
+          <ul>{roles.map((r, i) => <li id={r.id} class={hue(i)}><img src={r.img} loading="lazy" alt={r.alt} style={`object-position:${r.pos}`} /><div class="tile"><h3>{r.name}</h3><p>{r.body}</p></div></li>)}</ul>
+        </div>
+        <div class="wrap people-nav">
+          <div class="people-dots" aria-hidden="true">{roles.map((_, i) => <i class:list={{ on: i === 0 }}></i>)}</div>
+          <button type="button" data-dir="-1" aria-label="Previous" aria-disabled="true"><Icon name="arrowRight" /></button>
+          <button type="button" data-dir="1" aria-label="Next"><Icon name="arrowRight" /></button>
         </div>
       </section>
 
@@ -447,6 +455,33 @@ const faq = [
       pick(0);
       new ResizeObserver(() => jump(middle(tabs[chosen]))).observe(view);
       new ResizeObserver(() => jump(middle(tabs[chosen]))).observe(list);
+
+      // Who it's for: the arrows move the row one card at a time, and the dots show which card is first.
+      const people = document.querySelector<HTMLElement>(".people")!;
+      const folk = [...people.querySelectorAll<HTMLElement>("li")];
+      const arrows = [...document.querySelectorAll<HTMLElement>(".people-nav button")];
+      const dots = document.querySelectorAll(".people-dots i");
+      const mark = () => {
+        const end = people.scrollWidth - people.clientWidth, x = people.scrollLeft, step = folk[1].offsetLeft - folk[0].offsetLeft;
+        arrows.forEach((b) => b.setAttribute("aria-disabled", String(b.dataset.dir === "-1" ? x <= 1 : x >= end - 1)));
+        const at = x >= end - 1 ? folk.length - 1 : Math.round(x / step);
+        dots.forEach((dot, i) => dot.classList.toggle("on", i === at));
+      };
+      arrows.forEach((b) => b.addEventListener("click", () => people.scrollBy({ left: Number(b.dataset.dir) * (folk[1].offsetLeft - folk[0].offsetLeft) })));
+      people.addEventListener("scroll", mark, { passive: true });
+      // A link to one card (the menu has them) brings the whole card in. Left alone, the browser can stop with it cut off.
+      const bring = (id: string) => {
+        const card = folk.find((li) => li.id === id);
+        if (card) setTimeout(() => people.scrollTo({ left: card.offsetLeft - folk[0].offsetLeft }));
+      };
+      document.addEventListener("click", (e) => {
+        const link = (e.target as Element).closest<HTMLAnchorElement>('a[href^="#"]');
+        if (link) bring(link.hash.slice(1));
+      });
+      addEventListener("hashchange", () => bring(location.hash.slice(1)));
+      addEventListener("load", () => bring(location.hash.slice(1)));
+      addEventListener("resize", mark);
+      mark();
 
       // The card stack, the same as on the homepage. Everything follows the scroll position, with no timers.
       const stack = document.querySelector<HTMLElement>(".cards")!;
@@ -682,9 +717,24 @@ const faq = [
   :global(.js) .panel.on { visibility: visible; opacity: 1; }
   @media (min-width: 1100px) { .panel :global(.pic) { zoom: 1.35; } }
 
-  .team li { display: flex; flex-direction: column; gap: .75rem; }
-  .team img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 1rem; }
-  .team .tile { flex: 1; padding: 1.5rem; }
+  .people { --side: max(var(--gutter), calc((100% - 84rem) / 2 + var(--gutter))); display: flex; padding-inline: var(--side); overflow-x: auto; overscroll-behavior-x: contain; scroll-behavior: smooth; scroll-snap-type: x mandatory; scroll-padding-inline: var(--side); scrollbar-width: none; }
+  .people::-webkit-scrollbar { display: none; }
+  .people:focus-visible { outline-offset: -3px; }
+  .people ul { flex: none; display: flex; gap: .75rem; }
+  .people li { flex: none; display: flex; flex-direction: column; gap: .75rem; box-sizing: border-box; width: 24rem; scroll-snap-align: start; }
+  .people img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 1rem; }
+  .people .tile { flex: 1; padding: 1.5rem; }
+  .people h3 { font-size: 1.25rem; line-height: 1.25; }
+  .people h3 + p { margin-top: .5rem; }
+  .people-nav { display: flex; align-items: center; justify-content: flex-end; gap: .5rem; margin-top: 1.25rem; }
+  .people-nav button { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border: 0; border-radius: 50%; background: var(--lavender); color: var(--ink); cursor: pointer; transition: background-color 200ms ease, opacity 200ms ease; }
+  .people-nav button[data-dir="-1"] :global(.icon) { transform: scaleX(-1); }
+  .people-nav button[aria-disabled="true"] { opacity: .4; cursor: default; }
+  @media (hover: hover) and (pointer: fine) { .people-nav button:not([aria-disabled="true"]):hover { background: var(--lavender-200); } }
+  .people-dots { display: none; gap: .5rem; margin-right: auto; }
+  .people-dots i { width: .5rem; height: .5rem; border-radius: 999px; background: var(--lavender-200); transition: width 200ms var(--ease-out), background-color 200ms var(--ease-out); }
+  .people-dots i.on { width: 1.25rem; background: var(--violet); }
+  :global(html:not(.js)) .people-nav { display: none; }
 
   .start .tile { display: flex; flex-direction: column; justify-content: space-between; }
   /* Four short benefits in one box. */
@@ -765,7 +815,7 @@ const faq = [
     .close-box { grid-template-columns: minmax(0, 1fr); gap: 2.5rem; padding: 3rem 2.5rem; border-radius: 1.75rem; }
   }
   @media (max-width: 1099px) {
-    .team .deck, .secure ul { grid-template-columns: 1fr 1fr; }
+    .secure ul { grid-template-columns: 1fr 1fr; }
     .panel { min-height: 22rem; padding: 2rem; }
     .guides li:not(:first-child) a { grid-template-columns: minmax(0, 1fr); grid-template-rows: 15rem 1fr; }
     .foot-in { grid-template-columns: repeat(4, auto); }
@@ -801,8 +851,8 @@ const faq = [
     .tiles-sec + .tiles-sec { padding-top: 1rem; }
     .top { margin-bottom: 1.75rem; }
     .top h2 + p, .close p { font-size: 1rem; }
-    .deck, .team .deck, .start .deck, .guides ul { grid-template-columns: minmax(0, 1fr); }
-    .deck p, .guides .tile p { font-size: .9375rem; line-height: 1.55; }
+    .deck, .start .deck, .guides ul { grid-template-columns: minmax(0, 1fr); }
+    .deck p, .people .tile p, .guides .tile p { font-size: .9375rem; line-height: 1.55; }
     .panel { grid-template-columns: minmax(0, 1fr); align-content: space-between; gap: 1.75rem; min-height: 0; padding: 1.5rem; }
     .panel h3, .guides li:first-child h3 { font-size: 1.625rem; }
     /* On phones the pictures reach the bottom corner, so the button sits beside the heading. */
@@ -810,9 +860,10 @@ const faq = [
     .panel h3 { padding-right: 2.75rem; }
     .panel h3 + p { margin-top: .6rem; font-size: 1rem; }
     .panel :global(.pic) { min-height: 12.5rem; }
-    .team li { display: grid; grid-template-columns: 7rem 1fr; gap: 0; overflow: hidden; border-radius: 1rem; background: var(--tone, var(--lavender-100)); }
-    .team img { height: 100%; aspect-ratio: auto; border-radius: 0; }
-    .team .tile { padding: 1.25rem; }
+    .people li { width: min(82vw, 20rem); }
+    .people img { aspect-ratio: 5 / 4; }
+    .people .tile { padding: 1.25rem; }
+    .people-dots { display: flex; }
     .secure-box { padding: 1.5rem 1.25rem; }
     .secure h2 { font-size: 1.625rem; }
     .secure ul { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; margin-top: 1.25rem; }
@@ -846,7 +897,8 @@ const faq = [
   }
   /* Reduced motion keeps the fades and drops the movement. */
   @media (prefers-reduced-motion: reduce) {
-    .picker-row, .picker-list button { transition: none; }
+    .picker-row, .picker-list button, .people-dots i { transition: none; }
+    .people { scroll-behavior: auto; }
     .picker-pause { display: none; }
     .hero-photo { animation: none; }
     .loop-pause { display: none; }
