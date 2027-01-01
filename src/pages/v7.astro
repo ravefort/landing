@@ -883,11 +883,12 @@ const faq = [
   :global(.js) .back { transition: opacity 700ms ease 1100ms, transform 700ms cubic-bezier(.2, 0, .2, 1) 1100ms; }
   :global(.js) .badge:not(.in) .back { opacity: 0; transform: translateY(.75rem); }
 
-  .foot { padding-block: 0 2rem; font-size: .9375rem; }
+  .foot { padding-block: 4.5rem 2rem; background: #4526b5; color: #fff; font-size: .9375rem; }
+  .foot :focus-visible { outline-color: #fff; }
   .foot-in { display: grid; grid-template-columns: 1.7fr repeat(4, auto); gap: 2.5rem 3.5rem; }
   .foot :global(.foot-logo) { display: block; width: auto; height: 2.25rem; }
-  /* On white the symbol is Violet and the name stays Night. Over the photo the whole logo is white. */
-  :global(.jn-logo path:nth-child(-n + 2)), .foot :global(.foot-logo path:nth-child(-n + 2)) { fill: var(--violet); }
+  /* On white the symbol is Violet and the name stays Night. Over the photo and in the footer the whole logo is white. */
+  :global(.jn-logo path:nth-child(-n + 2)) { fill: var(--violet); }
   :global(.jn.is-over .jn-logo path:nth-child(-n + 2)) { fill: #fff; }
 
   /* The bar glides back when you scroll up, and its text settles just after it. It leaves faster than it arrives.
@@ -905,9 +906,9 @@ const faq = [
   :global(#jn .j-btn-main:hover) { transition-duration: 150ms; }
   .foot-about p { max-width: 14rem; margin-top: 1rem; }
   .foot h2 { margin-bottom: .35rem; font: 500 .9375rem/1.6 var(--font-sans); letter-spacing: 0; }
-  .foot li a { display: inline-block; padding: .3rem 0; color: var(--soft); }
-  .foot li a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: .2em; }
-  .foot-base { grid-column: 1 / -1; padding-top: 1.5rem; border-top: 1px solid var(--line); font-size: .875rem; color: var(--soft); }
+  .foot li a { display: inline-block; padding: .3rem 0; color: var(--lavender); }
+  .foot li a:hover { color: #fff; text-decoration: underline; text-underline-offset: .2em; }
+  .foot-base { grid-column: 1 / -1; padding-top: 1.5rem; border-top: 1px solid rgb(255 255 255 / .2); font-size: .875rem; color: var(--lavender); }
 
   .faq { --line: #e3c78b; background: #ffecc4; }
   .faq .tag { background: #fff; }
@@ -1050,6 +1051,7 @@ const faq = [
     .close .j-btn { width: 100%; margin-top: 1.5rem; }
     .badge { width: min(78%, 16rem); margin-block: .5rem 1rem; }
     .back { right: -1.25rem; }
+    .foot { padding-top: 3rem; }
     .foot-in { grid-template-columns: 1fr 1fr; gap: 1.75rem 1.5rem; }
   }
   /* Reduced motion keeps the fades and drops the movement. */
