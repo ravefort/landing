@@ -166,7 +166,7 @@ const faq = [
         </ul>
       </section>
 
-      {/* Four places hold one patient's details. Their lines stop short of her record until the scroll sets off the change, which then finishes by itself. */}
+      {/* One patient's details sit in four places with nothing joining them. Scrolling sets off the change: the places line up and join into one record. */}
       <section class="one" aria-labelledby="one-h">
         <div class="stage">
           <div class="wrap">
@@ -184,10 +184,9 @@ const faq = [
               </div>
             </div>
             <div class="join" aria-hidden="true">
-              <ul>{places.map(([icon, name, holds]) => <li><PlaceLogo name={icon} /><span><b>{name}</b>{holds}</span></li>)}</ul>
+              <ul>{places.map(([icon, name, holds], i) => <li style={`--i:${i}`}><PlaceLogo name={icon} /><span><b>{name}</b>{holds}</span></li>)}</ul>
               <div class="lines">
                 <svg class="across" viewBox="0 0 100 100" preserveAspectRatio="none">{[12.5, 37.5, 62.5, 87.5].map((y) => <path d={`M0 ${y}H48C74 ${y} 70 50 92 50H100`} />)}</svg>
-                {[[12.5, 11.8], [37.5, 37.3], [62.5, 62.7], [87.5, 88.2]].map(([y, x]) => <i style={`--y:${y}%;--x:${x}%`}></i>)}
                 <svg class="down" viewBox="0 0 100 100" preserveAspectRatio="none">{[11.8, 37.3, 62.7, 88.2].map((x) => <path d={`M${x} 0V44C${x} 80 50 62 50 94V100`} />)}</svg>
               </div>
               <div class="record">
@@ -391,14 +390,14 @@ const faq = [
       const scene = one.querySelector<HTMLElement>(".stage")!;
       const calmOne = matchMedia("(prefers-reduced-motion: reduce)");
       const join = () => {
-        const top = one.getBoundingClientRect().top, spare = one.offsetHeight - scene.offsetHeight;
-        if (top < innerHeight * 0.5) one.classList.add("seen");
-        one.classList.toggle("solved", one.classList.contains("pinned") && -top > spare * 0.4);
+        const spare = one.offsetHeight - scene.offsetHeight;
+        one.classList.toggle("solved", one.classList.contains("pinned") && -one.getBoundingClientRect().top > spare * 0.4);
       };
       const pin = () => {
         one.classList.toggle("pinned", !calmOne.matches);
         // Too tall for the window (small screen or large text): leave it as an ordinary section.
-        if (scene.scrollHeight > scene.clientHeight + 1) one.classList.remove("pinned");
+        const { paddingTop, paddingBottom } = getComputedStyle(scene);
+        if ((scene.firstElementChild as HTMLElement).offsetHeight > scene.clientHeight - parseFloat(paddingTop) - parseFloat(paddingBottom) + 1) one.classList.remove("pinned");
         join();
       };
       pin();
@@ -652,8 +651,8 @@ const faq = [
   .turn h3 { font: 400 clamp(2rem, 1.4rem + 1.7vw, 2.75rem)/1.12 "Newsreader", Georgia, serif; letter-spacing: -.018em; }
   .turn .lead { max-width: 42rem; margin-top: .9rem; color: var(--ink); }
   .turn .j-btn { margin-top: 1.5rem; }
-  .join { --tall: 19rem; display: grid; grid-template-columns: 17rem minmax(0, 1fr) 23rem; align-items: center; margin-top: 2.75rem; }
-  .join ul { display: grid; grid-template-rows: repeat(4, 1fr); height: var(--tall); align-items: center; }
+  .join { --tall: 19rem; container-type: inline-size; display: grid; grid-template-columns: 17rem minmax(0, 1fr) 23rem; align-items: center; margin-top: 2.75rem; }
+  .join ul { position: relative; z-index: 1; display: grid; grid-template-rows: repeat(4, 1fr); height: var(--tall); align-items: center; }
   .join li { display: flex; align-items: center; gap: .85rem; box-sizing: border-box; min-height: 4.1rem; padding: .6rem 1.1rem; border: 1px solid var(--lavender-200); border-radius: .9rem; background: #fff; font-size: .9375rem; line-height: 1.35; color: var(--soft); }
   .join li b { display: block; color: var(--ink); font-weight: 500; font-size: 1rem; }
   .join li :global(.logo) { flex: none; display: block; width: 2.25rem; height: 2.25rem; }
@@ -661,37 +660,46 @@ const faq = [
   .lines svg { display: block; width: 100%; height: 100%; overflow: visible; }
   .lines path { fill: none; stroke: var(--violet); stroke-width: 1.75; vector-effect: non-scaling-stroke; }
   .lines .down { display: none; }
-  .lines i { position: absolute; top: var(--y); left: 42%; width: .6rem; height: .6rem; margin: -.3rem; border-radius: 50%; background: var(--violet); opacity: 0; }
   .record { box-sizing: border-box; min-height: var(--tall); display: flex; flex-direction: column; padding: 1.25rem 1.5rem .5rem; border: 1px solid var(--lavender-200); border-radius: 1.1rem; background: #fff; font-size: 1.0625rem; }
   .record > p { display: flex; align-items: center; gap: .65rem; margin-bottom: 1rem; font: 500 1.25rem/1.3 var(--font-display); }
   .record > p :global(.icon) { flex: none; color: var(--violet); }
   .record dl { flex: 1; display: grid; }
   .record dl > div { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .6rem 0; border-top: 1px solid var(--line); }
   .record dt { color: var(--soft); }
-  .record dd { position: relative; font-weight: 500; }
-  /* Pinned: the stage holds still for one extra screen. Before the change, the record is there with its answers missing. */
+  .record dd { font-weight: 500; }
+  /* Pinned: the stage holds still for one extra screen. Before the change, the places are scattered over the whole picture. */
   .one.pinned { height: 200vh; height: 200svh; background: none; }
-  .pinned .stage { --turned: cubic-bezier(.2, 0, .2, 1); position: sticky; top: 0; display: grid; align-items: center; height: 100vh; height: 100svh; padding-block: calc(var(--bar) + 1rem) 1.5rem; background: #fff; transition: background-color 800ms var(--turned); }
+  .pinned .stage { --turned: cubic-bezier(.65, 0, .35, 1); position: sticky; top: 0; display: grid; align-items: center; height: 100vh; height: 100svh; padding-block: calc(var(--bar) + 1rem) 1.5rem; background: #fff; transition: background-color 1200ms var(--turned); }
   .pinned.solved .stage { background: var(--lavender); }
   .pinned .turn { gap: 0; }
-  .pinned :is(.turn-from, .turn-to) { grid-area: 1 / 1; transition: opacity 300ms ease, transform 800ms var(--turned); }
+  .pinned :is(.turn-from, .turn-to) { grid-area: 1 / 1; transition: opacity 500ms var(--turned), transform 900ms var(--turned); }
   .pinned .turn-from { align-self: end; }
   .pinned .turn-from .tag { background: var(--lavender); }
   .pinned .turn-to { opacity: 0; transform: translateY(1.25rem); pointer-events: none; }
   .pinned.solved .turn-from { opacity: 0; transform: translateY(-1.25rem); pointer-events: none; }
-  .pinned.solved .turn-to { opacity: 1; transform: none; pointer-events: auto; transition-duration: 600ms, 800ms; }
-  .pinned.solved .turn-to, .pinned:not(.solved) .turn-from { transition-delay: 250ms; }
-  .pinned .lines svg { clip-path: inset(-2px 100% -2px 0); transition: clip-path 900ms var(--turned); }
-  .pinned.seen .lines svg { clip-path: inset(-2px 58% -2px 0); }
-  .pinned.solved .lines svg { clip-path: inset(-2px 0 -2px 0); transition-delay: 150ms; }
-  .pinned .lines i { transform: scale(.5); transition: opacity 250ms ease, transform 250ms var(--ease-out); }
-  .pinned.seen:not(.solved) .lines i { opacity: 1; transform: none; transition-delay: 750ms; }
-  .pinned .record dd span { display: block; opacity: 0; transform: translateX(-.5rem); transition: opacity 200ms ease, transform 200ms ease; }
-  .pinned .record dd::after { content: ""; position: absolute; right: 0; top: 50%; width: 7rem; height: .7rem; margin-top: -.35rem; border-radius: 1rem; background: var(--lavender); transition: opacity 300ms ease; }
-  .pinned.solved .record dd span { opacity: 1; transform: none; transition: opacity 500ms ease, transform 600ms var(--turned); transition-delay: calc(800ms + var(--i) * 110ms); }
-  .pinned.solved .record dd::after { opacity: 0; transition-delay: calc(750ms + var(--i) * 110ms); }
+  .pinned.solved .turn-to { opacity: 1; transform: none; pointer-events: auto; transition-duration: 800ms, 1000ms; }
+  .pinned.solved .turn-to, .pinned:not(.solved) .turn-from { transition-delay: 350ms; }
+  .join li:nth-child(1) { --x: .02; --y: .06; }
+  .join li:nth-child(2) { --x: .6; --y: -.27; }
+  .join li:nth-child(3) { --x: .3; --y: .1; }
+  .join li:nth-child(4) { --x: .97; --y: -.17; }
+  .pinned .join li { transition: transform 1200ms var(--turned) calc(var(--i) * 60ms); }
+  .pinned:not(.solved) .join li { transform: translate(calc((100cqw - 100%) * var(--x)), calc(var(--tall) * var(--y))) scale(1.08); }
+  .pinned .lines svg { clip-path: inset(-2px 100% -2px 0); transition: clip-path 500ms var(--turned); }
+  .pinned.solved .lines svg { clip-path: inset(-2px 0 -2px 0); transition: clip-path 1000ms var(--turned) 1050ms; }
+  .pinned .record { opacity: 0; transform: translateX(1.5rem); transition: opacity 400ms var(--turned), transform 700ms var(--turned); }
+  .pinned.solved .record { opacity: 1; transform: none; transition: opacity 800ms var(--turned) 600ms, transform 1000ms var(--turned) 600ms; }
+  .pinned .record dd span { display: block; opacity: 0; transition: opacity 200ms ease; }
+  .pinned.solved .record dd span { opacity: 1; transition: opacity 600ms var(--turned) calc(1600ms + var(--i) * 100ms); }
   @media (max-height: 740px) and (min-width: 760px) { .turn .j-btn { margin-top: 1rem; } .join { --tall: 15rem; margin-top: 1.25rem; } .pinned .stage { padding-bottom: 1rem; } .join li { min-height: 3.25rem; padding-block: .2rem; } .join li :global(.logo) { width: 2rem; height: 2rem; } .record { padding-top: .9rem; font-size: 1rem; } .record > p { margin-bottom: .6rem; } .record dl > div { padding: .35rem 0; } }
-  @media (min-width: 760px) and (max-width: 1099px) { .join { grid-template-columns: 15rem minmax(0, 1fr) 19rem; } .join li { padding-inline: .85rem; font-size: .875rem; } .record { padding-inline: 1.15rem; font-size: 1rem; } .pinned .record dd::after { width: 5.5rem; } }
+  @media (min-width: 760px) and (max-width: 1099px) { .join { grid-template-columns: 15rem minmax(0, 1fr) 19rem; } .join li { padding-inline: .85rem; font-size: .875rem; } .record { padding-inline: 1.15rem; font-size: 1rem; } }
+  @media (min-width: 1100px) {
+    .join li:nth-child(1) { --x: .04; --y: .1; }
+    .join li:nth-child(2) { --x: .94; --y: -.72; }
+    .join li:nth-child(3) { --x: .36; --y: .17; }
+    .join li:nth-child(4) { --x: .8; --y: -.36; }
+    .pinned:not(.solved) .join li { transform: translate(calc((100cqw - 100%) * var(--x)), calc(var(--tall) * var(--y))) scale(1.25); }
+  }
   .lead { margin-top: 1.25rem; max-width: 32rem; font-size: 1.125rem; color: var(--soft); }
 
   .next, .journey, .team { padding-block: 5rem; }
@@ -940,16 +948,23 @@ const faq = [
     .lines { height: 5.5rem; }
     .lines .across { display: none; }
     .lines .down { display: block; }
-    .lines i { top: 40%; left: var(--x); }
+    .join li:nth-child(1) { --x: 8cqw; --y: 1.5rem; }
+    .join li:nth-child(2) { --x: 36cqw; --y: 3rem; }
+    .join li:nth-child(3) { --x: -28cqw; --y: 9.5rem; }
+    .join li:nth-child(4) { --x: -9cqw; --y: 12.75rem; }
+    .pinned:not(.solved) .join li { transform: translate(var(--x), var(--y)) scale(1.3); }
+    .pinned .record { transform: translateY(1.25rem); }
+    .pinned.solved .record { transform: none; }
     .pinned .lines svg { clip-path: inset(0 -2px 100% -2px); }
-    .pinned.seen .lines svg { clip-path: inset(0 -2px 60% -2px); }
     .pinned.solved .lines svg { clip-path: inset(0 -2px 0 -2px); }
     .record { padding: 1rem 1.15rem .35rem; font-size: 1rem; }
     .record > p { margin-bottom: .75rem; font-size: 1.125rem; }
     .gain { grid-template-columns: minmax(0, 1fr); }
   }
   /* Phones whose browser bars leave a short window. */
-  @media (max-width: 759px) and (max-height: 740px) {
+  @media (max-width: 759px) and (max-height: 790px) {
+    .join li:nth-child(3) { --y: 8.5rem; }
+    .join li:nth-child(4) { --y: 11.5rem; }
     .pinned .stage { padding-block: calc(var(--bar) + .5rem) .5rem; }
     .pinned .turn .tag { margin-bottom: .6rem; }
     .pinned .turn :is(h2, h3) { font-size: 1.625rem; }
