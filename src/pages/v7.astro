@@ -27,7 +27,6 @@ const facts = [
   { big: "1 list", label: "of who to call", body: "Each patient who’s due back is on it once, so two people don’t end up calling the same person." },
 ];
 const record = [["Booked online", "Fri 2 Oct"], ["Paid", "₦20,000"], ["Due back", "April"], ["Called by", "Tola"]];
-const onRecord = ["The visits they’ve had, and who looked after them", "Whether they pay themselves or use an HMO", "Their quotes, payments and receipts, and anything they still owe", "When they’re due back, and how the last call went"];
 const flow = [
   { when: "Today", what: "Visit finished", note: "Scaling and polishing" },
   { when: "In six months", what: "Due back", note: "On your list to call" },
@@ -62,12 +61,12 @@ const hues = ["lavender", "amber", "blue", "pink"];
 const hue = (i: number, from = 0) => `c-${hues[(i + from) % 4]}`;
 // The picture in the closing block: one visit through the five steps, in their card colours.
 const trip = [["Booking", "Fri 2 Oct, 10:00am"], ["Visit", "Completed"], ["Payment", "₦20,000"], ["Recall", "Due 2 April"], ["Reports", "Came back"]];
-const control = [
-  { title: "What’s been paid, and what hasn’t", body: "Pick your dates and see what you billed, what came in, and what patients and HMOs still owe." },
-  { title: "When it’s time to check your accounts", body: "Every payment is on one Transactions list. Search it, match it to your bank statement, and export it for your accountant." },
-  { title: "You set the prices", body: "Give each service a fixed price, or a range if it varies. Staff can’t charge anything outside it." },
-  { title: "You can see who changed what", body: "Every change to a payment or to someone’s access is saved with a name and a time. Cancelled receipts stay on record too." },
-  { title: "When someone leaves", body: "Suspend their access the same day. Your patients and their history stay with the clinic." },
+const places = [["calendar", "Booking app"], ["fileText", "Excel"], ["comment", "WhatsApp"], ["pin", "Sticky note"]];
+const benefits = [
+  { icon: "magnifier", title: "Check your accounts in one place", body: "Every payment is on one Transactions list. Search it, match it to your bank statement, and export it for your accountant." },
+  { icon: "receipt", title: "Charge the prices you set", body: "Give each service a fixed price, or a range if it varies. Staff can’t charge anything outside it." },
+  { icon: "clock", title: "See who changed what", body: "Every change to a payment or to someone’s access is saved with a name and a time. Cancelled receipts stay on record too." },
+  { icon: "persons", title: "Keep your patients when staff leave", body: "Suspend their access the same day. Your patients and their history stay with the clinic." },
 ];
 const local = [
   { pic: "hmos", title: "HMOs you already work with", body: "The 93 on the NHIA’s list are already there. If one of yours is missing, you can add it." },
@@ -167,20 +166,36 @@ const faq = [
         </ul>
       </section>
 
+      {/* The problem turns into the answer as you scroll: four lines run from four places and join at one record. */}
       <section class="one" aria-labelledby="one-h">
-        <div class="wrap one-grid">
-          <div class="one-pic" data-reveal aria-hidden="true">
-            <img src="/photos/hero-clinic-1280.webp" width="1280" height="686" loading="lazy" alt="" />
-            <div class="record">
-              <p>Bola Johnson</p>
-              <dl>{record.map(([k, v], i) => <div style={`--i:${i}`}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+        <div class="stage">
+          <div class="wrap">
+            <div class="turn">
+              <div class="turn-from">
+                <p class="tag">The problem</p>
+                <h2 id="one-h">You look in four places for one patient</h2>
+                <p class="lead">The booking is in one app, the payment is in Excel, the last chat is on WhatsApp, and the note about calling them back is stuck to somebody’s desk.</p>
+              </div>
+              <div class="turn-to">
+                <p class="tag">The solution</p>
+                <h3>In Ravefort, you look in one</h3>
+                <p class="lead">Search for the patient from any page. You’ll see their visits, what they’ve paid and still owe, whether they use an HMO, and how the last call went.</p>
+                <a class="j-btn j-btn-main" href={DEMO_URL}>Book a free demo</a>
+              </div>
             </div>
-          </div>
-          <div data-reveal style="--i:1">
-            <h2 id="one-h">Stop looking in four places for one patient</h2>
-            <p class="lead">The booking is in one app, the payment is in Excel, the last chat is on WhatsApp, and the note about calling them back is stuck to somebody’s desk. In Ravefort you search for the patient from any page, and it’s all there.</p>
-            <ul class="ticks">{onRecord.map((t) => <li><Icon name="circleCheckFill" size={22} />{t}</li>)}</ul>
-            <a class="j-btn j-btn-main" href={DEMO_URL}>Book a free demo</a>
+            <div class="join" aria-hidden="true">
+              <ul>{places.map(([icon, name]) => <li><Icon name={icon} size={18} />{name}</li>)}</ul>
+              <div class="lines">
+                <svg class="across" viewBox="0 0 100 100" preserveAspectRatio="none">{[12.5, 37.5, 62.5, 87.5].map((y) => <path d={`M0 ${y}H48C74 ${y} 70 50 92 50H100`} />)}</svg>
+                <svg class="down" viewBox="0 0 100 100" preserveAspectRatio="none">{[12.5, 37.5, 62.5, 87.5].map((x) => <path d={`M${x} 0V30C${x} 74 50 60 50 92V100`} />)}</svg>
+              </div>
+              <div class="record-spot">
+                <div class="record">
+                  <p>Bola Johnson</p>
+                  <dl>{record.map(([k, v], i) => <div style={`--i:${i}`}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -236,11 +251,12 @@ const faq = [
 
       <section class="control" id="control" aria-labelledby="control-h">
         <div class="wrap">
-          <div class="head" data-reveal><h2 id="control-h">Know how the clinic is doing without asking around</h2><p>You can’t be at the desk all day. Open Reports and pick your dates. You’ll see how many patients came in, which treatments you do most, and how much came from patients and from HMOs.</p></div>
-          <div class="control-grid">
-            <div data-reveal><AppScreen id="money" /></div>
-            <dl>{control.map((c, i) => <div data-reveal style={`--i:${i}`}><dt>{c.title}</dt><dd>{c.body}</dd></div>)}</dl>
+          <div class="head" data-reveal><p class="tag">Benefits</p><h2 id="control-h">Know how the clinic is doing without asking around</h2><p>You can’t be at the desk all day. Here’s what changes for you when everything is in Ravefort.</p></div>
+          <div class="gain c-lavender" data-reveal>
+            <div><h3>Know what’s been paid, and what hasn’t</h3><p>Open Reports and pick your dates. You’ll see how many visits you had, what you billed, what’s been paid, and what patients and HMOs still owe.</p></div>
+            <AppScreen id="money" />
           </div>
+          <ul class="gains">{benefits.map((b, i) => <li class={["c-amber", "c-blue", "c-pink", "c-pale"][i]} data-reveal style={`--i:${i}`}><Icon name={b.icon} size={20} /><h3>{b.title}</h3><p>{b.body}</p></li>)}</ul>
         </div>
       </section>
 
@@ -356,12 +372,55 @@ const faq = [
           const top = Math.round(el.getBoundingClientRect().top);
           at = top === row ? at + 1 : 0;
           row = top;
-          el.style.setProperty("--wait", `${Math.min(at, 3) * 60}ms`);
+          el.style.setProperty("--wait", `${Math.min(at, 3) * 100}ms`);
           el.classList.add("in");
           io.unobserve(el);
         }
       }, { rootMargin: "99999px 0px 10% 0px" });
       document.querySelectorAll("[data-reveal]").forEach((el) => io.observe(el));
+
+      // Four places into one record. The lines follow the scroll, a little behind it so a mouse wheel's steps don't show.
+      const one = document.querySelector<HTMLElement>(".one")!;
+      const scene = one.querySelector<HTMLElement>(".stage")!;
+      const lines = one.querySelector<HTMLElement>(".lines")!;
+      const calmOne = matchMedia("(prefers-reduced-motion: reduce)");
+      let goal = 0, shown = 0, ticking = 0;
+      const drawLines = () => {
+        // The lines run straight until the halfway turn, then join and reach the record.
+        const drawn = Math.min(1, shown < 0.45 ? shown * 1.1 : 0.495 + (shown - 0.45) * 2);
+        const hide = `${(1 - drawn) * 100}%`;
+        lines.style.clipPath = innerWidth < 760 ? `inset(0 -2px ${hide} -2px)` : `inset(-2px ${hide} -2px 0)`;
+        one.classList.toggle("solved", shown >= 0.45);
+        one.classList.toggle("found", drawn > 0.97);
+      };
+      const follow = () => {
+        shown += (goal - shown) * 0.14;
+        if (Math.abs(goal - shown) < 0.001) shown = goal;
+        drawLines();
+        ticking = shown === goal ? 0 : requestAnimationFrame(follow);
+      };
+      const readScroll = () => {
+        if (!one.classList.contains("pinned")) return;
+        goal = Math.min(1, Math.max(0, -one.getBoundingClientRect().top / (one.offsetHeight - scene.offsetHeight)));
+        if (!ticking) ticking = requestAnimationFrame(follow);
+      };
+      const pin = () => {
+        one.classList.toggle("pinned", !calmOne.matches);
+        // Too tall for the window (small screen or large text): leave it as an ordinary section.
+        if (scene.scrollHeight > scene.clientHeight + 1) one.classList.remove("pinned");
+        if (one.classList.contains("pinned")) { readScroll(); drawLines(); }
+        else { lines.style.clipPath = ""; one.classList.remove("solved", "found"); }
+      };
+      pin();
+      document.fonts.ready.then(pin);
+      addEventListener("load", pin);
+      addEventListener("resize", pin);
+      calmOne.addEventListener("change", pin);
+      addEventListener("scroll", readScroll, { passive: true });
+      // Tabbing to the button before the turn: move on to where it shows.
+      one.querySelector(".turn-to a")!.addEventListener("focus", () => {
+        if (one.classList.contains("pinned") && goal < 0.75) scrollTo({ top: one.offsetTop + (one.offsetHeight - scene.offsetHeight) * 0.85 });
+      });
 
       // The row of what's built in. The chosen tab glides to the middle, and every 6 seconds the next one takes its turn
       // until the visitor picks one, by click, drag or arrow key.
@@ -550,12 +609,12 @@ const faq = [
   /* Brand guidelines v2: Inter at Medium for small headings and buttons. The large serif headlines are Sesan's choice. */
   :global(html:root) { --font-display: var(--font-sans); }
   :global(body :is(h1, h2, h3)), :global(body .j-btn) { font-weight: 500; }
-  .helpers h3, .team h3, .control dt, .facts strong, .faq summary { letter-spacing: -.015em; }
+  .helpers h3, .team h3, .gains h3, .facts strong, .faq summary { letter-spacing: -.015em; }
   .skip { position: absolute; left: -999rem; top: .5rem; z-index: 40; padding: .75rem 1rem; background: #fff; }
   .skip:focus { left: .5rem; }
   .wrap { max-width: 84rem; margin: 0 auto; padding-inline: var(--gutter); box-sizing: border-box; }
   ul, ol { list-style: none; margin: 0; padding: 0; }
-  h2 { font: 400 clamp(2.125rem, 1.4rem + 2.4vw, 3.25rem)/1.12 "Newsreader", Georgia, serif; letter-spacing: -.018em; }
+  h2 { font: 400 clamp(2rem, 1.4rem + 1.7vw, 2.75rem)/1.12 "Newsreader", Georgia, serif; letter-spacing: -.018em; }
   .head { max-width: 44rem; margin: 0 auto 3rem; text-align: center; }
   .head p { margin-top: 1rem; font-size: 1.125rem; color: var(--soft); text-wrap: balance; }
 
@@ -571,7 +630,7 @@ const faq = [
   .hero-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 30%; filter: saturate(.7); animation: settle 1800ms var(--ease-out) both; }
   .hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(18, 22, 47, .84), rgba(18, 22, 47, .52) 55%, rgba(18, 22, 47, .58)); }
   .hero-text { position: relative; z-index: 1; width: 100%; padding-block: 8rem 4.5rem; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; text-align: center; gap: 1.5rem; }
-  .hero h1 { font: 400 clamp(2.625rem, min(6vw, 10vh), 5.25rem)/1.06 "Newsreader", Georgia, serif; letter-spacing: -.025em; }
+  .hero h1 { font: 400 clamp(2.25rem, 1.5rem + 2.4vw, 3.25rem)/1.1 "Newsreader", Georgia, serif; letter-spacing: -.025em; }
   .line { display: block; text-wrap: balance; }
   .word { display: inline-block; }
   .hero-text p { max-width: 41rem; font-size: clamp(1.0625rem, 1rem + .3vw, 1.25rem); text-wrap: balance; }
@@ -583,8 +642,8 @@ const faq = [
   @keyframes settle { from { transform: scale(1.06); } }
 
   /* A short drift under an even fade, so text settles in instead of snapping up. */
-  :global(.js) [data-reveal] { opacity: 0; transform: translateY(.625rem); }
-  :global(.js) [data-reveal].in { opacity: 1; transform: none; transition: opacity 500ms cubic-bezier(.39, .575, .565, 1), transform 700ms cubic-bezier(.215, .61, .355, 1); transition-delay: var(--wait, 0ms); }
+  :global(.js) [data-reveal] { opacity: 0; transform: translateY(1.25rem); }
+  :global(.js) [data-reveal].in { opacity: 1; transform: none; transition: opacity 1000ms ease, transform 1000ms ease; transition-delay: var(--wait, 0ms); }
 
   .facts { padding-block: 6rem 3rem; }
   .facts ul { display: grid; grid-template-columns: repeat(3, 1fr); text-align: center; }
@@ -594,21 +653,48 @@ const faq = [
   .facts strong { display: block; margin-top: .75rem; font: 500 1.375rem/1.25 var(--font-display); }
   .facts p { max-width: 20rem; margin: .3rem auto 0; text-wrap: balance; }
 
-  .one { padding-block: 4rem; }
-  .one-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 5rem; align-items: center; }
-  .lead { margin-top: 1.25rem; max-width: 32rem; font-size: 1.125rem; color: var(--soft); }
-  .one-pic { position: relative; height: 30rem; border-radius: 1rem; overflow: hidden; }
-  .one-pic img { width: 100%; height: 100%; object-fit: cover; object-position: 78% center; display: block; transform: scale(1.06); /* crops the black edges in the file */ }
-  .record { position: absolute; left: 1.5rem; bottom: 1.5rem; width: min(17rem, calc(100% - 3rem)); box-sizing: border-box; padding: 1.1rem 1.25rem .5rem; border-radius: .75rem; background: #fff; font-size: .9375rem; }
+  /* Four places into one record. Without the script, or with motion off, both parts simply follow each other on lavender. */
+  .one { background: var(--lavender); }
+  .stage { box-sizing: border-box; padding-block: 5rem; }
+  .stage .tag { background: #fff; }
+  .stage > .wrap { width: 100%; }
+  .turn { display: grid; gap: 2.5rem; }
+  .turn h3 { font: 400 clamp(2rem, 1.4rem + 1.7vw, 2.75rem)/1.12 "Newsreader", Georgia, serif; letter-spacing: -.018em; }
+  .turn .lead { max-width: 42rem; margin-top: .9rem; color: var(--ink); }
+  .turn .j-btn { margin-top: 1.5rem; }
+  .join { --ease-turn: cubic-bezier(.2, 0, .2, 1); display: grid; grid-template-columns: auto minmax(0, 1fr) 19rem; align-items: center; margin-top: 2.5rem; }
+  .join ul { display: grid; grid-template-rows: repeat(4, 1fr); height: 15rem; align-items: center; }
+  .join li { display: flex; align-items: center; gap: .6rem; box-sizing: border-box; min-height: 2.75rem; padding: 0 1rem; border: 1px solid var(--lavender-200); border-radius: .75rem; background: #fff; font: 500 1rem/1.3 var(--font-sans); white-space: nowrap; }
+  .join li :global(.icon) { flex: none; color: var(--violet); }
+  .lines { height: 15rem; }
+  .lines svg { display: block; width: 100%; height: 100%; overflow: visible; }
+  .lines path { fill: none; stroke: var(--violet); stroke-width: 1.75; vector-effect: non-scaling-stroke; }
+  .lines .down { display: none; }
+  .record-spot { position: relative; border-radius: .9rem; }
+  .record { box-sizing: border-box; padding: 1.1rem 1.25rem .5rem; border-radius: .9rem; background: #fff; font-size: 1rem; }
   .record > p { font: 500 1.125rem/1.3 var(--font-display); margin-bottom: .6rem; }
-  .record dl > div { display: flex; justify-content: space-between; padding: .55rem 0; border-top: 1px solid var(--line); }
+  .record dl > div { display: flex; justify-content: space-between; gap: 1rem; padding: .55rem 0; border-top: 1px solid var(--line); }
   .record dt { color: var(--soft); }
   .record dd { font-weight: 500; }
-  :global(.js) .one-pic .record dl > div { opacity: 0; transform: translateY(.5rem); }
-  :global(.js) .one-pic.in .record dl > div { opacity: 1; transform: none; transition: opacity 600ms cubic-bezier(.39, .575, .565, 1), transform 600ms cubic-bezier(.215, .61, .355, 1); transition-delay: calc(300ms + var(--i) * 130ms); }
-  .ticks { margin: 1.75rem 0 2.25rem; display: grid; gap: .9rem; font-size: 1.125rem; }
-  .ticks li { display: flex; align-items: flex-start; gap: .8rem; }
-  .ticks :global(.icon) { flex: none; margin-top: .15em; color: var(--violet); }
+  /* Pinned: the stage holds still while the page scrolls past it. */
+  .one.pinned { height: 280vh; height: 280svh; background: none; }
+  .pinned .stage { position: sticky; top: 0; display: grid; align-items: center; height: 100vh; height: 100svh; padding-block: calc(var(--bar) + 1rem) 1.5rem; background: #fff; transition: background-color 800ms cubic-bezier(.2, 0, .2, 1); }
+  .pinned.solved .stage { background: var(--lavender); }
+  .pinned .turn { gap: 0; }
+  .pinned .turn > div { grid-area: 1 / 1; transition: opacity 800ms cubic-bezier(.2, 0, .2, 1), transform 800ms cubic-bezier(.2, 0, .2, 1); }
+  .pinned .turn-from .tag { background: var(--lavender); }
+  .pinned .turn-to, .pinned.solved .turn-from { opacity: 0; pointer-events: none; transition-duration: 350ms; }
+  .pinned .turn-to { transform: translateY(1.25rem); }
+  .pinned.solved .turn-from { transform: translateY(-1.25rem); }
+  .pinned.solved .turn-to { opacity: 1; pointer-events: auto; transform: none; transition-duration: 800ms; transition-delay: 200ms; }
+  .pinned .record-spot::before { content: ""; position: absolute; inset: 0; border: 1.5px dashed color-mix(in srgb, var(--violet) 50%, #fff); border-radius: inherit; transition: opacity 400ms ease; }
+  .pinned.found .record-spot::before { opacity: 0; }
+  .pinned .record { opacity: 0; transform: scale(.92); transform-origin: 0 50%; transition: opacity 400ms ease, transform 400ms ease; }
+  .pinned.found .record { opacity: 1; transform: none; transition: opacity 700ms cubic-bezier(.2, 0, .2, 1), transform 1100ms cubic-bezier(.16, 1, .3, 1); }
+  .pinned .record dl > div { opacity: 0; transform: translateY(.5rem); }
+  .pinned.found .record dl > div { opacity: 1; transform: none; transition: opacity 700ms ease, transform 700ms ease; transition-delay: calc(200ms + var(--i) * 100ms); }
+  @media (max-height: 740px) and (min-width: 760px) { .join { margin-top: 1.5rem; } .join ul, .lines { height: 13rem; } .pinned .stage { padding-bottom: 1rem; } .record { font-size: .9375rem; } .record dl > div { padding: .4rem 0; } }
+  .lead { margin-top: 1.25rem; max-width: 32rem; font-size: 1.125rem; color: var(--soft); }
 
   .next, .journey, .team { padding-block: 5rem; }
   .flow { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
@@ -618,7 +704,7 @@ const faq = [
   .loop-pause[data-stopped] :global(.i-play) { display: block; }
   .helpers { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2.5rem; margin-top: 2.5rem; }
   .helpers h3 { margin: .75rem 0 .2rem; font-size: 1.375rem; line-height: 1.25; }
-  .helpers p, .control dd, .facts p, .faq details p { font-size: 1.0625rem; color: var(--soft); }
+  .helpers p, .facts p, .faq details p { font-size: 1.0625rem; color: var(--soft); }
 
   /* The page's colours. --tone fills a card or tile, --deep is for words on it (7:1 or better), --frame goes round a picture. */
   .c-lavender { --tone: var(--lavender); --deep: #4526b5; --frame: var(--violet); }
@@ -676,11 +762,16 @@ const faq = [
   }
 
   .control, .faq { padding-block: 5rem; }
-  .control-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 3.5rem; align-items: center; }
-  .control dl > div { padding: 1.35rem 0; }
-  .control dl > div + div { border-top: 1px solid var(--line); }
-  .control dt { font: 500 1.375rem/1.25 var(--font-display); }
-  .control dd { margin-top: .4rem; }
+  .head .tag { margin-inline: auto; margin-top: 0; color: var(--ink); font-size: .875rem; }
+  .gain { display: grid; grid-template-columns: 1fr 1.35fr; gap: 1rem; align-items: center; border-radius: 1rem; background: var(--tone); }
+  .gain > div:first-child { padding: 3rem 1rem 3rem 3rem; }
+  .gain h3 { font: 400 2.25rem/1.1 "Newsreader", Georgia, serif; letter-spacing: -.018em; }
+  .gain p { margin-top: 1rem; font-size: 1.125rem; }
+  .gains { display: grid; grid-template-columns: repeat(4, 1fr); gap: .75rem; margin-top: .75rem; }
+  .gains li { box-sizing: border-box; padding: 1.5rem; border-radius: 1rem; background: var(--tone); }
+  .gains li > :global(.icon) { color: var(--deep); }
+  .gains h3 { margin-top: 2rem; font-size: 1.25rem; line-height: 1.25; text-wrap: balance; }
+  .gains p { margin-top: .5rem; text-wrap: pretty; }
 
   /* From here down the page stays white and the colour sits in tiles. */
   .tiles-sec { padding-block: 5rem; }
@@ -810,12 +901,39 @@ const faq = [
     .card-text { padding: 1.25rem 1.25rem 2rem; }
     .card > :global(.screen) { margin: 0 1.25rem 1.25rem; border-radius: 1rem; }
     .note-row { margin-block: 0; }
-    .one-grid, .control-grid, .faq-grid { grid-template-columns: minmax(0, 1fr); gap: 2.25rem; }
+    .faq-grid { grid-template-columns: minmax(0, 1fr); gap: 2.25rem; }
     .helpers { grid-template-columns: 1fr 1fr; }
     .close-box { grid-template-columns: minmax(0, 1fr); gap: 2.5rem; padding: 3rem 2.5rem; border-radius: 1.75rem; }
   }
+  @media (max-width: 759px) {
+    .join { grid-template-columns: minmax(0, 1fr); margin-top: 1.5rem; }
+    .join ul { grid-template-rows: none; grid-template-columns: repeat(4, 1fr); height: auto; gap: .4rem; }
+    .join li { flex-direction: column; justify-content: center; gap: .3rem; padding: .5rem .1rem; font-size: .8125rem; }
+    .lines { height: 5rem; }
+    .lines .across { display: none; }
+    .lines .down { display: block; }
+    .record-spot { width: min(100%, 19rem); margin-inline: auto; }
+    .record { padding-top: .8rem; font-size: .9375rem; }
+    .record > p { margin-bottom: .4rem; }
+    .record dl > div { padding: .35rem 0; }
+    .pinned .record { transform-origin: 50% 0; }
+    .pinned .turn .j-btn { display: none; }
+    .gain { grid-template-columns: minmax(0, 1fr); }
+  }
+  /* Phones whose browser bars leave a short window. */
+  @media (max-width: 759px) and (max-height: 740px) {
+    .pinned .stage { padding-block: calc(var(--bar) + .5rem) .5rem; }
+    .pinned .turn .tag { margin-bottom: .6rem; }
+    .pinned .turn :is(h2, h3) { font-size: 1.625rem; }
+    .pinned .turn .lead { margin-top: .6rem; font-size: .9375rem; line-height: 1.45; }
+    .pinned .join { margin-top: 1rem; }
+    .pinned .lines { height: 3.25rem; }
+    .pinned .record { padding: .65rem 1rem .3rem; }
+    .pinned .record dl > div { padding: .25rem 0; }
+  }
+  @media (min-width: 760px) and (max-width: 959px) { .gain { grid-template-columns: minmax(0, 1fr); } .gain > div:first-child { padding: 2rem 2rem 0; } }
   @media (max-width: 1099px) {
-    .secure ul { grid-template-columns: 1fr 1fr; }
+    .secure ul, .gains { grid-template-columns: 1fr 1fr; }
     .panel { min-height: 22rem; padding: 2rem; }
     .guides li:not(:first-child) a { grid-template-columns: minmax(0, 1fr); grid-template-rows: 15rem 1fr; }
     .foot-in { grid-template-columns: repeat(4, auto); }
@@ -825,12 +943,12 @@ const faq = [
   @media (max-width: 700px) {
     /* Phone type: 30px sections, 24px steps, 20px small headings, 16 and 15px text. */
     h2 { font-size: 1.875rem; }
-    .helpers h3, .control dt, .facts strong { font-size: 1.25rem; }
+    .helpers h3, .facts strong { font-size: 1.25rem; }
     .faq summary { font-size: 1.125rem; }
     .hero-text p, .head p, .lead { font-size: 1rem; }
     .card-body { font-size: 1.0625rem; }
     .note-row { font-size: 1rem; line-height: 1.55; }
-    .helpers p, .control dd, .facts p, .faq details p, .ticks { font-size: .9375rem; line-height: 1.55; }
+    .helpers p, .gains p, .facts p, .faq details p { font-size: .9375rem; line-height: 1.55; }
     .note { gap: .5rem; font-size: .875rem; line-height: 1.35; }
     .note strong { display: block; }
     .note a { white-space: nowrap; }
@@ -840,8 +958,12 @@ const faq = [
     .facts ul, .helpers { grid-template-columns: minmax(0, 1fr); }
     .facts li { padding: 1.75rem 0; }
     .facts li + li { border-left: 0; border-top: 1px solid var(--line); }
-    .one { padding-block: 2rem; }
-    .one-pic { height: 26rem; }
+    .stage { padding-block: 3.5rem; }
+    .turn .lead { font-size: 1rem; line-height: 1.5; }
+    .turn h3, .gain h3 { font-size: 1.875rem; }
+    .gain > div:first-child { padding: 1.5rem 1.5rem 0; }
+    .gain p { font-size: 1rem; margin-top: .6rem; }
+    .gains h3 { margin-top: 1.25rem; }
     .next, .journey, .control, .faq { padding-block: 3.5rem; }
     .head { margin-bottom: 2rem; }
     .loop-film :global(.screen) { aspect-ratio: 1.08 / 1; }
@@ -851,7 +973,7 @@ const faq = [
     .tiles-sec + .tiles-sec { padding-top: 1rem; }
     .top { margin-bottom: 1.75rem; }
     .top h2 + p, .close p { font-size: 1rem; }
-    .deck, .start .deck, .guides ul { grid-template-columns: minmax(0, 1fr); }
+    .gains, .deck, .start .deck, .guides ul { grid-template-columns: minmax(0, 1fr); }
     .deck p, .people .tile p, .guides .tile p { font-size: .9375rem; line-height: 1.55; }
     .panel { grid-template-columns: minmax(0, 1fr); align-content: space-between; gap: 1.75rem; min-height: 0; padding: 1.5rem; }
     .panel h3, .guides li:first-child h3 { font-size: 1.625rem; }
@@ -903,7 +1025,7 @@ const faq = [
     .hero-photo { animation: none; }
     .loop-pause { display: none; }
     .word, .rise { animation-name: appear; animation-delay: 0ms; }
-    :global(.js) [data-reveal], :global(.js) .one-pic .record dl > div  { transform: none; transition-delay: 0ms !important; }
+    :global(.js) [data-reveal] { transform: none; transition-delay: 0ms !important; }
   }
   @keyframes appear { from { opacity: 0; } }
 </style>
