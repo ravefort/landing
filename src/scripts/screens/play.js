@@ -64,6 +64,7 @@ class Screen {
     if (!w) return;
     if (this.loops) {
       const s = Math.max(w / 1920, this.least);
+      this.stage.style.setProperty("--px", `${1 / s}px`); // one pixel on the page, for the phone text sizes
       this.stage.style.transform = `translate(${(w - 1920 * s) / 2}px, ${(h - 1080 * s) / 2}px) scale(${s})`;
     } else if (w !== this.w || h !== this.h) this.fit(w, h);
     this.scene.render(this.t);
