@@ -13,15 +13,14 @@ import "./scene-rules.js";
 import "./scene-loop.js";
 
 const still = matchMedia("(prefers-reduced-motion: reduce)");
-const DUR = { booking: 7, visit: 6.5, payment: 6, recall: 7.5, reports: 5.2, money: 6.2, hours: 3.2, import: 3.8, rules: 4, loop: 14.2 };
+const DUR = { booking: 7, visit: 6.5, payment: 7.6, recall: 7.5, reports: 6.9, money: 7.7, hours: 3.2, import: 3.8, rules: 4, loop: 14.2 };
 
 class Screen {
   constructor(el) {
     this.el = el;
     this.id = el.dataset.screen;
     this.loops = this.id === "loop";
-    this.wide = this.loops ? 1920 : 1440;
-    this.least = Number(el.dataset.least ?? 0); // the smallest scale its words stay readable at
+    this.least = Number(el.dataset.least ?? 0); // the smallest scale the loop's words stay readable at
     this.t = 0;
     new ResizeObserver(() => this.stage && this.draw()).observe(el);
     new IntersectionObserver(([e]) => (e.isIntersecting ? this.show() : this.hide()), { threshold: 0.35 }).observe(el);
@@ -32,10 +31,10 @@ class Screen {
       await Promise.all(["400", "500", "600"].map((w) => document.fonts.load(`${w} 28px Inter`))).catch(() => {});
       if (!this.on || this.stage) return;
       this.stage = Object.assign(document.createElement("div"), { className: "stage" });
-      this.stage.style.width = `${this.wide}px`;
       this.el.append(this.stage);
       this.scene = scenes[this.id];
-      this.scene.init(stageKit(this.stage));
+      stageKit(this.stage).css(W.css); // the shared styles go in once, first, so each scene's own always win
+      if (this.loops) { this.stage.style.width = "1920px"; this.scene.init(stageKit(this.stage)); }
     }
     if (still.matches) this.t = this.loops ? 10.6 : DUR[this.id];
     this.draw();
@@ -63,22 +62,20 @@ class Screen {
   draw() {
     const w = this.el.clientWidth, h = this.el.clientHeight;
     if (!w) return;
-    let left = 0, across = this.wide;
-    // Where the whole screen would be too small to read, the view follows the action, like a camera.
-    // Each stop is [when it gets there, left edge, width], in the scene's own pixels, set so the words in focus are never cut.
-    const stops = w / this.wide < this.least && this.scene.phone;
-    if (stops) {
-      [, left, across] = stops[0];
-      for (let i = 1; i < stops.length; i++) {
-        const p = W.inOut(W.part(this.t, stops[i - 1][0], stops[i][0]));
-        left += (stops[i][1] - left) * p;
-        across += (stops[i][2] - across) * p;
-      }
-    }
-    const s = Math.max(w / across, stops ? 0 : this.least);
-    const x = stops ? left : (this.wide - w / s) / 2;
-    this.stage.style.transform = `translate(${-x * s}px, ${(h - 1080 * s) / 2}px) scale(${s})`;
+    if (this.loops) {
+      const s = Math.max(w / 1920, this.least);
+      this.stage.style.transform = `translate(${(w - 1920 * s) / 2}px, ${(h - 1080 * s) / 2}px) scale(${s})`;
+    } else if (w !== this.w || h !== this.h) this.fit(w, h);
     this.scene.render(this.t);
+  }
+  // The whole window sits inside the frame, with the frame's padding as the gap on every side.
+  fit(w, h) {
+    Object.assign(this, { w, h });
+    const gap = parseFloat(getComputedStyle(this.el).paddingLeft), s = (w - 2 * gap) / 1248, H = (h - 2 * gap) / s;
+    this.stage.replaceChildren();
+    this.stage.classList.toggle("small", s < 0.35);
+    this.stage.style.cssText = `width:1248px;height:${H}px;--r:${8 / s}px;transform:translate(${gap}px,${gap}px) scale(${s})`;
+    this.scene.init(stageKit(this.stage, { H, zoom: Math.max(1, 0.45 / s) }));
   }
 }
 

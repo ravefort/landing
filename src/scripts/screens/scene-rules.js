@@ -2,8 +2,8 @@
 const RULES = [['Scaling and polishing', 6], ['Braces check', 1], ['Check-up', 12]];
 kit.scene('rules', {
   init(kit) {
-    kit.css(W.css + W.setup + '.ru-m{display:flex;align-items:center;gap:20px;height:96px;padding:0 30px;border:3px solid var(--ln2);border-radius:24px;background:var(--bg);font-weight:500;white-space:nowrap}.ru-sum{display:flex;align-items:center;gap:26px;padding:34px 36px 30px;font-size:46px}');
-    kit.stage.append(kit.h('<div class="film-ground" style="background:var(--green)"><div class="rf rf-panel su"><p class="su-h">Return visits</p><div class="rf-in">' + RULES.map(([n]) => '<div class="su-r"><span>' + n + '</span><span class="ru-m"><span class="ru-n"></span>' + W.icon('down', 40) + '</span></div>').join('') + '</div><p class="ru-sum">' + W.tick(60) + 'Added to the list when due</p></div></div>'));
+    kit.css(W.setup + '.ru-m{display:flex;align-items:center;gap:20px;height:84px;padding:0 26px;border:3px solid var(--ln2);border-radius:24px;background:var(--bg);font-weight:500;white-space:nowrap}.ru-sum{display:flex;align-items:center;gap:26px;padding:26px 30px 18px;font-size:40px}.ru .su-r{height:160px}');
+    kit.stage.append(kit.h('<div class="film-ground" style="background:var(--amber)">' + W.app('recall', '<div class="rf-panel su ru"><p class="su-h">Return visits</p><div class="rf-in">' + RULES.map(([n]) => '<div class="su-r"><span>' + n + '</span><span class="ru-m"><span class="ru-n"></span>' + W.icon('down', 40) + '</span></div>').join('') + '</div><p class="ru-sum">' + W.tick(60) + 'Added to the list when due</p></div>') + '</div>'));
     const all = (s) => [...kit.stage.querySelectorAll(s)];
     Object.assign(this, { rows: all('.su-r'), n: all('.ru-n'), sum: all('.ru-sum')[0], tick: all('.rf-tick')[0] });
   },

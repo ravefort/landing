@@ -1,5 +1,6 @@
 ---
 // An animated Ravefort screen. scripts/screens/ draws it; without scripts a still picture shows instead.
+// The whole screen always shows, 1248 wide in its own pixels, with the same gap to its frame on every side (--gap).
 // Its people, clinic and figures are made up.
 interface Props { id: string; least?: number }
 const { id, least } = Astro.props;
@@ -19,15 +20,21 @@ const LABEL: Record<string, string> = {
 ---
 
 <div class:list={["screen", id]} data-screen={id} data-least={least} role="img" aria-label={LABEL[id]}>
-  <noscript><img src={`/shots/screens/${id}.webp`} width="1440" height="1080" loading="lazy" alt="" /></noscript>
+  <noscript><img src={`/shots/screens/${id}.webp`} loading="lazy" alt="" /></noscript>
 </div>
 
 <style is:global>
-  .screen { position: relative; aspect-ratio: 4 / 3; overflow: hidden; border-radius: 1rem; background: var(--lavender); contain: paint; }
-  .screen.booking, .screen.recall, .screen.loop { background: var(--violet); }
-  .screen.visit, .screen.import { background: var(--amber); }
-  .screen.payment, .screen.rules { background: var(--green); }
+  .screen { --gap: 1rem; --h: 1024; position: relative; box-sizing: border-box; padding: var(--gap); overflow: hidden; border-radius: 1rem; background: var(--lavender); contain: paint; }
+  .screen.booking, .screen.recall, .screen.import, .screen.loop { background: var(--violet); }
+  /* One accent on the page, amber. */
+  .screen.visit, .screen.rules { background: var(--amber); }
+  .screen::before { content: ""; display: block; padding-top: calc(var(--h) / 1248 * 100%); }
+  .screen.money { --h: 1066; }
+  .screen.hours, .screen.import, .screen.rules { --h: 940; }
+  .screen.loop { aspect-ratio: 16 / 9; padding: 0; }
+  .screen.loop::before { content: none; }
   .screen .stage { position: absolute; left: 0; top: 0; height: 1080px; transform-origin: 0 0; text-align: left; font-family: Inter, sans-serif; line-height: 1.4; }
-  .screen img { width: 100%; height: 100%; object-fit: cover; }
-  @media (max-width: 700px) { .screen[data-least] { aspect-ratio: 1 / 1.08; } }
+  .screen img { position: absolute; inset: var(--gap); width: calc(100% - 2 * var(--gap)); height: calc(100% - 2 * var(--gap)); object-fit: cover; object-position: top; border-radius: 8px; }
+  .screen.loop img { inset: 0; width: 100%; height: 100%; border-radius: 0; }
+  @media (min-width: 701px) { .screen { --gap: 2rem; } }
 </style>

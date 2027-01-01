@@ -1,0 +1,31 @@
+---
+// Gravity UI icons, the only set the brand guidelines (v2) allow. They fill with the text colour around them.
+import arrowDownToLine from "@gravity-ui/icons/svgs/arrow-down-to-line.svg?raw";
+import arrowsRotateRight from "@gravity-ui/icons/svgs/arrows-rotate-right.svg?raw";
+import calendar from "@gravity-ui/icons/svgs/calendar.svg?raw";
+import calendarXmark from "@gravity-ui/icons/svgs/calendar-xmark.svg?raw";
+import chartColumn from "@gravity-ui/icons/svgs/chart-column.svg?raw";
+import chevronDown from "@gravity-ui/icons/svgs/chevron-down.svg?raw";
+import circleCheckFill from "@gravity-ui/icons/svgs/circle-check-fill.svg?raw";
+import clock from "@gravity-ui/icons/svgs/clock.svg?raw";
+import comment from "@gravity-ui/icons/svgs/comment.svg?raw";
+import creditCard from "@gravity-ui/icons/svgs/credit-card.svg?raw";
+import envelope from "@gravity-ui/icons/svgs/envelope.svg?raw";
+import fileText from "@gravity-ui/icons/svgs/file-text.svg?raw";
+import handset from "@gravity-ui/icons/svgs/handset.svg?raw";
+import pauseFill from "@gravity-ui/icons/svgs/pause-fill.svg?raw";
+import persons from "@gravity-ui/icons/svgs/persons.svg?raw";
+import playFill from "@gravity-ui/icons/svgs/play-fill.svg?raw";
+import plus from "@gravity-ui/icons/svgs/plus.svg?raw";
+import qrCode from "@gravity-ui/icons/svgs/qr-code.svg?raw";
+import receipt from "@gravity-ui/icons/svgs/receipt.svg?raw";
+import stethoscope from "@gravity-ui/icons/svgs/stethoscope.svg?raw";
+import target from "@gravity-ui/icons/svgs/target.svg?raw";
+import xmark from "@gravity-ui/icons/svgs/xmark.svg?raw";
+
+const ICONS = { arrowDownToLine, arrowsRotateRight, calendar, calendarXmark, chartColumn, chevronDown, circleCheckFill, clock, comment, creditCard, envelope, fileText, handset, pauseFill, persons, playFill, plus, qrCode, receipt, stethoscope, target, xmark };
+interface Props { name: string; size?: number; class?: string }
+const { name, size = 16, class: cls } = Astro.props;
+const paths = ICONS[name as keyof typeof ICONS].replace(/^[\s\S]*?<svg[^>]*>|<\/svg>\s*$/g, "");
+---
+<svg class:list={["icon", cls]} width={size} height={size} viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false" set:html={paths} />
