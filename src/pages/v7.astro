@@ -444,29 +444,34 @@ const faq = [
   /* The five steps as cards: each sticks under the header and the next slides over it. */
   .cards { --r: 3rem; overflow: clip; border-radius: var(--r); }
   .card { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); box-sizing: border-box; margin-bottom: calc(var(--r) * -1); padding-bottom: var(--r); border-radius: var(--r) var(--r) 0 0; background: var(--tone); }
-  .card:nth-of-type(odd) { --tone: var(--lavender-100); }
-  .card:nth-of-type(2), .card:nth-of-type(4) { --tone: var(--lavender); }
+  /* One colour per step: the card, its words (7:1 or better on the card) and the frame round the app screen. */
+  .card { --tone: var(--lavender); --deep: #4526b5; --frame: var(--violet); }
+  .card:nth-of-type(2) { --tone: #ffecc4; --deep: #733c00; --frame: var(--amber); }
+  .card:nth-of-type(3) { --tone: #d8e8fc; --deep: #17468a; --frame: #86b8f2; }
+  .card:nth-of-type(4) { --tone: #fde0e5; --deep: #8c1f45; --frame: #f5a3b5; }
+  .card:nth-of-type(5) { --tone: var(--lavender-100); --frame: var(--lavender); }
+  .card > :global(.screen), .card :global(.film-ground) { background: var(--frame) !important; }
   .card:last-child { margin-bottom: 0; padding-bottom: 0; }
   .mark { display: block; }
   .card-text { display: flex; flex-direction: column; align-items: flex-start; padding: 3rem 1rem 3rem 3rem; }
   .card > :global(.screen) { margin: 1.5rem; border-radius: 1.5rem; }
   .pill { display: flex; }
   .pill b, .pill i { position: relative; height: 2rem; box-sizing: border-box; border-radius: 999px; }
-  .pill b { z-index: 5; display: grid; place-items: center; padding: 0 1.1rem; background: var(--violet); color: #fff; font: 500 .875rem/1 var(--font-sans); }
-  .pill i { width: 2.75rem; border: 1px solid var(--tone); background: color-mix(in srgb, var(--violet) 32%, #fff); }
+  .pill b { z-index: 5; display: grid; place-items: center; padding: 0 1.1rem; background: var(--deep); color: #fff; font: 500 .9375rem/1 var(--font-sans); }
+  .pill i { width: 2.75rem; border: 1px solid var(--tone); background: color-mix(in srgb, var(--deep) 30%, #fff); }
   .pill > * + * { margin-left: -1.9rem; }
   .pill .sr { margin: 0; }
   .pill .sr + * { margin-left: 0; }
   .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .card h3 { margin-top: 1.5rem; font: 400 clamp(2.25rem, 1.2rem + 2.3vw, 3.25rem)/1.04 "Newsreader", Georgia, serif; letter-spacing: -.02em; }
-  .card h3 span { display: inline-block; color: var(--violet); }
-  .card-body { margin-top: 1.25rem; max-width: 29rem; font-size: 1.125rem; color: var(--soft); }
-  .note-row { margin-block: auto; padding-block: 1.75rem; max-width: 27rem; font-size: .9375rem; line-height: 1.5; color: var(--soft); }
-  .note-row strong { font-weight: 500; color: var(--ink); }
+  .card h3 span { display: inline-block; color: var(--deep); }
+  .card-body { margin-top: 1.25rem; max-width: 29rem; font-size: 1.125rem; }
+  .note-row { margin-block: auto; padding-block: 1.75rem; max-width: 28rem; font-size: 1.0625rem; line-height: 1.5; }
+  .note-row strong { font-weight: 600; }
   .tiles { display: flex; margin-bottom: .75rem; }
   .tiles :global(.icon) { width: 1.25rem; height: 1.25rem; padding: .65rem; border: 2px solid var(--tone); border-radius: .9rem; background: #fff; color: var(--ink); }
   .tiles :global(.icon + .icon) { margin-left: -.6rem; }
-  @media (min-width: 960px) and (min-height: 700px) { .card { position: sticky; top: calc(var(--bar) + .5rem); } }
+  @media (min-width: 1200px) and (min-height: 700px), (min-width: 960px) and (min-height: 800px) { .card { position: sticky; top: calc(var(--bar) + .5rem); } }
 
   .control, .faq { padding-block: 5rem; }
   .control-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 3.5rem; align-items: center; }
@@ -594,8 +599,10 @@ const faq = [
     h2 { font-size: 1.875rem; }
     .helpers h3, .control dt, .facts strong { font-size: 1.25rem; }
     .faq summary { font-size: 1.125rem; }
-    .hero-text p, .head p, .lead, .card-body { font-size: 1rem; }
-    .helpers p, .control dd, .facts p, .faq details p, .ticks, .note-row { font-size: .9375rem; line-height: 1.55; }
+    .hero-text p, .head p, .lead { font-size: 1rem; }
+    .card-body { font-size: 1.0625rem; }
+    .note-row { font-size: 1rem; line-height: 1.55; }
+    .helpers p, .control dd, .facts p, .faq details p, .ticks { font-size: .9375rem; line-height: 1.55; }
     .note { gap: .5rem; font-size: .875rem; line-height: 1.35; }
     .note strong { display: block; }
     .note a { white-space: nowrap; }
