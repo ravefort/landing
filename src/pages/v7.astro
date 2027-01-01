@@ -60,7 +60,6 @@ const steps = [
 const hues = ["lavender", "amber", "blue", "pink"];
 const hue = (i: number, from = 0) => `c-${hues[(i + from) % 4]}`;
 // The picture in the closing block: one visit through the five steps, in their card colours.
-const trip = [["Booking", "Fri 2 Oct, 10:00am"], ["Visit", "Completed"], ["Payment", "₦20,000"], ["Recall", "Due 2 April"], ["Reports", "Came back"]];
 const places = [["calendar", "Booking app"], ["fileText", "Excel"], ["comment", "WhatsApp"], ["pin", "Sticky note"]];
 const benefits = [
   { icon: "magnifier", title: "Check your accounts in one place", body: "Every payment is on one Transactions list. Search it, match it to your bank statement, and export it for your accountant." },
@@ -332,7 +331,15 @@ const faq = [
               <p>The demo is free. We’ll take one patient from booking to return visit, answer whatever you want to ask, and go through the price.</p>
               <a class="j-btn" href={DEMO_URL}>Book a free demo <Icon name="arrowRight" /></a>
             </div>
-            <ol class="trip" aria-hidden="true">{trip.map(([step, what], i) => <li class={i === 4 ? "c-pale" : hue(i)}><b>{step}</b>{what}</li>)}</ol>
+            {/* The Ravefort mark, cut out of a clinic photo. Its two halves slide together as it comes into view. */}
+            <div class="badge" data-reveal aria-hidden="true">
+              <svg viewBox="118 402 160 176">
+                <defs><clipPath id="badge-top"><path d="M118 402 H214 C256 402 278 424 278 456 C278 484 258 506 226 506 L118 402 Z" /></clipPath></defs>
+                <g class="half-top"><g clip-path="url(#badge-top)"><image href="/photos/return-visit-1280.webp" x="16" y="396" width="307" height="173" preserveAspectRatio="xMidYMid slice" /></g></g>
+                <path class="half-low" d="M118 456 C118 442 124 436 136 446 L278 578 H152 C128 578 118 564 118 540 Z" />
+              </svg>
+              <p class="back"><Icon name="circleCheckFill" size={22} /><span><b>Bola Johnson</b>Came back in April</span></p>
+            </div>
           </div>
         </div>
       </section>
@@ -861,17 +868,25 @@ const faq = [
   @media (hover: hover) and (pointer: fine) { .guides a:hover .guide-more :global(.icon), .close-box .j-btn:hover :global(.icon) { transform: translateX(.25rem); } }
 
   /* The closing call is one box: words and button on the left, one visit in the card colours on the right. */
-  .close { padding-block: 1rem 5rem; }
-  .close-box { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); align-items: center; gap: 4rem; box-sizing: border-box; padding: 4.5rem 4rem; border-radius: 3rem; background: var(--violet); color: #fff; }
-  .close h2 { max-width: 11em; font-size: clamp(2.5rem, 1.4rem + 2.8vw, 3.75rem); line-height: 1.05; }
+  .close { padding-block: 5rem; }
+  .close-box { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); align-items: center; gap: 4rem; box-sizing: border-box; padding: 3.5rem 4rem; border-radius: 3rem; background: var(--violet); color: #fff; }
+  .close h2 { max-width: 13em; font-size: clamp(2rem, 1.4rem + 1.4vw, 2.5rem); line-height: 1.12; }
   .close p { max-width: 31rem; margin-top: 1.25rem; font-size: 1.125rem; }
   .close .j-btn { gap: .6rem; min-height: 3.5rem; margin-top: 2rem; padding-inline: 1.75rem; background: #fff; color: var(--ink); font-size: 1.0625rem; }
   .close .j-btn:hover { background: var(--lavender); }
   .close .j-btn:focus-visible { outline-color: #fff; }
-  .trip { border-radius: 1.5rem; overflow: clip; color: var(--ink); }
-  .trip li { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: -1.5rem; padding: 1.25rem 1.5rem 2.75rem; border-radius: 1.5rem 1.5rem 0 0; background: var(--tone); position: relative; }
-  .trip li:last-child { margin: 0; padding-bottom: 1.25rem; }
-  .trip b { font: 400 1.5rem/1.2 "Newsreader", Georgia, serif; letter-spacing: -.01em; color: var(--deep); }
+  .badge { position: relative; justify-self: center; width: min(100%, 21rem); }
+  .badge svg { display: block; width: 100%; overflow: visible; }
+  .half-low { fill: var(--amber); }
+  .back { position: absolute; right: -1.5rem; bottom: 9%; display: flex; align-items: center; gap: .75rem; max-width: none; margin: 0; padding: .85rem 1.15rem .85rem .95rem; border-radius: .9rem; background: #fff; color: var(--ink); font-size: 1rem; line-height: 1.35; white-space: nowrap; }
+  .close .back { margin: 0; font-size: 1rem; }
+  .back :global(.icon) { flex: none; color: var(--violet); }
+  .back b { display: block; font-weight: 500; }
+  :global(.js) .badge :is(.half-top, .half-low) { transition: transform 1500ms cubic-bezier(.2, 0, .2, 1); }
+  :global(.js) .badge:not(.in) .half-top { transform: translate(26px, -14px); }
+  :global(.js) .badge:not(.in) .half-low { transform: translate(-26px, 14px); }
+  :global(.js) .back { transition: opacity 700ms ease 1100ms, transform 700ms cubic-bezier(.2, 0, .2, 1) 1100ms; }
+  :global(.js) .badge:not(.in) .back { opacity: 0; transform: translateY(.75rem); }
 
   .foot { padding-block: 0 2rem; font-size: .9375rem; }
   .foot-in { display: grid; grid-template-columns: 1.7fr repeat(4, auto); gap: 2.5rem 3.5rem; }
@@ -882,7 +897,8 @@ const faq = [
   .foot li a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: .2em; }
   .foot-base { grid-column: 1 / -1; padding-top: 1.5rem; border-top: 1px solid var(--line); font-size: .875rem; color: var(--soft); }
 
-  .faq { padding-top: 5rem; }
+  .faq { --line: #e3c78b; background: #ffecc4; }
+  .faq .tag { background: #fff; }
   .faq-grid { display: grid; grid-template-columns: 1fr 1.7fr; gap: 4rem; }
   .faq details { border-top: 1px solid var(--line); }
   .faq details:last-child { border-bottom: 1px solid var(--line); }
@@ -890,7 +906,7 @@ const faq = [
   .faq summary::-webkit-details-marker { display: none; }
   .faq summary :global(.icon) { flex: none; transition: transform 200ms var(--ease-out); }
   .faq details[open] summary :global(.icon) { transform: rotate(45deg); }
-  .faq details p { max-width: 40rem; padding: 0 2.5rem 1.35rem 0; }
+  .faq details p { color: var(--ink); max-width: 40rem; padding: 0 2.5rem 1.35rem 0; }
 
   .loop-pause:focus-visible { outline-color: #fff; }
 
@@ -1005,20 +1021,20 @@ const faq = [
     .guides li:not(:first-child) :global(.pic) { display: none; }
     .guides li:first-child .tile { padding: 1.5rem; }
     .guides li:not(:first-child) h3 { font-size: 1.125rem; }
-    .close { padding-block: 0 3.5rem; }
+    .close { padding-block: 3.5rem; }
     .close .wrap { padding-inline: .6rem; }
-    .close-box { gap: 2rem; padding: 2rem 1.25rem 1.25rem; }
-    .close h2 { font-size: 2.25rem; }
+    .close-box { gap: 2rem; padding: 2rem 1.25rem; }
+    .close h2 { font-size: 1.75rem; }
     .close p { margin-top: 1rem; }
     .close .j-btn { width: 100%; margin-top: 1.5rem; }
-    .trip { border-radius: 1.25rem; }
-    .trip li { padding: 1rem 1.15rem 2.5rem; border-radius: 1.25rem 1.25rem 0 0; }
-    .trip li:last-child { padding-bottom: 1rem; }
-    .trip b { font-size: 1.25rem; }
+    .badge { width: min(78%, 16rem); margin-block: .5rem 1rem; }
+    .back { right: -1.25rem; }
     .foot-in { grid-template-columns: 1fr 1fr; gap: 1.75rem 1.5rem; }
   }
   /* Reduced motion keeps the fades and drops the movement. */
+  @media (min-width: 760px) and (max-width: 1099px) { .close-box { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); } .back { right: -.75rem; } }
   @media (prefers-reduced-motion: reduce) {
+    :global(.js) .badge :is(.half-top, .half-low, .back) { transform: none !important; transition: none; }
     .picker-row, .picker-list button, .people-dots i { transition: none; }
     .people { scroll-behavior: auto; }
     .picker-pause { display: none; }
