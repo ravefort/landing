@@ -232,7 +232,7 @@ const faq = [
 
       <section class="control" id="control" aria-labelledby="control-h">
         <div class="wrap">
-          <div class="head" data-reveal><p class="tag">Benefits</p><h2 id="control-h">Know how the clinic is doing without asking around</h2><p>You can’t be at the desk all day.</p></div>
+          <div class="head" data-reveal><h2 id="control-h">Know how the clinic is doing without asking around</h2></div>
           <div class="gain c-lavender" data-reveal>
             <div><h3>Know what’s been paid, and what hasn’t</h3><p>Pick your dates to see what you billed, what’s been paid, and what patients and HMOs still owe.</p></div>
             <AppScreen id="money" />
@@ -243,7 +243,7 @@ const faq = [
 
       <section class="tiles-sec" id="nigeria" aria-labelledby="local-h">
         <div class="wrap">
-          <div class="top" data-reveal><p class="tag">Built for Nigeria</p><h2 id="local-h">Made for how your clinic works</h2><p>Nigerian HMOs, banks and public holidays are already there.</p></div>
+          <div class="top" data-reveal><h2 id="local-h">Made for how your clinic works</h2><p>Nigerian HMOs, banks and public holidays are already there.</p></div>
           <div class="picker" data-reveal>
             {/* One row with the chosen tab in the middle. The script adds copies either side, so the row never ends. */}
             <div class="picker-view"><div class="picker-row"><div class="picker-list" role="tablist" aria-label="What’s already in Ravefort">{local.map((l, i) => <button type="button" role="tab" class={hue(i)} data-n={i} id={`tab-${l.pic}`} aria-controls={`panel-${l.pic}`} aria-selected={i === 0 ? "true" : "false"} tabindex={i === 0 ? 0 : -1}>{l.title}</button>)}</div></div></div>
@@ -256,7 +256,7 @@ const faq = [
 
       <section class="tiles-sec team" id="team" aria-labelledby="team-h">
         <div class="wrap">
-          <div class="top" data-reveal><p class="tag">Who it’s for</p><h2 id="team-h">Your staff only see what they need</h2><p>Give each person a role, and change it at any time.</p></div>
+          <div class="top" data-reveal><h2 id="team-h">Your staff only see what they need</h2><p>Give each person a role, and change it at any time.</p></div>
         </div>
         {/* One row that runs to the edge of the window and scrolls sideways, like the people row on the homepage. */}
         <div class="people" role="region" aria-labelledby="team-h" tabindex="0" data-reveal>
@@ -724,7 +724,6 @@ const faq = [
   }
 
   .control, .faq { padding-block: 5rem; }
-  .head .tag { margin-inline: auto; margin-top: 0; color: var(--ink); font-size: .875rem; }
   .gain { display: grid; grid-template-columns: 1fr 1.35fr; gap: 1rem; align-items: center; border-radius: 1rem; background: var(--tone); }
   .gain > div:first-child { padding: 3rem 1rem 3rem 3rem; }
   .gain p { margin-top: 1rem; font-size: 1.125rem; }
@@ -743,7 +742,7 @@ const faq = [
   .tile { box-sizing: border-box; border-radius: 1rem; background: var(--tone, var(--lavender-100)); }
 
   #nigeria .top { margin-inline: auto; text-align: center; }
-  #nigeria .tag, #nigeria .top h2 + p { margin-inline: auto; text-wrap: balance; }
+  #nigeria .top h2 + p { margin-inline: auto; text-wrap: balance; }
   .picker-view { --fade: clamp(2rem, 14vw, 10rem); position: relative; margin-bottom: 1rem; padding-block: .5rem; overflow-x: clip; cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; -webkit-mask-image: linear-gradient(90deg, transparent, #000 var(--fade), #000 calc(100% - var(--fade)), transparent); mask-image: linear-gradient(90deg, transparent, #000 var(--fade), #000 calc(100% - var(--fade)), transparent); }
   .picker-view:active { cursor: grabbing; }
   .picker-row { display: flex; width: max-content; transition: transform 500ms var(--ease-out); }
