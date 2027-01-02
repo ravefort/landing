@@ -271,7 +271,7 @@ const faq = [
 
       <section class="tiles-sec guides" id="guides" aria-labelledby="guides-h">
         <div class="wrap">
-          <div class="top" data-reveal><p class="tag">Free guides</p><h2 id="guides-h">From the Ravefort blog</h2><p>Short, practical reads for your clinic.</p></div>
+          <div class="top" data-reveal><h2 id="guides-h">From the Ravefort blog</h2><p>Short, practical reads for your clinic.</p></div>
           <ul>{guides.map((g, i) => (
             <li class={["c-lavender", "c-blue", "c-pink"][i]} data-reveal style={`--i:${i}`}><a href={g.href}>
               <MiniPic name={g.pic} />
