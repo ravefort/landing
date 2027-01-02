@@ -76,23 +76,11 @@ const local = [
   { pic: "plan", title: "Payment plans", body: "For something like braces, agree the amounts and dates at checkout." },
   { pic: "browser", title: "Nothing to install", body: "Open it in the browser on your computer or phone." },
 ];
-// Short privacy and security benefits. Keep them in step with the privacy policy.
-const secure = [
-  { icon: "lock", title: "Private to your clinic", body: "Kept separate from every other clinic’s records." },
-  { icon: "server", title: "On a secure server", body: "Your connection to it is always encrypted." },
-  { icon: "personPlus", title: "You choose who joins", body: "Invite staff by email, and suspend access anytime." },
-  { icon: "arrowDownToLine", title: "Yours to take with you", body: "Download your whole clinic as one file." },
-];
 const roles = [
   { id: "owners", name: "Clinic owners", body: "See everything, and decide what everyone else can see.", img: "/photos/clinic-payments-1280.webp", pos: "57% center", alt: "A clinic owner checking a payment slip beside a card machine" },
   { id: "managers", name: "Managers and accountants", body: "Run the team and check the payments. They only see money if you allow it.", img: "/photos/hero-desk.webp", pos: "82% center", alt: "Two colleagues smiling at a desk as they look at a computer" },
   { id: "front-desk", name: "Front desk and recall staff", body: "Book patients, take payment and call the ones who are due back.", img: "/photos/patient-records-1280.webp", pos: "38% center", alt: "A receptionist working at a clinic’s front desk" },
   { id: "clinicians", name: "Doctors, nurses and therapists", body: "See patients and appointments, but no money.", img: "/photos/hero-clinician.webp", pos: "72% center", alt: "A smiling clinician in a white coat at her desk" },
-];
-const start = [
-  { id: "hours", title: "Set up your clinic", body: "Add your opening hours, prices and staff." },
-  { id: "import", title: "Bring your patients in", body: "Upload names and contacts from Excel, and check every row." },
-  { id: "rules", title: "Choose your return visits", body: "Pick the treatments that need one. Your call list fills up as you finish visits." },
 ];
 // The blog posts, first one featured. Covers are drawn, so no photo appears on the page twice.
 type Post = MarkdownInstance<{ title: string; slug: string; category: string; meta_description: string }>;
@@ -136,11 +124,6 @@ const faq = [
   </head>
   <body id="top">
     <a class="skip" href="#main">Skip to content</a>
-    <aside class="note" id="note" aria-label="New guide">
-      <p><strong>New guide</strong> Plan your six-month return visits</p>
-      <a href="/blog/6-month-dental-recall-playbook-nigeria/">Read the guide</a>
-      <button type="button" id="note-x" aria-label="Dismiss"><Icon name="xmark" /></button>
-    </aside>
     <MegaNav demoUrl={DEMO_URL} loginUrl={LOGIN_URL} />
 
     <main id="main">
@@ -286,22 +269,6 @@ const faq = [
         </div>
       </section>
 
-      <section class="tiles-sec secure" id="security" aria-labelledby="secure-h">
-        <div class="wrap">
-          <div class="secure-box" data-reveal>
-            <h2 id="secure-h">Private and secure</h2>
-            <ul>{secure.map((b, i) => <li class={hue(i)}><Icon name={b.icon} size={20} /><h3>{b.title}</h3><p>{b.body}</p></li>)}</ul>
-          </div>
-        </div>
-      </section>
-
-      <section class="tiles-sec start" id="start" aria-labelledby="start-h">
-        <div class="wrap">
-          <div class="top" data-reveal><p class="tag">Getting started</p><h2 id="start-h">Start with the patient list you already have</h2></div>
-          <ol class="deck">{start.map((s, i) => <li class:list={["tile", hue(i, 1)]} data-reveal style={`--i:${i}`}><div><b>{i + 1}</b><h3>{s.title}</h3><p>{s.body}</p></div><AppScreen id={s.id} /></li>)}</ol>
-        </div>
-      </section>
-
       <section class="tiles-sec guides" id="guides" aria-labelledby="guides-h">
         <div class="wrap">
           <div class="top" data-reveal><p class="tag">Free guides</p><h2 id="guides-h">From the Ravefort blog</h2><p>Short, practical reads for your clinic.</p></div>
@@ -362,11 +329,6 @@ const faq = [
 
     <script>
       import "../scripts/screens/play.js";
-
-      document.getElementById("note-x")!.addEventListener("click", () => {
-        document.getElementById("note")!.remove();
-        dispatchEvent(new Event("scroll")); // the header rechecks whether it is still over the photo
-      });
 
       // Each block fades in once, starting just below the screen so it is never blank in view. Blocks that share a row follow one another; stacked
       // ones never wait. The tall top margin counts blocks a fast scroll skipped, so none are blank on the way back.
@@ -609,15 +571,9 @@ const faq = [
   .head { max-width: 44rem; margin: 0 auto 3rem; text-align: center; }
   .head p { margin-top: 1rem; font-size: 1.125rem; color: var(--soft); text-wrap: balance; }
 
-  .note { display: flex; align-items: center; gap: 1.5rem; min-height: 3.5rem; padding: .25rem var(--gutter); background: var(--lilac); font-size: .9375rem; }
-  .note strong { font-weight: 500; margin-right: .5rem; }
-  .note a { margin-left: auto; padding: .6rem 0; font-weight: 500; text-decoration: underline; text-underline-offset: .25em; }
-  .note button { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; margin-right: -.75rem; border: 0; border-radius: 50%; background: none; color: inherit; cursor: pointer; }
-  .note button:hover { background: rgba(18, 22, 47, .1); }
-
   main { margin-top: calc(-1 * var(--bar)); }
   .hero-wrap { padding: .5rem .5rem 0; }
-  .hero { position: relative; display: grid; min-height: max(38rem, calc(100svh - 4.5rem)); overflow: hidden; border-radius: 1rem; background: var(--night); color: #fff; }
+  .hero { position: relative; display: grid; min-height: max(38rem, calc(100svh - 1rem)); overflow: hidden; border-radius: 1rem; background: var(--night); color: #fff; }
   .hero-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 30%; filter: saturate(.7); animation: settle 1800ms var(--ease-out) both; }
   .hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(18, 22, 47, .84), rgba(18, 22, 47, .52) 55%, rgba(18, 22, 47, .58)); }
   .hero-text { position: relative; z-index: 1; width: 100%; padding-block: 8rem 4.5rem; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; text-align: center; gap: 1.5rem; }
@@ -703,7 +659,7 @@ const faq = [
   }
   .lead { margin-top: 1.25rem; max-width: 32rem; font-size: 1.125rem; color: var(--soft); }
   /* Short lines read better without one word left alone at the end. */
-  .lead, .card-body, .note-row p, .helpers p, .panel p, .people p, .deck p, .close p { text-wrap: pretty; }
+  .lead, .card-body, .note-row p, .helpers p, .panel p, .people p, .close p { text-wrap: pretty; }
 
   .next, .journey, .team { padding-block: 5rem; }
   .flow { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
@@ -785,9 +741,6 @@ const faq = [
   .tag { width: max-content; margin-bottom: 1rem; padding: .3rem .65rem; border-radius: .375rem; background: var(--lavender); font: 500 .875rem/1.4 var(--font-sans); }
   .top h2 + p { max-width: 38rem; margin-top: 1rem; font-size: 1.125rem; color: var(--soft); }
   .tile { box-sizing: border-box; border-radius: 1rem; background: var(--tone, var(--lavender-100)); }
-  .deck { display: grid; grid-template-columns: repeat(4, 1fr); gap: .75rem; }
-  .deck h3 { font-size: 1.25rem; line-height: 1.25; }
-  .deck h3 + p { margin-top: .5rem; }
 
   #nigeria .top { margin-inline: auto; text-align: center; }
   #nigeria .tag, #nigeria .top h2 + p { margin-inline: auto; text-wrap: balance; }
@@ -831,21 +784,8 @@ const faq = [
   .people-dots i.on { width: 1.25rem; background: var(--violet); }
   :global(html:not(.js)) .people-nav { display: none; }
 
-  .start .tile { display: flex; flex-direction: column; justify-content: space-between; }
-  /* Four short benefits in one box. */
-  .secure-box { box-sizing: border-box; padding: 2.5rem; border-radius: 1rem; background: var(--lavender-100); }
-  .secure ul { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; margin-top: 2rem; }
-  .secure li :global(.icon) { box-sizing: content-box; padding: .75rem; border-radius: .75rem; background: var(--tone); color: var(--deep); }
-  .secure li:first-child :global(.icon) { background: var(--lavender-200); }
-  .secure h3 { margin-top: 1rem; font-size: 1.25rem; line-height: 1.25; }
-  .secure p { margin-top: .4rem; text-wrap: pretty; }
 
   .guides-all { margin-top: 1.75rem; }
-  .start .deck { grid-template-columns: repeat(3, 1fr); }
-  .start .tile > div:first-child { padding: 1.75rem 1.5rem .25rem; }
-  .start b { display: block; margin-bottom: 1.25rem; font: 400 2.5rem/1 "Newsreader", Georgia, serif; color: var(--deep); }
-  .start .tile :global(.screen) { --gap: 1.5rem; background: none; }
-  .start :global(.film-ground) { background: none !important; } /* the tile behind is the colour here */
 
   .guides ul { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; }
   .guides li:first-child { grid-column: span 2; }
@@ -980,7 +920,7 @@ const faq = [
   }
   @media (min-width: 760px) and (max-width: 959px) { .gain { grid-template-columns: minmax(0, 1fr); } .gain > div:first-child { padding: 2rem 2rem 0; } }
   @media (max-width: 1099px) {
-    .secure ul, .gains { grid-template-columns: 1fr 1fr; }
+    .gains { grid-template-columns: 1fr 1fr; }
     .panel { min-height: 22rem; padding: 2rem; }
     .guides li:not(:first-child) a { grid-template-columns: minmax(0, 1fr); grid-template-rows: 15rem 1fr; }
     .foot-in { grid-template-columns: repeat(4, auto); }
@@ -996,9 +936,6 @@ const faq = [
     .card-body { font-size: 1.0625rem; }
     .note-row { font-size: 1rem; line-height: 1.55; }
     .helpers p, .gains p, .facts p, .faq details p { font-size: .9375rem; line-height: 1.55; }
-    .note { gap: .5rem; font-size: .875rem; line-height: 1.35; }
-    .note strong { display: block; }
-    .note a { white-space: nowrap; }
     .hero-photo { object-position: 72% center; }
     .hero-text { padding-bottom: 3rem; padding-inline: 1rem; }
     .facts { padding-block: 3.5rem 1.5rem; }
@@ -1019,8 +956,8 @@ const faq = [
     .tiles-sec + .tiles-sec { padding-top: 1rem; }
     .top { margin-bottom: 1.75rem; }
     .top h2 + p, .close p { font-size: 1rem; }
-    .gains, .deck, .start .deck, .guides ul { grid-template-columns: minmax(0, 1fr); }
-    .deck p, .people .tile p, .guides .tile p { font-size: .9375rem; line-height: 1.55; }
+    .gains, .guides ul { grid-template-columns: minmax(0, 1fr); }
+    .people .tile p, .guides .tile p { font-size: .9375rem; line-height: 1.55; }
     .panel { grid-template-columns: minmax(0, 1fr); align-content: space-between; gap: 1.75rem; min-height: 0; padding: 1.5rem; }
     /* On phones the pictures reach the bottom corner, so the button sits beside the heading. */
     .picker-pause { inset: .875rem .875rem auto auto; }
@@ -1031,17 +968,7 @@ const faq = [
     .people img { aspect-ratio: 5 / 4; }
     .people .tile { padding: 1.25rem; }
     .people-dots { display: flex; }
-    .secure-box { padding: 1.5rem 1.25rem; }
-    .secure ul { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; margin-top: 1.25rem; }
-    .secure li { display: grid; grid-template-columns: auto 1fr; column-gap: 1rem; }
-    .secure li :global(.icon) { grid-row: span 2; }
-    .secure h3 { margin-top: 0; font-size: 1.125rem; }
-    .secure p { margin-top: .2rem; font-size: .9375rem; line-height: 1.55; }
-    .start .tile > div:first-child { display: grid; grid-template-columns: auto 1fr; column-gap: .9rem; align-items: baseline; padding: 1.5rem 1.25rem 0; }
-    .start .tile p { grid-column: span 2; }
-    .start b { margin: 0; font-size: 2rem; }
     .faq .top { margin-bottom: 0; }
-    .start .tile :global(.screen) { --gap: 1rem; }
     .guides li:first-child { grid-column: auto; }
     .guides li a, .guides li:first-child a { grid-template: auto / minmax(0, 1fr); }
     .guides li:first-child :global(.pic) { min-height: 0; }
