@@ -23,9 +23,9 @@ const description = "Ravefort helps your clinic from the first booking to the ne
 
 const headline = ["You look after patients.", "Ravefort helps you bring them back."];
 const facts = [
-  { big: "2 steps", label: "to book online", body: "Patients pick a time and leave their details." },
-  { big: "93 HMOs", label: "ready to pick from", body: "Split the bill, then see what each HMO still owes you." },
-  { big: "1 list", label: "of who to call", body: "Each patient is on it once, so nobody gets called twice." },
+  { icon: "calendar", label: "Know who needs a follow-up", body: "When a return visit is close, the patient’s name comes up on your call list." },
+  { icon: "handset", label: "Give your team a clear next step", body: "They can check the last call, contact the patient and book the visit." },
+  { icon: "circleCheck", label: "See who really came back", body: "A booking isn’t counted as a return until the patient comes in and pays." },
 ];
 const record = [["Booked online", "Fri 2 Oct, 10:00am"], ["Paid", "₦20,000"], ["Last call", "Spoke to Tola"], ["Due back", "April"]];
 const flow = [
@@ -34,27 +34,27 @@ const flow = [
   { when: "After the call", what: "Booked again", note: "Called by Tola" },
 ];
 const helpers = [
-  { title: "Email reminders", body: "Sent when they book and before they come in.", icon: "envelope" },
+  { title: "Email reminders", body: "Turn them on, and they go out after booking and before the visit.", icon: "envelope" },
   { title: "WhatsApp messages", body: "Already written. Your staff read it and press send.", icon: "comment" },
   { title: "Tomorrow’s calls", body: "Everyone booked for tomorrow, on one list.", icon: "handset" },
   { title: "Missed visits", body: "The follow-up stays open until they book again.", icon: "calendarXmark" },
 ];
 // Each step is a card. `title` splits where the colour changes; `note` is the line beside the icons.
 const steps = [
-  { id: "booking", tab: "Booking", title: ["They book", "a visit"], body: "Some patients message at night, when nobody’s at the desk. With your booking link, they can pick a time themselves.",
+  { id: "booking", tab: "Booking", title: ["They book", "a visit"], body: "Some patients message at night, when nobody’s at the desk. With your booking link, they can pick a time and leave their details in two steps.",
     note: ["Phone calls and walk-ins", "go on the same calendar."],
     icons: ["handset", "calendar", "qrCode"] },
   { id: "visit", tab: "Visit", title: ["You see", "who’s in"], body: "See who’s arrived, who’s being seen and who’s finished, without walking to reception.",
-    note: ["At check-in,", "note whether the patient or their HMO is paying."],
+    note: ["When the visit is finished,", "Ravefort sets the return date if that treatment needs one."],
     icons: ["persons", "clock", "stethoscope"] },
   { id: "payment", tab: "Payment", title: ["They pay", "at the desk"], body: "Cash, card, transfer and HMO go on one bill, and they get a receipt with your logo.",
     note: ["When they transfer,", "you see which bank account it went into."],
     icons: ["creditCard", "fileText", "receipt"] },
-  { id: "recall", tab: "Recall", title: ["You call when", "they’re due"], body: "See who’s due back, who’s calling them and how the last call went. If they say yes, book them in right there.",
-    note: ["One person takes each patient,", "so nobody is called twice."],
+  { id: "recall", tab: "Recall", title: ["You call when", "they’re due"], body: "Your team sees who’s due, who’s calling them and how the last call went. They call or send a WhatsApp, and if the patient says yes, they book the visit right there.",
+    note: ["One person takes each patient,", "so nobody is called twice. Anyone who asks not to be called comes off the list."],
     icons: ["arrowsRotateRight", "handset", "comment"] },
-  { id: "reports", tab: "Reports", title: ["You see", "who came back"], body: "Your team says they called everyone. Now you can see how many came back, and what those visits brought in.",
-    note: ["Staff get the credit", "once the patient comes back and pays."],
+  { id: "reports", tab: "Reports", title: ["You see", "who came back"], body: "Your team says they called everyone. Here you can see which follow-ups ended in a visit, and what was paid for those visits.",
+    note: ["Staff get the credit", "once the patient comes back and pays. The figures shown are examples."],
     icons: ["chartColumn", "target", "arrowDownToLine"] },
 ];
 // The colours of the cards, shared by the tiles lower down. Each row starts on a different one.
@@ -69,7 +69,7 @@ const benefits = [
   { icon: "persons", title: "Keep your patients when staff leave", body: "Suspend their access the same day. Your patients stay with the clinic." },
 ];
 const local = [
-  { pic: "hmos", title: "HMOs you already work with", body: "All 93 on the NHIA’s list, and you can add your own." },
+  { pic: "hmos", title: "HMOs you already work with", body: "All 93 on the NHIA’s list, and you can add your own. Split the bill, then see what each HMO still owes you." },
   { pic: "banks", title: "Your bank accounts", body: "See which one each transfer or card payment went to." },
   { pic: "holidays", title: "Public holidays", body: "Patients can’t book a day you’re closed, like 1 October." },
   { pic: "split", title: "Cash, POS and transfer", body: "Patients can mix them on one bill." },
@@ -151,7 +151,7 @@ const faq = [
             <h1 id="hero-h" aria-label={headline.join(" ")}>
               {headline.map((line, l) => <span class="line" aria-hidden="true">{line.split(" ").map((w, i) => <><span class="word" style={`--i:${l * 4 + i}`}>{w}</span>{" "}</>)}</span>)}
             </h1>
-            <p class="rise" style="--i:10">Your bookings, payments and HMOs are in one place, and you can see who’s due back and who came.</p>
+            <p class="rise" style="--i:10">Ravefort remembers when each patient should return and puts them on your team’s call list. Your staff follow up and book them in, and you can see who came back.</p>
             <div class="hero-btns rise" style="--i:12">
               <a class="j-btn j-btn-lilac" href={DEMO_URL}>Book a free demo</a>
               <a class="j-btn ghost" href="#journey">See how it works</a>
@@ -160,9 +160,9 @@ const faq = [
         </section>
       </div>
 
-      <section class="facts" aria-label="What’s built in">
+      <section class="facts" aria-label="How follow-up works">
         <ul class="wrap">
-          {facts.map((f, i) => <li data-reveal style={`--i:${i}`}><b>{f.big}</b><strong>{f.label}</strong><p>{f.body}</p></li>)}
+          {facts.map((f, i) => <li class={hue(i)} data-reveal style={`--i:${i}`}><Icon name={f.icon} size={28} /><strong>{f.label}</strong><p>{f.body}</p></li>)}
         </ul>
       </section>
 
@@ -173,13 +173,13 @@ const faq = [
             <div class="turn">
               <div class="turn-from">
                 <p class="tag">The problem</p>
-                <h2 id="one-h">You look in different places for one patient</h2>
-                <p class="lead">The booking is in one app, the payment is in Excel and the last chat is on WhatsApp.</p>
+                <h2 id="one-h">It’s easy to lose track of a patient</h2>
+                <p class="lead">If the booking is in one app, the payment in Excel and the last chat on WhatsApp, someone can miss a follow-up or call the same patient twice.</p>
               </div>
               <div class="turn-to">
                 <p class="tag">The solution</p>
-                <h3>In Ravefort, you look in one place</h3>
-                <p class="lead">Search for a patient and see their visits, what they owe and how the last call went.</p>
+                <h3>Your team can see what to do next</h3>
+                <p class="lead">Search for a patient and see their visits, what they owe, when they’re due back and how the last call went. Whoever follows up next knows where to start.</p>
                 <a class="j-btn j-btn-main" href={DEMO_URL}>Book a free demo</a>
               </div>
             </div>
@@ -202,7 +202,7 @@ const faq = [
         <div class="wrap">
           <div class="head" data-reveal>
             <h2 id="next-h">Every visit sets up the next one</h2>
-            <p>It’s easy to forget who’s due in six months. Ravefort sets the date and puts them on your list to call when it’s close.</p>
+            <p>When Bola is due back, Ravefort adds the name to your call list. Tola calls and they pick a day.</p>
           </div>
           <div class="loop-film" data-reveal>
             <AppScreen id="loop" least={0.29} />
@@ -222,7 +222,7 @@ const faq = [
 
       <section class="journey" id="journey" aria-labelledby="journey-h">
         <div class="wrap">
-          <div class="head" data-reveal><h2 id="journey-h">From first booking to next visit</h2><p>Follow one patient, Bola, through your clinic.</p></div>
+          <div class="head" data-reveal><h2 id="journey-h">From first booking to next visit</h2><p>Follow Bola through your clinic. What your team records at one step helps with the next.</p></div>
           <div class="cards">
             {steps.map((s, i) => (
               <>
@@ -326,8 +326,8 @@ const faq = [
         <div class="wrap">
           <div class="close-box">
             <div>
-              <h2 id="close-h">Let’s show you how it would work at your clinic</h2>
-              <p>The demo is free, and we’ll go through the price.</p>
+              <h2 id="close-h">See how follow-up would work at your clinic</h2>
+              <p>We’ll show you how your team would follow up patients who are due, and how you’d see who came back. The demo is free, and we’ll go through the price.</p>
               <a class="j-btn" href={DEMO_URL}>Book a free demo <Icon name="arrowRight" /></a>
             </div>
             {/* The Ravefort mark, cut out of a clinic photo. Its two halves slide together as it comes into view. */}
@@ -624,7 +624,7 @@ const faq = [
   .hero h1 { font: 400 clamp(2.25rem, 1.5rem + 2.4vw, 3.25rem)/1.1 "Newsreader", Georgia, serif; letter-spacing: -.025em; }
   .line { display: block; text-wrap: balance; }
   .word { display: inline-block; }
-  .hero-text p { max-width: 41rem; font-size: clamp(1.0625rem, 1rem + .3vw, 1.25rem); text-wrap: balance; }
+  .hero-text p { max-width: 50rem; font-size: clamp(1.0625rem, 1rem + .3vw, 1.25rem); text-wrap: balance; }
   .hero-btns { display: flex; flex-wrap: wrap; justify-content: center; gap: .75rem; margin-top: .5rem; }
   .ghost { border-color: rgba(255, 255, 255, .6); color: #fff; }
   .ghost:hover { background: rgba(255, 255, 255, .14); }
@@ -640,9 +640,9 @@ const faq = [
   .facts ul { display: grid; grid-template-columns: repeat(3, 1fr); text-align: center; }
   .facts li { padding: .5rem 1.5rem; }
   .facts li + li { border-left: 1px solid var(--line); }
-  .facts b { display: block; color: var(--violet); font: 400 clamp(2.75rem, 2rem + 2.5vw, 4rem)/1 "Newsreader", Georgia, serif; letter-spacing: -.02em; }
-  .facts strong { display: block; margin-top: .75rem; font: 500 1.375rem/1.25 var(--font-display); }
-  .facts p { max-width: 20rem; margin: .3rem auto 0; text-wrap: balance; }
+  .facts li > :global(.icon) { box-sizing: content-box; display: block; margin-inline: auto; padding: 1rem; border-radius: 1rem; background: var(--tone); color: var(--deep); }
+  .facts strong { display: block; margin-top: 1.25rem; font: 500 1.375rem/1.25 var(--font-display); }
+  .facts p { max-width: 22.5rem; margin: .3rem auto 0; text-wrap: balance; }
 
   /* Different places into one record. Without the script, or with motion off, both parts simply follow each other on lavender. */
   .one { background: var(--lavender); }
@@ -972,6 +972,11 @@ const faq = [
     .pinned .record { padding: .75rem 1rem .25rem; }
     .pinned .record > p { margin-bottom: .5rem; }
     .pinned .record dl > div { padding: .35rem 0; }
+  }
+  @media (max-width: 759px) and (max-height: 665px) {
+    .pinned .join { margin-top: .75rem; }
+    .pinned .join li { min-height: 4rem; }
+    .pinned .lines { height: 2rem; }
   }
   @media (min-width: 760px) and (max-width: 959px) { .gain { grid-template-columns: minmax(0, 1fr); } .gain > div:first-child { padding: 2rem 2rem 0; } }
   @media (max-width: 1099px) {
