@@ -2,10 +2,13 @@
 // Gravity UI icons, the only set the brand guidelines (v2) allow. They fill with the text colour around them.
 import arrowDownToLine from "@gravity-ui/icons/svgs/arrow-down-to-line.svg?raw";
 import arrowsRotateRight from "@gravity-ui/icons/svgs/arrows-rotate-right.svg?raw";
+import arrowUpRight from "@gravity-ui/icons/svgs/arrow-up-right.svg?raw";
+import bars from "@gravity-ui/icons/svgs/bars.svg?raw";
 import calendar from "@gravity-ui/icons/svgs/calendar.svg?raw";
 import calendarXmark from "@gravity-ui/icons/svgs/calendar-xmark.svg?raw";
 import chartColumn from "@gravity-ui/icons/svgs/chart-column.svg?raw";
 import chevronDown from "@gravity-ui/icons/svgs/chevron-down.svg?raw";
+import circleCheck from "@gravity-ui/icons/svgs/circle-check.svg?raw";
 import circleCheckFill from "@gravity-ui/icons/svgs/circle-check-fill.svg?raw";
 import clock from "@gravity-ui/icons/svgs/clock.svg?raw";
 import comment from "@gravity-ui/icons/svgs/comment.svg?raw";
@@ -30,7 +33,7 @@ import pin from "@gravity-ui/icons/svgs/pin.svg?raw";
 import server from "@gravity-ui/icons/svgs/server.svg?raw";
 import personPlus from "@gravity-ui/icons/svgs/person-plus.svg?raw";
 
-const ICONS = { arrowDownToLine, arrowsRotateRight, calendar, calendarXmark, chartColumn, chevronDown, circleCheckFill, clock, comment, creditCard, envelope, fileText, handset, pauseFill, persons, playFill, plus, qrCode, receipt, stethoscope, target, xmark, arrowRight, check, lock, magnifier, personPlus, pin, server };
+const ICONS = { arrowDownToLine, arrowsRotateRight, arrowUpRight, bars, calendar, calendarXmark, chartColumn, chevronDown, circleCheck, circleCheckFill, clock, comment, creditCard, envelope, fileText, handset, pauseFill, persons, playFill, plus, qrCode, receipt, stethoscope, target, xmark, arrowRight, check, lock, magnifier, personPlus, pin, server };
 interface Props { name: string; size?: number; class?: string }
 const { name, size = 16, class: cls } = Astro.props;
 const paths = ICONS[name as keyof typeof ICONS].replace(/^[\s\S]*?<svg[^>]*>|<\/svg>\s*$/g, "");
